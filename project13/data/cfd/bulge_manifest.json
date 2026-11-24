@@ -1,0 +1,98 @@
+{
+  "status": "verified_published_data",
+  "version": "doench2016_table19_single_bulge_v1",
+  "doi": "10.1038/nbt.3437",
+  "source_archive_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnbt.3437/MediaObjects/41587_2016_BFnbt3437_MOESM8_ESM.zip",
+  "source_archive_bytes": 128255968,
+  "source_acquisition": "Named ZIP members retrieved via HTTPS byte ranges; no full archive hash claimed",
+  "sources": [
+    {
+      "filename": "STable 19 FractionActive_dlfc_lookup.xlsx",
+      "archive_member": "SuppTables/STable 19 FractionActive_dlfc_lookup.xlsx",
+      "sha256": "6a5ba666d4080eb0bd46b539ea6bf0cf9d07da73d8c8f53965ccd768b3959805"
+    },
+    {
+      "filename": "STable 18 CD33_OffTargetdata.xlsx",
+      "archive_member": "SuppTables/STable 18 CD33_OffTargetdata.xlsx",
+      "sha256": "8644205ba362dd54048bcea8590600531cddfab612b27a6bd0ab7957e9601655"
+    }
+  ],
+  "key_count": 152,
+  "keys_per_type": {
+    "rna": 76,
+    "dna": 76
+  },
+  "position_convention": "1-based-source-unpaired-strand",
+  "source_position_ranges": {
+    "rna": [
+      2,
+      20
+    ],
+    "dna": [
+      2,
+      20
+    ]
+  },
+  "source_unpaired_strand_lengths": {
+    "rna": 21,
+    "dna": 20
+  },
+  "source_unpaired_strand_lengths_note": "Nominal mutation-alignment coordinate lengths from MutatedSequence/WTSequence, not independently measured full expressed RNA lengths.",
+  "source_variant_sequence_lengths": {
+    "rna": {
+      "table18_mutated_sequence": 21,
+      "table18_wt_sequence": 20
+    },
+    "dna": {
+      "table18_mutated_sequence": 19,
+      "table18_wt_sequence": 20
+    }
+  },
+  "source_construct_note": "Lengths describe the intended variant interaction in Table18 MutatedSequence/WTSequence. ConstructBarcode is a separate cloning/read-mapping field; vector prepended G and distal sequence handling mean these lengths do not establish full expressed RNA lengths.",
+  "source_sequence_caveat": "Paper Online Methods Library creation (PDF physical page9) describes a prepended G plus20nt variable sequence. Table18 Insertion row3 has a21nt MutatedSequence but20nt ConstructBarcode; Deletion row4 has19nt MutatedSequence but20nt ConstructBarcode. PAM-distance transfer is a project assumption, not a demonstrated equivalence to fixed20nt natural-guide bulges.",
+  "source_position_definition": {
+    "rna": "Insertion Position is the inserted nucleotide index in the nominal21nt MutatedSequence RNA alignment, not a measured expressed RNA length",
+    "dna": "Deletion Position is the removed nucleotide index in nominal20nt WTSequence, equal to the conceptual unpaired target-DNA index"
+  },
+  "rna_base_definition": {
+    "rna": "Inserted RNA nucleotide in Insertion column A",
+    "dna": "Deleted RNA nucleotide in Deletion column A; actual bulged DNA base is its complement"
+  },
+  "position_validation": {
+    "checked_rows": {
+      "Insertion": 18719,
+      "Deletion": 4708
+    },
+    "failures": 0,
+    "examples": {
+      "Insertion": {
+        "sheet": "off_target_mapped_fil_2.txt",
+        "row": 3,
+        "construct_barcode": "AAAGTATCACGTGTGTATAG",
+        "original": "AAAAGTATCAGTGTGTATAG",
+        "mutated": "AAAAGTATCACGTGTGTATAG",
+        "annotation": "I:C,11",
+        "sequence_cells": "B3:D3"
+      },
+      "Deletion": {
+        "sheet": "off_target_mapped_fil_2.txt",
+        "row": 4,
+        "construct_barcode": "GAAAAGTATAGTGTGTATAG",
+        "original": "AAAAGTATCAGTGTGTATAG",
+        "mutated": "AAAAGTATAGTGTGTATAG",
+        "annotation": "D:C,9",
+        "sequence_cells": "B4:D4"
+      }
+    }
+  },
+  "factor_definition": "Table19 column F Percent-Active, already fractional 0..1; no percent rescaling",
+  "sample_size_definition": "Column G Total number of guides; active_count reconstructed as round(F*G), verified within 1e-8",
+  "unsupported_keys": "Unmeasured source positions are absent, never imputed to 0 or 1",
+  "model_scope": "Published single-bulge empirical frequencies. Transfer to fixed20nt guides and multiplication with mismatch/PAM factors are project assumptions, not validated by the source table.",
+  "files": {
+    "bulge": {
+      "path": "bulge_factors.tsv",
+      "sha256": "58e8dec0f217518fe6e6ec46695a701fa2ddcbe6a640aa6bfbe15b2b3399ef3d"
+    }
+  }
+}

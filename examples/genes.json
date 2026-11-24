@@ -1,0 +1,23 @@
+[
+  {
+    "reference_id": "ref_A_target", "species": "wanted_A", "gene": "target_A",
+    "orthogroup_id": "OG_TARGET",
+    "sequence": "TGCCGTGTTAGGGTGGGTACAAGGTTATATATATATATATATAT",
+    "transcripts": [{"transcript_id": "tx_A", "strand": "+", "exons": [[0, 43]], "cds": [[1, 40]]}]
+  },
+  {
+    "reference_id": "ref_B_target", "species": "wanted_B", "gene": "target_B",
+    "orthogroup_id": "OG_TARGET",
+    "sequence": "TGGCGTGTTAGGGTGGGTACAAGGTTATATATATATATATATAT"
+  },
+  {
+    "reference_id": "ref_C_target", "species": "unwanted_C", "gene": "target_C",
+    "orthogroup_id": "OG_TARGET",
+    "sequence": "TGCCGTGTTAGGGTGGGTATAAGGTTATATATATATATATATAT"
+  },
+  {
+    "reference_id": "ref_A_other", "species": "wanted_A", "gene": "other_A",
+    "orthogroup_id": "OG_OTHER",
+    "sequence": "TGCCGTGTTAGGGTGGGTAAAAGGTTATATATATATATATATAT"
+  }
+]

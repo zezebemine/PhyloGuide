@@ -1,0 +1,53 @@
+{
+  "status": "verified_published_data",
+  "data_version": "doench2016_publisher_moesm9",
+  "citation": "Doench et al. Nature Biotechnology 34:184-191 (2016), doi:10.1038/nbt.3437",
+  "doi": "10.1038/nbt.3437",
+  "supplement": "Official Supplementary Code, Code/CFD_Score.tar.gz",
+  "paper_table_reference": "Supplementary Table 19 (the matching full spreadsheet has not been downloaded)",
+  "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fnbt.3437/MediaObjects/41587_2016_BFnbt3437_MOESM9_ESM.zip",
+  "source_archive_sha256": "bee502d7bc1d538a1b25a2a8e463d5b6c1aef34d6bac75337aab14083faef396",
+  "source_tar_sha256": "40c38f9edbdff06cc0096ec92d693bdc2103bec30e02711c3492378cb218949b",
+  "source_members": {
+    "mismatch_score.pkl": {
+      "sha256": "c58e9c1a85f01e423c35fd02aa5a27a23ab27e95c2e98abdcfc71cf4b2667f4b",
+      "bytes": 6965
+    },
+    "pam_scores.pkl": {
+      "sha256": "ae486444a9135e3acc1f1b9a3973f1069e84efe7a1738a87d10d523bfb46b37e",
+      "bytes": 344
+    },
+    "cfd-score-calculator.py": {
+      "sha256": "75a034b1af0f89ad21b8653e854750495315c972adb86d9dd1bfb31179d181bc",
+      "bytes": 2062
+    },
+    "README_v0.pdf": {
+      "sha256": "2db4ff892b47b584aef741c602e77109d6ed5ae9913f13fde49486adde652508",
+      "bytes": 51655
+    }
+  },
+  "retrieved_date": "2026-11-12",
+  "converter": "tools/convert_official_cfd.py v1",
+  "pam_key": "last_two_bases",
+  "position_convention": "1-based from guide 5prime end",
+  "mismatch_key_convention": "RNA guide base and complementary base of PAM-oriented stored target",
+  "mismatch_key_count": 240,
+  "pam_key_count": 16,
+  "files": {
+    "mismatch": {
+      "path": "mismatch_factors.tsv",
+      "sha256": "9708105d12a1dc85c9de20a046a47022bfa4071a6ee67e274355678a37597a30"
+    },
+    "pam": {
+      "path": "pam_factors.tsv",
+      "sha256": "1c646fd1f14a539ba236e29021536e68500b00974a5eac8e31a81dcd257c9806"
+    }
+  },
+  "checks": {
+    "rG:dA,6": 0.666666667,
+    "rG:dA,7": 0.571428571,
+    "rC:dT,10": 0.8666666670000001,
+    "paper_double_mismatch_full_precision": 0.4952380950571429,
+    "GG": 1.0
+  }
+}

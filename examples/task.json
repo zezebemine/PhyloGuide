@@ -1,0 +1,10 @@
+{
+  "wanted_species": ["wanted_A", "wanted_B"],
+  "unwanted_species": ["unwanted_C"],
+  "target_orthogroup": "OG_TARGET",
+  "target_gene_ids_by_species": {
+    "wanted_A": ["target_A"],
+    "wanted_B": ["target_B"],
+    "unwanted_C": ["target_C"]
+  }
+}

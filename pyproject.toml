@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "project13-search-scoring"
+version = "1.7.0"
+description = "Transparent phylogenetic-scope CRISPR guide scoring with published CFD data"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+include = ["project13*", "Project13_searching*"]
+
+[tool.setuptools.package-data]
+project13 = ["data/cfd/*.json", "data/cfd/*.tsv"]
