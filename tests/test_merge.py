@@ -1,4 +1,5 @@
 """Search/scoring contract and biological scoring rules, using published tables."""
+import ast
 import copy
 import hashlib
 import json
@@ -9,8 +10,8 @@ import unittest
 
 from Project13_searching import CandidateSearcher
 from Project13_searching.aligner import align_with_gaps
-from project13.scoring import GuideScorer, load_bulge_tables, load_cfd_tables
-from project13.scoring.io import guide_rows, load_search_bundle, site_rows, write_tsv
+from Project13_scoring import GuideScorer, load_bulge_tables, load_cfd_tables
+from Project13_scoring.io import guide_rows, load_search_bundle, site_rows, write_tsv
 
 GUIDE = "GCCGTGTTAGGGTGGGTACA"
 COMPLEMENT = str.maketrans("ACGT", "TGCA")
@@ -45,7 +46,7 @@ def single_guide(bundle, guide=GUIDE):
 
 class MergeTests(unittest.TestCase):
     def test_coefficient_data_preserved(self):
-        root = Path(__file__).resolve().parents[1] / "project13/data/cfd"
+        root = Path(__file__).resolve().parents[1] / "Project13_scoring/data/cfd"
         for filename in ("manifest.json", "bulge_manifest.json"):
             manifest = json.loads((root / filename).read_text(encoding="utf-8"))
             for record in manifest["files"].values():
@@ -197,11 +198,20 @@ class MergeTests(unittest.TestCase):
 
     def test_independent_module_imports(self):
         root = Path(__file__).resolve().parents[1]
-        for path in (root / "Project13_searching").glob("*.py"):
-            self.assertNotIn("from project13", path.read_text(encoding="utf-8"))
-        for path in (root / "project13/scoring").glob("*.py"):
-            self.assertNotIn("Project13_searching", path.read_text(encoding="utf-8"))
-        self.assertFalse((root / "project13/scoring/alignment.py").exists())
+        modules = {"Project13_generating", "Project13_searching", "Project13_scoring"}
+        for module in modules:
+            for path in (root / module).rglob("*.py"):
+                tree = ast.parse(path.read_text(encoding="utf-8"))
+                for node in ast.walk(tree):
+                    if isinstance(node, ast.Import):
+                        names = [alias.name for alias in node.names]
+                    elif isinstance(node, ast.ImportFrom) and node.level == 0:
+                        names = [node.module]
+                    else:
+                        continue
+                    self.assertFalse({name.split(".")[0] for name in names} & (modules - {module}), path)
+        self.assertFalse((root / "project13").exists())
+        self.assertFalse((root / "Project13_scoring/alignment.py").exists())
 
 
 if __name__ == "__main__":

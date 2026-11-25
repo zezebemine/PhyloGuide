@@ -1,0 +1,46 @@
+{
+  "v0": {
+    "config.json": "a03099877a58896cc106f9415830d0c3a6e8ac3e74bece09fa0d6104b38c11ac",
+    "digest": "457fc4d6f964c61e170747d02805a256301137bf7132cf042097341c531be9ac",
+    "groups.tsv": "fc6bf5136e8841efb67f58514321381de0f150642cbd04879f12bdc4c09f6d27",
+    "meta.json": "463624a67ecdc2f68ae8179a194ac12f1c02b82f7eeccfc190469cd69da0127a",
+    "refs.tsv": "ba6e4f73384cd0f3ad840eeac03aeb7ff45c58faff6464c44e7d4d458c5eae63",
+    "rules.json": "acb0b41a1a7863d890fd45b68af628f2fb6a2823936e3d2f6dd2e35dd311bb8b",
+    "scenarios.json": "686a828f4fe9ce5aebe61cab67c61a40af4277929e7f7ed0ce2e5fd31cbc0fa8",
+    "sequences.fasta": "ba96b96300a64a42fe844f74de66b48fe888904e70611bc9f56fa757d124c70f",
+    "tree.nwk": "512370b49a136d3a4cd955d290e59ca3f3cfc80ac58e9c78a21263f7bb040f6b"
+  },
+  "v1": {
+    "config.json": "f5eb5b8e2a3db9440058ef94daedef2f46e86140ae00a694121bd35f62d4cb81",
+    "digest": "32eafa4758159cf341c90f8461810c02be85fb2f577dff51284c8fb364238716",
+    "groups.tsv": "3eaf464b79dc44335e5db44f19616ee26c47b4af7bf7e5953cfd369a6515adab",
+    "meta.json": "3a20ba194994f72662f4db88d41b9769cc30c508a7cf2d85be2a1ca4e26e4369",
+    "refs.tsv": "c891728065609365da427df895978960baf2be7252e161ecedb105f3f637c469",
+    "rules.json": "acb0b41a1a7863d890fd45b68af628f2fb6a2823936e3d2f6dd2e35dd311bb8b",
+    "scenarios.json": "5acd914d4310cc5e73206686de335e581e0346fa41ed2af8bdec159f7e381309",
+    "sequences.fasta": "e3d814e5f12004286acdbedc745e54d2c4a017ed39fa999e010d302b491173a2",
+    "tree.nwk": "c3b435e02e88a453b9c5da48ee00a1f852dfbe2e07408f5575216655743ed52d"
+  },
+  "v2": {
+    "config.json": "c6bcc3017471e8f8f928b64a46a2f5b3f9ffb1265d296527964e0b36d41d2f79",
+    "digest": "9af7453afd5d4efe92c28654b83f97e27da8dff73032aca319d52a3552220b92",
+    "groups.tsv": "6972c020f031decd2fbcc813e820c5259f69e0e8ea304a689a0e08d8a0a650ec",
+    "meta.json": "235e4ce6d78d1aa344bdd343f82746cde2d5a532ae2a6e76dc467ba8b071ddd6",
+    "refs.tsv": "e2f67505e1b2931acbc8dabe310680204778e49a84ebff56b108bdb0e7fca6b7",
+    "rules.json": "acb0b41a1a7863d890fd45b68af628f2fb6a2823936e3d2f6dd2e35dd311bb8b",
+    "scenarios.json": "5acd914d4310cc5e73206686de335e581e0346fa41ed2af8bdec159f7e381309",
+    "sequences.fasta": "afa4bf801f147ea871ddb7ec3999fb9f98da5d9f923a8dc56612acac729b3dc8",
+    "tree.nwk": "32531d1244d98ed3be7c448e94fde46bc1621d6aee21f30b8043423e1ec0b900"
+  },
+  "v3": {
+    "config.json": "c544f822f34899ec2bcdcebc7310bd7bfba3456756a78de6c8bf7ab247d5752a",
+    "digest": "2c08d32a1c5c76b4c37cce219e5e282a3bc0f13291c2c5952b8e428c9c83de96",
+    "groups.tsv": "3eaf464b79dc44335e5db44f19616ee26c47b4af7bf7e5953cfd369a6515adab",
+    "meta.json": "3319f84bc80bd3723c80785df7c1846a35816a3a928a7ca59660bb4d1a6d23b5",
+    "refs.tsv": "c891728065609365da427df895978960baf2be7252e161ecedb105f3f637c469",
+    "rules.json": "acb0b41a1a7863d890fd45b68af628f2fb6a2823936e3d2f6dd2e35dd311bb8b",
+    "scenarios.json": "57cfa5a1269920536383b2e4eee3d06831b9847a5302347c22afc3003d5154dc",
+    "sequences.fasta": "37fbdefb479cd212301908aeee9f3c4f85af2d6de32f3d544da0ae4c079fbafc",
+    "tree.nwk": "c3b435e02e88a453b9c5da48ee00a1f852dfbe2e07408f5575216655743ed52d"
+  }
+}

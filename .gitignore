@@ -12,6 +12,8 @@ dist/
 
 # Example run output
 /output/
+/out/
+/generated_data/
 /scoring_output/
 /scoring_only/
 

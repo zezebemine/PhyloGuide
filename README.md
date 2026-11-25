@@ -1,9 +1,12 @@
-# Project 13 搜索与评分合并版 v1.7.0
+# Project 13 数据生成、搜索与评分 v1.8.0
 
-本版以两套独立模块完成完整流程。**搜索负责产生所有比对方案；评分负责查表、逐条计算 CFD、同一 PAM 选优、计算 CTSI 和 F。**
+三个独立模块完成完整流程。**生成器产生序列和元数据；搜索产生所有比对方案；评分查表计算 CFD、同一 PAM 选优、计算 CTSI 和 F。**
 
 ```text
-genes + task
+DatasetGenerator                          Project13_generating/
+生成外显子 FASTA、参考信息、树、物种分组与参数
+    │
+    │ 文件交接；run_project.py 转成 genes + task
     │
     ▼
 CandidateSearcher                         Project13_searching/
@@ -11,7 +14,7 @@ CandidateSearcher                         Project13_searching/
     │
     │ 普通字典 bundle / bundle.json
     ▼
-GuideScorer                               project13/scoring/
+GuideScorer                               Project13_scoring/
 每条 alignment 查表算 CFD
     → 同一 gRNA / 物种 / PAM 取最高可计算 CFD
     → 按物种汇总并计算 C、T、S、I
@@ -20,7 +23,19 @@ GuideScorer                               project13/scoring/
 
 ## 1. 直接运行
 
-Python 3.10 以上，无第三方运行依赖。在本目录执行：
+Python 3.10 以上，无第三方运行依赖。在仓库根目录执行完整流程：
+
+```powershell
+python run_project.py --generate v0 --seed 13 --scope wanted --output-dir output
+```
+
+已有生成数据时，从搜索开始：
+
+```powershell
+python run_project.py --dataset output/dataset --scope wanted_near --output-dir output_near
+```
+
+仍可直接使用现有的搜索输入：
 
 ```powershell
 python run_project.py --genes examples/genes.json --task examples/task.json --output-dir output
@@ -32,6 +47,9 @@ python run_project.py --genes examples/genes.json --task examples/task.json --ou
 
 ```text
 output/
+├── dataset/                  使用 --generate 时写出的原始数据集
+├── genes.json                转换后的搜索输入
+├── task.json                 本次 scope 对应的评分任务
 ├── bundle.json               搜索原始结果，含所有 alignment
 └── scoring/
     ├── scored_hits.tsv       所有方案的 CFD 和选中标记
@@ -43,16 +61,35 @@ output/
 对已有搜索结果单独评分：
 
 ```powershell
-python -m project13.scoring.cli --search-dir output/bundle.json --target-definition examples/task.json --output-dir scoring_only
+python -m Project13_scoring.cli --search-dir output/bundle.json --target-definition output/task.json --output-dir scoring_only
 ```
 
 `--search-dir` 也接受含 `bundle.json` 的目录，或含 `guides.tsv`、`hits.tsv`、`references.tsv`、`search_meta.json` 的目录。TSV 内的 `mismatch_details`、`gaps`、`annotations` 必须是 JSON 数组字符串。旧版只记录 target 序列、没有比对差异的 TSV 不属于本版接口。
 
-## 2. 用两个类连接
+## 2. 三个模块的独立入口
+
+单独生成数据，不运行搜索和评分：
+
+```powershell
+python -m Project13_generating.cli generate --preset v0 --seed 13 --out generated_data/v0
+```
+
+也可以通过类运行：
+
+```python
+from Project13_generating import DatasetGenerator
+
+DatasetGenerator(preset="v0", seed=13).run("generated_data/v0")
+```
+
+根目录负责文件转换，搜索和评分继续通过普通字典交接：
 
 ```python
 from Project13_searching import CandidateSearcher
-from project13.scoring import GuideScorer
+from Project13_scoring import GuideScorer
+from run_project import load_generated_inputs
+
+genes, task = load_generated_inputs("generated_data/v0", scope="wanted")
 
 # 第一部分：只做搜索和比对。
 bundle = CandidateSearcher().run(
@@ -70,9 +107,15 @@ result.species_scores   # 物种内汇总
 result.guides           # 按 F 排列的结果
 ```
 
-搜索不导入评分模块；评分不导入搜索模块。最外层 `run_project.py` 只连接这两个类。
+三个模块均不导入另外两个模块。最外层 `run_project.py` 负责连接三个公开入口。目录名就是 Python 导入名，旧的 `project13.scoring` 路径已取消。
 
-## 3. 两部分交接什么
+数据交接和生成器的其他功能见 [生成端说明](Project13_generating/README.md)。
+
+## 3. 交接什么
+
+生成端输出 `sequences.fasta`、`refs.tsv`、`config.json` 等文件。根目录的 `load_generated_inputs()` 读取这些文件：每条外显子作为一个独立参考片段，覆盖片段的区间标为 exon/CDS；不会拼接外显子而制造人工接头。原始外显子序号和 CDS 累计偏移仍保留在 `refs.tsv`。
+
+`--scope` 决定 wanted 物种；其余物种组成 unwanted。`wanted_near` 会把 wanted 与 near 都纳入目标范围；`single` 只选一个目标物种。两组所有物种的目标基因均使用配置中的 `target_gene`。原始 FASTA 和生成器参数不变。
 
 `bundle` 包含 `guides`、`hits`、`references`、`search_meta` 四项。一个 hit 表示**一个 PAM 位点的一种比对方案**，同一位点可有多行。
 
@@ -136,23 +179,31 @@ F=\frac{C\times T}{(1+S/s_0)(1+I/i_0)},\qquad s_0=i_0=1
 
 搜索结果 `search_complete` 指搜索空间内已完成枚举，与 CFD 系数是否齐全是两件事。搜索限于输入参考片段，并沿原搜索代码只建立具有完整 20 nt 空间的 PAM 索引。
 
-Mismatch/PAM 数据和单 bulge 数据来源见 `project13/data/cfd/` 的两个 manifest。固定 guide 的位置转移、bulge 与 mismatch/PAM 相乘，以及 CTSI/F 均属于项目建模；F 不是经过实验校准的编辑概率。
+Mismatch/PAM 数据和单 bulge 数据来源见 `Project13_scoring/data/cfd/` 的两个 manifest。固定 guide 的位置转移、bulge 与 mismatch/PAM 相乘，以及 CTSI/F 均属于项目建模；F 不是经过实验校准的编辑概率。
 
 ## 6. 主要文件
 
 | 文件 | 职责 |
 |---|---|
+| `Project13_generating/generator.py` | 生成器的类入口，调用原有生成算法 |
+| `Project13_generating/config.py`、`evolve.py`、`scenarios.py` | 原包的参数、演化与受控相似拷贝生成 |
+| `Project13_generating/refscan/` | 可选的参考扫描、规则标签和自检；搜索/评分不依赖它 |
+| `run_project.py` | 读取生成文件，连接三个模块 |
 | `Project13_searching/aligner.py` | 枚举全部允许的比对方案，生成错配、gap 和展示序列 |
 | `Project13_searching/search_output.py` | 整理交给评分的统一数据 |
-| `project13/scoring/cfd.py`、`bulge.py` | 读系数表并计算单条方案的 CFD |
-| `project13/scoring/pipeline.py` | 逐条评分、同 PAM 选优，串起后续计算 |
-| `project13/scoring/classification.py`、`numeric.py` | 判断 T/S/I 角色，汇总 CTSI、F 和排名 |
-| `project13/scoring/validation.py` | 简单字段转换和 gap 坐标映射；不再重新比对 |
-| `project13/scoring/guide_scorer.py` | 评分的用户类入口 |
-| `project13/scoring/io.py`、`cli.py` | 文件读写与命令行入口 |
+| `Project13_scoring/cfd.py`、`bulge.py` | 读系数表并计算单条方案的 CFD |
+| `Project13_scoring/pipeline.py` | 逐条评分、同 PAM 选优，串起后续计算 |
+| `Project13_scoring/classification.py`、`numeric.py` | 判断 T/S/I 角色，汇总 CTSI、F 和排名 |
+| `Project13_scoring/validation.py` | 简单字段转换和 gap 坐标映射；不再重新比对 |
+| `Project13_scoring/guide_scorer.py` | 评分的用户类入口 |
+| `Project13_scoring/io.py`、`cli.py` | 文件读写与命令行入口 |
 
 测试：
 
 ```powershell
 python -B -m unittest discover -s tests -v
 ```
+
+部分原包测试需要先生成 `out/v0`、`out/v3` 并运行参考扫描和标签。完整验证步骤见生成端说明；已验证 67 项测试全部通过，四套预设的数据指纹与原包一致。
+
+参考扫描与项目搜索采用不同规则：前者使用 PAM 近端 12 nt 完全一致、远端最多 2 个错配，不含 gap；项目搜索使用指定 wanted 物种产生候选，默认允许总编辑距离 3 和单个 1 nt bulge。两套候选数量和 hits 格式可能不同，不能把参考 `hits.tsv` 直接交给评分。以后 benchmark 应按 spacer 序列匹配候选，并明确两边的搜索范围。本版未新增 benchmark 指标计算。

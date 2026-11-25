@@ -10,7 +10,7 @@ import csv
 import json
 from pathlib import Path
 
-DEFAULT_BULGE_MANIFEST = Path(__file__).resolve().parents[1] / "data" / "cfd" / "bulge_manifest.json"
+DEFAULT_BULGE_MANIFEST = Path(__file__).resolve().parent / "data" / "cfd" / "bulge_manifest.json"
 RNA_COMPLEMENT = {"A": "U", "T": "A", "C": "G", "G": "C"}
 
 

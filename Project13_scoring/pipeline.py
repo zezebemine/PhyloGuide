@@ -57,7 +57,7 @@ def score_guides(guides, hits, references, search_meta, target_definition, scori
     wanted_count, unwanted_count = len(task["wanted_species"]), len(task["unwanted_species"])
     run = {
         "status": state, "created_at_utc": datetime.now(timezone.utc).isoformat(),
-        "implementation_version": "1.7.0", "candidate_count": len(guides),
+        "implementation_version": "1.8.0", "candidate_count": len(guides),
         "ranking_pool_size": len(scores), "unique_site_count": len(sites),
         "unique_alignment_count": len(hits), "unsupported_guide_ids": sorted(incomplete),
         "unsupported_alignment_count": len(unsupported),

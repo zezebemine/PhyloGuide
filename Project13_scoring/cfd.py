@@ -5,7 +5,7 @@ from pathlib import Path
 
 from .models import SiteCfdResult
 
-DEFAULT_MANIFEST = Path(__file__).resolve().parents[1] / "data" / "cfd" / "manifest.json"
+DEFAULT_MANIFEST = Path(__file__).resolve().parent / "data" / "cfd" / "manifest.json"
 DNA_COMPLEMENT = {"A": "T", "T": "A", "C": "G", "G": "C"}
 
 
