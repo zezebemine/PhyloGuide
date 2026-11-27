@@ -1,4 +1,4 @@
-# Project 13 数据生成、搜索、评分与 Benchmark
+# Project 13 数据生成、搜索、评分与 Alignment Benchmark
 
 项目包含四个模块：**generating 生成序列和元数据；searching 搜索所有允许的比对方案；scoring 计算 CFD、CTSI 和 F 并排名；benchmark 使用固定输入评估搜索算法的时间、内存和完整性。**
 
@@ -34,7 +34,7 @@ bmi3_ica_project13/
 │   ├── models.py、validation.py      # 数据模型与字段处理
 │   ├── io.py、cli.py                 # 文件与命令行入口
 │   └── data/                        # 评分系数及来源
-├── Project13_benchmark/              # 独立 alignment benchmark
+├── Project13_alignment_benchmark/              # 独立 alignment benchmark
 │   ├── __init__.py、__main__.py      # Python 接口与命令行入口
 │   ├── benchmark_runner.py           # 实验调度、内存监测与结果保存
 │   ├── config.py                     # 路径、重复次数与超时
@@ -66,7 +66,7 @@ bmi3_ica_project13/
 
 树中合写的文件名表示同目录下的独立文件，省略了部分辅助文件和 `__init__.py`。`results/<label>/` 展示新运行的输出格式；现有 `baseline/` 还保留早期历史目录。`.venv/`、`__pycache__/` 和 `*.egg-info/` 是本地环境、缓存或安装生成信息，已加入 Git 忽略规则。
 
-Benchmark 每套实验只保存一个最终 CSV，绘图另行执行。CSV 位于 `Project13_benchmark/results/<label>/`，图片默认位于根目录 `benchmark_figures/`；第三方工具安装、实验设计及命令见[第 7 节](#7-alignment-benchmark)。
+Benchmark 每套实验只保存一个最终 CSV，绘图另行执行。CSV 位于 `Project13_alignment_benchmark/results/<label>/`，图片默认位于根目录 `benchmark_figures/`；第三方工具安装、实验设计及命令见[第 7 节](#7-alignment-benchmark)。
 
 ```text
 DatasetGenerator                          Project13_generating/
@@ -263,9 +263,9 @@ Mismatch/PAM 数据和单 bulge 数据来源见 `Project13_scoring/data/cfd/` �
 | `Project13_scoring/validation.py` | 简单字段转换和 gap 坐标映射；不再重新比对 |
 | `Project13_scoring/guide_scorer.py` | 评分的用户类入口 |
 | `Project13_scoring/io.py`、`cli.py` | 文件读写与命令行入口 |
-| `Project13_benchmark/benchmark_runner.py`、`worker.py` | 调度四种搜索方法，在独立进程中测量并保存一个最终 CSV |
-| `Project13_benchmark/simulation.py`、`realdata.py` | 准备两套固定输入，汇总模拟实验和真实案例统计 |
-| `Project13_benchmark/adapters/`、`plots/` | 第三方工具适配，以及从 CSV 生成两张最终图 |
+| `Project13_alignment_benchmark/benchmark_runner.py`、`worker.py` | 调度四种搜索方法，在独立进程中测量并保存一个最终 CSV |
+| `Project13_alignment_benchmark/simulation.py`、`realdata.py` | 准备两套固定输入，汇总模拟实验和真实案例统计 |
+| `Project13_alignment_benchmark/adapters/`、`plots/` | 第三方工具适配，以及从 CSV 生成两张最终图 |
 
 测试：
 
@@ -279,7 +279,7 @@ python -B -m unittest discover -s tests -v
 
 ## 7. Alignment benchmark
 
-本节统一说明 `Project13_benchmark/`。下文单独写出的 `data/`、`results/`、`tools/` 路径均相对于该模块；所有命令从项目根目录执行。
+本节统一说明 `Project13_alignment_benchmark/`。下文单独写出的 `data/`、`results/`、`tools/` 路径均相对于该模块；所有命令从项目根目录执行。
 
 独立的 alignment benchmark 模块。比较穷举、当前 `Project13_searching.CandidateSearcher`、SWOffinder 和 BLAST 的运行时间、峰值内存与位点召回率，不包含 scoring 或 guide 排名评估。
 
@@ -288,7 +288,7 @@ python -B -m unittest discover -s tests -v
 ### 工程结构
 
 ```text
-Project13_benchmark/
+Project13_alignment_benchmark/
 ├── __init__.py             # 对外提供 BenchmarkConfig、BenchmarkRunner
 ├── __main__.py             # prepare / run / plot 命令行入口
 ├── config.py               # 路径、种子、重复次数和超时
@@ -318,16 +318,16 @@ python3 -m venv .venv
 .venv/bin/python -m pip install "matplotlib>=3.9,<4" "numpy>=2,<3" "pandas>=2,<4" "psutil>=7,<8"
 
 # 用当前代码重跑模拟实验，保存为一个新版本
-.venv/bin/python -m Project13_benchmark run --suite simulation --label memory_optimized
+.venv/bin/python -m Project13_alignment_benchmark run --suite simulation --label memory_optimized
 
 # 重跑真实数据
-.venv/bin/python -m Project13_benchmark run --suite real --label memory_optimized
+.venv/bin/python -m Project13_alignment_benchmark run --suite real --label memory_optimized
 
 # 用新结果更新对应最终图
-.venv/bin/python -m Project13_benchmark plot --suite simulation \
-  --results Project13_benchmark/results/memory_optimized/simulation.csv
-.venv/bin/python -m Project13_benchmark plot --suite real \
-  --results Project13_benchmark/results/memory_optimized/real.csv
+.venv/bin/python -m Project13_alignment_benchmark plot --suite simulation \
+  --results Project13_alignment_benchmark/results/memory_optimized/simulation.csv
+.venv/bin/python -m Project13_alignment_benchmark plot --suite real \
+  --results Project13_alignment_benchmark/results/memory_optimized/real.csv
 ```
 
 也可以用 `--image /其他目录/图片.png` 预览，避免覆盖最终图。公开图片目录始终只保留：
@@ -342,7 +342,7 @@ python3 -m venv .venv
 ### Python 接口
 
 ```python
-from Project13_benchmark import BenchmarkConfig, BenchmarkRunner
+from Project13_alignment_benchmark import BenchmarkConfig, BenchmarkRunner
 
 runner = BenchmarkRunner(BenchmarkConfig())
 results = runner.run(suite="simulation", label="memory_optimized")
@@ -353,7 +353,7 @@ runner.plot("simulation", results)
 
 ### 第三方 benchmark 工具安装
 
-`Project13_benchmark/tools/` 已加入 `.gitignore`，不会随 Git 下载。它只用于本机安装的外部对照工具，不存放自研算法或输入数据。以下命令均从项目根目录执行；已安装工具的电脑无需重新下载。
+`Project13_alignment_benchmark/tools/` 已加入 `.gitignore`，不会随 Git 下载。它只用于本机安装的外部对照工具，不存放自研算法或输入数据。以下命令均从项目根目录执行；已安装工具的电脑无需重新下载。
 
 #### 1. 安装 Java JDK
 
@@ -371,13 +371,13 @@ javac -version
 官方仓库：[OrensteinLab/SWOffinder](https://github.com/OrensteinLab/SWOffinder)。固定到现有测量使用的提交，避免下载新版本改变算法行为：
 
 ```bash
-mkdir -p Project13_benchmark/tools
-git clone https://github.com/OrensteinLab/SWOffinder.git Project13_benchmark/tools/SWOffinder
-git -C Project13_benchmark/tools/SWOffinder checkout c35d4183cef2f758fb22c2be66edb6919ea10171
-javac -d Project13_benchmark/tools/SWOffinder/bin Project13_benchmark/tools/SWOffinder/SmithWatermanOffTarget/*.java
+mkdir -p Project13_alignment_benchmark/tools
+git clone https://github.com/OrensteinLab/SWOffinder.git Project13_alignment_benchmark/tools/SWOffinder
+git -C Project13_alignment_benchmark/tools/SWOffinder checkout c35d4183cef2f758fb22c2be66edb6919ea10171
+javac -d Project13_alignment_benchmark/tools/SWOffinder/bin Project13_alignment_benchmark/tools/SWOffinder/SmithWatermanOffTarget/*.java
 
 # 检查编译结果和工具入口
-java -cp Project13_benchmark/tools/SWOffinder/bin SmithWatermanOffTarget.SmithWatermanOffTargetSearchAlign --help
+java -cp Project13_alignment_benchmark/tools/SWOffinder/bin SmithWatermanOffTarget.SmithWatermanOffTargetSearchAlign --help
 ```
 
 源码及许可证随官方仓库下载；使用时引用其 [SWOffinder 论文](https://www.sciencedirect.com/science/article/pii/S2589004223026342)。
@@ -389,13 +389,13 @@ java -cp Project13_benchmark/tools/SWOffinder/bin SmithWatermanOffTarget.SmithWa
 本机为 Apple Silicon macOS，下载和解压命令为：
 
 ```bash
-mkdir -p Project13_benchmark/tools
+mkdir -p Project13_alignment_benchmark/tools
 curl -fL https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.17.0/ncbi-blast-2.17.0+-aarch64-macosx.tar.gz -o /tmp/project13-blast-2.17.0.tar.gz
-tar -xzf /tmp/project13-blast-2.17.0.tar.gz -C Project13_benchmark/tools
+tar -xzf /tmp/project13-blast-2.17.0.tar.gz -C Project13_alignment_benchmark/tools
 
 # 检查两个实际使用的程序
-Project13_benchmark/tools/ncbi-blast-2.17.0+/bin/blastn -version
-Project13_benchmark/tools/ncbi-blast-2.17.0+/bin/makeblastdb -version
+Project13_alignment_benchmark/tools/ncbi-blast-2.17.0+/bin/blastn -version
+Project13_alignment_benchmark/tools/ncbi-blast-2.17.0+/bin/makeblastdb -version
 ```
 
 其他平台在同一官方目录选取对应安装包：Intel macOS 使用 `x64-macosx`，Linux x86_64 使用 `x64-linux`，Linux ARM64 使用 `aarch64-linux`。若用系统包管理器安装，也应核对实际版本。
@@ -403,7 +403,7 @@ Project13_benchmark/tools/ncbi-blast-2.17.0+/bin/makeblastdb -version
 按上述目录安装后，benchmark 默认即可找到工具：
 
 ```text
-Project13_benchmark/tools/
+Project13_alignment_benchmark/tools/
 ├── SWOffinder/
 │   ├── SmithWatermanOffTarget/    # 官方 Java 源码
 │   └── bin/                      # javac 编译输出
@@ -418,7 +418,7 @@ Project13_benchmark/tools/
 通过命令行传入实际路径，无需修改源码：
 
 ```bash
-.venv/bin/python -m Project13_benchmark run --suite real --label tool_setup_check \
+.venv/bin/python -m Project13_alignment_benchmark run --suite real --label tool_setup_check \
   --swoffinder /absolute/path/to/SWOffinder \
   --blast-bin /absolute/path/to/blast/bin \
   --java /absolute/path/to/jdk/bin/java
@@ -429,7 +429,7 @@ Project13_benchmark/tools/
 
 ### 输入与结果在哪里
 
-以下路径均相对于 `Project13_benchmark/`：
+以下路径均相对于 `Project13_alignment_benchmark/`：
 
 | 内容 | 位置 |
 |---|---|
@@ -445,8 +445,8 @@ Project13_benchmark/tools/
 现有 baseline 已转换为这两个 CSV，原测量数值不变。此前保存的历史结果目录暂时保留，新运行不会再生成这些中间文件。重新绘制 baseline 图：
 
 ```bash
-.venv/bin/python -m Project13_benchmark plot --suite simulation
-.venv/bin/python -m Project13_benchmark plot --suite real
+.venv/bin/python -m Project13_alignment_benchmark plot --suite simulation
+.venv/bin/python -m Project13_alignment_benchmark plot --suite real
 ```
 
 ### 模拟实验设计
@@ -470,8 +470,8 @@ Project13_benchmark/tools/
 生成新输入是独立操作，不在每次测量前自动执行。保留当前冻结数据作优化前后比较；若要重新生成，写到一个新目录：
 
 ```bash
-.venv/bin/python -m Project13_benchmark prepare --suite simulation --data /tmp/new_benchmark_data
-.venv/bin/python -m Project13_benchmark run --suite simulation --data /tmp/new_benchmark_data --label regenerated
+.venv/bin/python -m Project13_alignment_benchmark prepare --suite simulation --data /tmp/new_benchmark_data
+.venv/bin/python -m Project13_alignment_benchmark run --suite simulation --data /tmp/new_benchmark_data --label regenerated
 ```
 
 ### 真实数据
