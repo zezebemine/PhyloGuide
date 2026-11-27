@@ -1,0 +1,6 @@
+{
+  "url": "https://rest.ensembl.org/lookup/symbol/nomascus_leucogenys/HBB?expand=1;content-type=application/json",
+  "sha256": "fb987f04764c800c7f218f4d15900e31b159c870340c5076ef588c9ffef2f564",
+  "bytes": 1867,
+  "file_modified_utc": "2026-11-26T14:06:23.080874+00:00"
+}

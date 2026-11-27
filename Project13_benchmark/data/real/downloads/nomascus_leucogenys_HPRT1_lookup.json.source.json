@@ -1,0 +1,6 @@
+{
+  "url": "https://rest.ensembl.org/lookup/symbol/nomascus_leucogenys/HPRT1?expand=1;content-type=application/json",
+  "sha256": "85d214466b8e13e3821686cf9a6a57f8f26d9b7da1d368433d799daf1f2bad90",
+  "bytes": 5169,
+  "file_modified_utc": "2026-11-26T14:06:20.880552+00:00"
+}

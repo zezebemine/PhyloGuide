@@ -1,0 +1,212 @@
+{
+  "ATGCTCAAGGAAATTCTACG": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "+",
+      "pam_start": 5438,
+      "pam_end": 5441
+    }
+  ],
+  "TATGGTCGACTATTCCCGGC": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "-",
+      "pam_start": 6050,
+      "pam_end": 6053
+    }
+  ],
+  "ACGTCTTCCCGGAAGATGAC": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "+",
+      "pam_start": 3347,
+      "pam_end": 3350
+    }
+  ],
+  "ATATTTATGATTCTCGCGAT": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "-",
+      "pam_start": 7692,
+      "pam_end": 7695
+    }
+  ],
+  "CAGGCAAGAAGGCTCTATCT": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "+",
+      "pam_start": 8834,
+      "pam_end": 8837
+    }
+  ],
+  "GTTATAGATTACAGGCAAGA": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "+",
+      "pam_start": 8823,
+      "pam_end": 8826
+    }
+  ],
+  "AGGTTCAGAGGCTGCTGGGC": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "+",
+      "pam_start": 7105,
+      "pam_end": 7108
+    }
+  ],
+  "TCAGATGGTGTTCAAATGGC": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "-",
+      "pam_start": 6035,
+      "pam_end": 6038
+    },
+    {
+      "reference_id": "t01_GENE",
+      "strand": "-",
+      "pam_start": 5995,
+      "pam_end": 5998
+    }
+  ],
+  "TTAGGCTTGCGCTTGTACGA": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "-",
+      "pam_start": 2374,
+      "pam_end": 2377
+    }
+  ],
+  "GCATTTGGCTATTTCACGAT": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "+",
+      "pam_start": 5434,
+      "pam_end": 5437
+    }
+  ],
+  "CTTTTGTAGTCGTGATGTTC": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "+",
+      "pam_start": 3998,
+      "pam_end": 4001
+    }
+  ],
+  "ATCGTGAAATAGCCAAATGC": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "-",
+      "pam_start": 5411,
+      "pam_end": 5414
+    }
+  ],
+  "GACCATACGACCCAATAAGC": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "+",
+      "pam_start": 6086,
+      "pam_end": 6089
+    }
+  ],
+  "TTTGTGGGAGTGGAAGAATA": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "+",
+      "pam_start": 61,
+      "pam_end": 64
+    }
+  ],
+  "GCATTTGGCTATGTCACTAT": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "+",
+      "pam_start": 5410,
+      "pam_end": 5413
+    }
+  ],
+  "ACAAGCGCAAGCCTAACCCT": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "+",
+      "pam_start": 2401,
+      "pam_end": 2404
+    }
+  ],
+  "CTAGACGCCCGGACGATTTG": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "+",
+      "pam_start": 45,
+      "pam_end": 48
+    },
+    {
+      "reference_id": "t01_GENE",
+      "strand": "+",
+      "pam_start": 45,
+      "pam_end": 48
+    }
+  ],
+  "ATTTTAGATTAGATCCTGCC": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "+",
+      "pam_start": 6056,
+      "pam_end": 6059
+    }
+  ],
+  "ACGCGTAAAATACCACAGCT": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "+",
+      "pam_start": 8801,
+      "pam_end": 8804
+    }
+  ],
+  "GGATACTCCAGAGAAAGTAC": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "-",
+      "pam_start": 7730,
+      "pam_end": 7733
+    }
+  ],
+  "CATTTGAGATTAGATCCTGC": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "+",
+      "pam_start": 6095,
+      "pam_end": 6098
+    }
+  ],
+  "CCACTGTGAAAATATCCCGT": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "+",
+      "pam_start": 7675,
+      "pam_end": 7678
+    },
+    {
+      "reference_id": "t01_GENE",
+      "strand": "+",
+      "pam_start": 7637,
+      "pam_end": 7640
+    }
+  ],
+  "AGAAGCATAAATATGCGTAT": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "+",
+      "pam_start": 7759,
+      "pam_end": 7762
+    }
+  ],
+  "TGTAGTTATCCCAGTAGCAG": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "-",
+      "pam_start": 7063,
+      "pam_end": 7066
+    }
+  ]
+}

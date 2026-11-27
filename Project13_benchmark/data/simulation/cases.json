@@ -1,0 +1,1175 @@
+{
+  "suite": "simulation",
+  "cases": [
+    {
+      "name": "workload_span21000_taxa8_background_genes2_guides24_s13",
+      "input": "cases/workload_span21000_taxa8_background_genes2_guides24_s13/input.json",
+      "sha256": "a4aee366222b6ec66d0f9ae8a85c56b521171de8e997b49e237ceda0f65734fb",
+      "seed": 13,
+      "group": "workload",
+      "settings": {
+        "span": 21000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "span",
+          "value": 21000
+        }
+      ]
+    },
+    {
+      "name": "workload_span21000_taxa8_background_genes2_guides24_s29",
+      "input": "cases/workload_span21000_taxa8_background_genes2_guides24_s29/input.json",
+      "sha256": "e7a6e2c07cb0349e18795d328e8d30b505ef062632cbce858159be0429c065ea",
+      "seed": 29,
+      "group": "workload",
+      "settings": {
+        "span": 21000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "span",
+          "value": 21000
+        }
+      ]
+    },
+    {
+      "name": "workload_span21000_taxa8_background_genes2_guides24_s47",
+      "input": "cases/workload_span21000_taxa8_background_genes2_guides24_s47/input.json",
+      "sha256": "e616fbeed646f3aba9c34364c21b32b1ac2cf9ea2ade3b616c02491fdfc1798e",
+      "seed": 47,
+      "group": "workload",
+      "settings": {
+        "span": 21000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "span",
+          "value": 21000
+        }
+      ]
+    },
+    {
+      "name": "workload_span3000_taxa8_background_genes2_guides24_s13",
+      "input": "cases/workload_span3000_taxa8_background_genes2_guides24_s13/input.json",
+      "sha256": "e5f3d38eae22556d6e5224ed56be53bf5ef98bc60f0850deb24d85d36e675f5f",
+      "seed": 13,
+      "group": "workload",
+      "settings": {
+        "span": 3000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "span",
+          "value": 3000
+        }
+      ]
+    },
+    {
+      "name": "workload_span3000_taxa8_background_genes2_guides24_s29",
+      "input": "cases/workload_span3000_taxa8_background_genes2_guides24_s29/input.json",
+      "sha256": "51e64b58240f044139a1e827e729e7b1cf731e54ee35a7b4c07fd9e0071eac33",
+      "seed": 29,
+      "group": "workload",
+      "settings": {
+        "span": 3000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "span",
+          "value": 3000
+        }
+      ]
+    },
+    {
+      "name": "workload_span3000_taxa8_background_genes2_guides24_s47",
+      "input": "cases/workload_span3000_taxa8_background_genes2_guides24_s47/input.json",
+      "sha256": "abe970ece1607a32b0bf20af281d1b3b9c4c2e6febc5e21e4c8c1a4f592d4af1",
+      "seed": 47,
+      "group": "workload",
+      "settings": {
+        "span": 3000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "span",
+          "value": 3000
+        }
+      ]
+    },
+    {
+      "name": "workload_span9000_taxa16_background_genes2_guides24_s13",
+      "input": "cases/workload_span9000_taxa16_background_genes2_guides24_s13/input.json",
+      "sha256": "7e992faea555f62df3a973eabf81d33f9a0123ccdc30ce152539175af2290c77",
+      "seed": 13,
+      "group": "workload",
+      "settings": {
+        "span": 9000,
+        "taxa": 16,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "taxa",
+          "value": 16
+        }
+      ]
+    },
+    {
+      "name": "workload_span9000_taxa16_background_genes2_guides24_s29",
+      "input": "cases/workload_span9000_taxa16_background_genes2_guides24_s29/input.json",
+      "sha256": "9f4619d71bbb929f481a7e789fb926290e00fe34f426a0b1d42aaa49301fee2a",
+      "seed": 29,
+      "group": "workload",
+      "settings": {
+        "span": 9000,
+        "taxa": 16,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "taxa",
+          "value": 16
+        }
+      ]
+    },
+    {
+      "name": "workload_span9000_taxa16_background_genes2_guides24_s47",
+      "input": "cases/workload_span9000_taxa16_background_genes2_guides24_s47/input.json",
+      "sha256": "dc83eadbf9f136f1ec73f65545d238f7e5357ea38480a28393d7e3857a710412",
+      "seed": 47,
+      "group": "workload",
+      "settings": {
+        "span": 9000,
+        "taxa": 16,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "taxa",
+          "value": 16
+        }
+      ]
+    },
+    {
+      "name": "workload_span9000_taxa32_background_genes2_guides24_s13",
+      "input": "cases/workload_span9000_taxa32_background_genes2_guides24_s13/input.json",
+      "sha256": "28ca563de6cb1f4223bf29ff54d78186528af9ba5f82b48efcb91abce4f5e42a",
+      "seed": 13,
+      "group": "workload",
+      "settings": {
+        "span": 9000,
+        "taxa": 32,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "taxa",
+          "value": 32
+        }
+      ]
+    },
+    {
+      "name": "workload_span9000_taxa32_background_genes2_guides24_s29",
+      "input": "cases/workload_span9000_taxa32_background_genes2_guides24_s29/input.json",
+      "sha256": "6bbbe596353c920d4f3588e244b991ca63a38e8c3f4bac7764562c08fe284a39",
+      "seed": 29,
+      "group": "workload",
+      "settings": {
+        "span": 9000,
+        "taxa": 32,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "taxa",
+          "value": 32
+        }
+      ]
+    },
+    {
+      "name": "workload_span9000_taxa32_background_genes2_guides24_s47",
+      "input": "cases/workload_span9000_taxa32_background_genes2_guides24_s47/input.json",
+      "sha256": "f964b3c4c88f5b5d1f487c6bc1ee13114c88e77afd5a48832237676e29028c69",
+      "seed": 47,
+      "group": "workload",
+      "settings": {
+        "span": 9000,
+        "taxa": 32,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "taxa",
+          "value": 32
+        }
+      ]
+    },
+    {
+      "name": "workload_span9000_taxa8_background_genes10_guides24_s13",
+      "input": "cases/workload_span9000_taxa8_background_genes10_guides24_s13/input.json",
+      "sha256": "73d88dc8ee656f6096f142b1775c5ff3f328e6929ab7c2a724f836b1c9c8c1b4",
+      "seed": 13,
+      "group": "workload",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 10,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "background_genes",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "name": "workload_span9000_taxa8_background_genes10_guides24_s29",
+      "input": "cases/workload_span9000_taxa8_background_genes10_guides24_s29/input.json",
+      "sha256": "722c8f17892fb410cec0b77bb474846c7d319f1a8784ffc8109eb3857c7aa832",
+      "seed": 29,
+      "group": "workload",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 10,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "background_genes",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "name": "workload_span9000_taxa8_background_genes10_guides24_s47",
+      "input": "cases/workload_span9000_taxa8_background_genes10_guides24_s47/input.json",
+      "sha256": "e3e1685c83b973da31723ded5e2bd10e285719a49eaa8af38468fffe3e17ceff",
+      "seed": 47,
+      "group": "workload",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 10,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "background_genes",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "name": "workload_span9000_taxa8_background_genes2_guides12_s13",
+      "input": "cases/workload_span9000_taxa8_background_genes2_guides12_s13/input.json",
+      "sha256": "765a2312857dc03c81acdaca7f462b91f2263eba1324e40aceae18f8f230c62d",
+      "seed": 13,
+      "group": "workload",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 12,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "guides",
+          "value": 12
+        }
+      ]
+    },
+    {
+      "name": "workload_span9000_taxa8_background_genes2_guides12_s29",
+      "input": "cases/workload_span9000_taxa8_background_genes2_guides12_s29/input.json",
+      "sha256": "ad463fb2eebafb17a1400c9b99bc04776b3b8df158c8e26f0b9126e13ed8a1b8",
+      "seed": 29,
+      "group": "workload",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 12,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "guides",
+          "value": 12
+        }
+      ]
+    },
+    {
+      "name": "workload_span9000_taxa8_background_genes2_guides12_s47",
+      "input": "cases/workload_span9000_taxa8_background_genes2_guides12_s47/input.json",
+      "sha256": "64b53b24744fc95adced917fcadb2141a7d3ae008ac8beda3afb537044891b17",
+      "seed": 47,
+      "group": "workload",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 12,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "guides",
+          "value": 12
+        }
+      ]
+    },
+    {
+      "name": "workload_span9000_taxa8_background_genes2_guides24_s13",
+      "input": "cases/workload_span9000_taxa8_background_genes2_guides24_s13/input.json",
+      "sha256": "a3bbccd58cc5ae9064318abd6796f94f1c13a311000d1f91f0d15ef87d8c5f40",
+      "seed": 13,
+      "group": "workload",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "span",
+          "value": 9000
+        },
+        {
+          "axis": "taxa",
+          "value": 8
+        },
+        {
+          "axis": "background_genes",
+          "value": 2
+        },
+        {
+          "axis": "guides",
+          "value": 24
+        }
+      ]
+    },
+    {
+      "name": "workload_span9000_taxa8_background_genes2_guides24_s29",
+      "input": "cases/workload_span9000_taxa8_background_genes2_guides24_s29/input.json",
+      "sha256": "1ebfbb69ada0432a1fb844674eb6a07a73ddd60758e3a4879c5dfc260f349d20",
+      "seed": 29,
+      "group": "workload",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "span",
+          "value": 9000
+        },
+        {
+          "axis": "taxa",
+          "value": 8
+        },
+        {
+          "axis": "background_genes",
+          "value": 2
+        },
+        {
+          "axis": "guides",
+          "value": 24
+        }
+      ]
+    },
+    {
+      "name": "workload_span9000_taxa8_background_genes2_guides24_s47",
+      "input": "cases/workload_span9000_taxa8_background_genes2_guides24_s47/input.json",
+      "sha256": "8fd10e7cddbcdf1f700d44099952b84fb9197b733f2888046eedc378478dd3af",
+      "seed": 47,
+      "group": "workload",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "span",
+          "value": 9000
+        },
+        {
+          "axis": "taxa",
+          "value": 8
+        },
+        {
+          "axis": "background_genes",
+          "value": 2
+        },
+        {
+          "axis": "guides",
+          "value": 24
+        }
+      ]
+    },
+    {
+      "name": "workload_span9000_taxa8_background_genes2_guides48_s13",
+      "input": "cases/workload_span9000_taxa8_background_genes2_guides48_s13/input.json",
+      "sha256": "b2783408b853accd4433660a2ddc2856456e7f7a49494768f4b0ae1766be56b6",
+      "seed": 13,
+      "group": "workload",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 48,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "guides",
+          "value": 48
+        }
+      ]
+    },
+    {
+      "name": "workload_span9000_taxa8_background_genes2_guides48_s29",
+      "input": "cases/workload_span9000_taxa8_background_genes2_guides48_s29/input.json",
+      "sha256": "951eb5d97e41355770bf845b8685a50ab2618735d28b4803dd8c2252e92c6d5b",
+      "seed": 29,
+      "group": "workload",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 48,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "guides",
+          "value": 48
+        }
+      ]
+    },
+    {
+      "name": "workload_span9000_taxa8_background_genes2_guides48_s47",
+      "input": "cases/workload_span9000_taxa8_background_genes2_guides48_s47/input.json",
+      "sha256": "93b274a23cd1449a82e0018ef7bc0e232edceb352a812d8f6900820c835d9ab6",
+      "seed": 47,
+      "group": "workload",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 48,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "guides",
+          "value": 48
+        }
+      ]
+    },
+    {
+      "name": "workload_span9000_taxa8_background_genes5_guides24_s13",
+      "input": "cases/workload_span9000_taxa8_background_genes5_guides24_s13/input.json",
+      "sha256": "a0c3046938646720f45b11f6ad549b1b0c18876041fa1847e09c3a2912830231",
+      "seed": 13,
+      "group": "workload",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 5,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "background_genes",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "name": "workload_span9000_taxa8_background_genes5_guides24_s29",
+      "input": "cases/workload_span9000_taxa8_background_genes5_guides24_s29/input.json",
+      "sha256": "a7e89a49006ea7a0bc1138463781c764635230d98d0024fb054352dae5eb5619",
+      "seed": 29,
+      "group": "workload",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 5,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "background_genes",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "name": "workload_span9000_taxa8_background_genes5_guides24_s47",
+      "input": "cases/workload_span9000_taxa8_background_genes5_guides24_s47/input.json",
+      "sha256": "ce5f149c0d80707e50583102e3e4d8cf1c0112653f81d09f98f1a5db4ce27581",
+      "seed": 47,
+      "group": "workload",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 5,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "background_genes",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "name": "parameters_baseline_s13",
+      "input": "cases/parameters_baseline_s13/input.json",
+      "sha256": "6e58a1d00a263c2228ddf4902f4059f0b79d8b10560dfed67ee5984e28e8004f",
+      "seed": 13,
+      "group": "parameters",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "divergence",
+          "value": 1.0
+        },
+        {
+          "axis": "edits",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "name": "parameters_baseline_s29",
+      "input": "cases/parameters_baseline_s29/input.json",
+      "sha256": "cd28a7ffddf173aa0c4eb8679c30dd447a584abc48d3b486eb7ebaf1aed46a96",
+      "seed": 29,
+      "group": "parameters",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "divergence",
+          "value": 1.0
+        },
+        {
+          "axis": "edits",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "name": "parameters_baseline_s47",
+      "input": "cases/parameters_baseline_s47/input.json",
+      "sha256": "4561e0e620d14621627d44274edeecccbcc324f0181c6e772c1fd4588cc8a5d9",
+      "seed": 47,
+      "group": "parameters",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "divergence",
+          "value": 1.0
+        },
+        {
+          "axis": "edits",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "name": "parameters_conservation_0.25_s13",
+      "input": "cases/parameters_conservation_0.25_s13/input.json",
+      "sha256": "e3a50f9ce57820b12bf76c9bfa51295baf7c762dc6676de1a93d7d871b04b363",
+      "seed": 13,
+      "group": "parameters",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": 0.25,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "conservation",
+          "value": 0.25
+        }
+      ]
+    },
+    {
+      "name": "parameters_conservation_0.25_s29",
+      "input": "cases/parameters_conservation_0.25_s29/input.json",
+      "sha256": "6c728ed18197efdcf7a4fb59820561f607feb53e83de2952e1124e38b65040c5",
+      "seed": 29,
+      "group": "parameters",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": 0.25,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "conservation",
+          "value": 0.25
+        }
+      ]
+    },
+    {
+      "name": "parameters_conservation_0.25_s47",
+      "input": "cases/parameters_conservation_0.25_s47/input.json",
+      "sha256": "252d02d40ca4b8c870b2d0c6b4b8b5ddff575eacfe50a3aa3f45b79dd6b4dc3f",
+      "seed": 47,
+      "group": "parameters",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": 0.25,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "conservation",
+          "value": 0.25
+        }
+      ]
+    },
+    {
+      "name": "parameters_conservation_0.5_s13",
+      "input": "cases/parameters_conservation_0.5_s13/input.json",
+      "sha256": "dcfcdb390e6e31b62824c3bbd91ec1b49fbbade747eb1f1fe570b0fd0c229206",
+      "seed": 13,
+      "group": "parameters",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": 0.5,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "conservation",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "name": "parameters_conservation_0.5_s29",
+      "input": "cases/parameters_conservation_0.5_s29/input.json",
+      "sha256": "cdb1728aeb0487b0fbba65ae6be0d669c5dce96701e5f74b2d744242c948ddb0",
+      "seed": 29,
+      "group": "parameters",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": 0.5,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "conservation",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "name": "parameters_conservation_0.5_s47",
+      "input": "cases/parameters_conservation_0.5_s47/input.json",
+      "sha256": "79a40449a4949aebd3a00dab4513fb5a0ace76dbdea487d50969e4e99b246adf",
+      "seed": 47,
+      "group": "parameters",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": 0.5,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "conservation",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "name": "parameters_conservation_0.75_s13",
+      "input": "cases/parameters_conservation_0.75_s13/input.json",
+      "sha256": "db641fd461bed9cc2e551cb0fcfa8c67e3a99243bcca384348d7c9c77bb94305",
+      "seed": 13,
+      "group": "parameters",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": 0.75,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "conservation",
+          "value": 0.75
+        }
+      ]
+    },
+    {
+      "name": "parameters_conservation_0.75_s29",
+      "input": "cases/parameters_conservation_0.75_s29/input.json",
+      "sha256": "84d425dbf86641b3c09d7624b8be7083e8aeb77f246e3dbce689b590dff71d11",
+      "seed": 29,
+      "group": "parameters",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": 0.75,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "conservation",
+          "value": 0.75
+        }
+      ]
+    },
+    {
+      "name": "parameters_conservation_0.75_s47",
+      "input": "cases/parameters_conservation_0.75_s47/input.json",
+      "sha256": "f21e0e7a43865c17aade603b6e6c6f6ffe461523d62556380b69d1567badecd9",
+      "seed": 47,
+      "group": "parameters",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": 0.75,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "conservation",
+          "value": 0.75
+        }
+      ]
+    },
+    {
+      "name": "parameters_divergence_0.5_s13",
+      "input": "cases/parameters_divergence_0.5_s13/input.json",
+      "sha256": "227dd86721e105846ebf69058b295ed4dbe7acdb478c5f3c70556b8f5f16533c",
+      "seed": 13,
+      "group": "parameters",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 0.5,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "divergence",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "name": "parameters_divergence_0.5_s29",
+      "input": "cases/parameters_divergence_0.5_s29/input.json",
+      "sha256": "370a49bb0bdfb144a543a89d5313090d6fc74163da49d190fb8d023c0599ec34",
+      "seed": 29,
+      "group": "parameters",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 0.5,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "divergence",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "name": "parameters_divergence_0.5_s47",
+      "input": "cases/parameters_divergence_0.5_s47/input.json",
+      "sha256": "51f78232f62e86552359d629cb6b1eba17b5fe4a23c0799be1e7b7724a730e40",
+      "seed": 47,
+      "group": "parameters",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 0.5,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "divergence",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "name": "parameters_divergence_2_s13",
+      "input": "cases/parameters_divergence_2_s13/input.json",
+      "sha256": "26dcfabb2bb6fbf9e8bcc0faabb25e9217c51dc25770157f7db4e5253c4296ca",
+      "seed": 13,
+      "group": "parameters",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 2.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "divergence",
+          "value": 2.0
+        }
+      ]
+    },
+    {
+      "name": "parameters_divergence_2_s29",
+      "input": "cases/parameters_divergence_2_s29/input.json",
+      "sha256": "2d1b15b6fb5c96303cd50b53cf9a716dca4b9af80d4f3b954f8bd2cef5de7a4b",
+      "seed": 29,
+      "group": "parameters",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 2.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "divergence",
+          "value": 2.0
+        }
+      ]
+    },
+    {
+      "name": "parameters_divergence_2_s47",
+      "input": "cases/parameters_divergence_2_s47/input.json",
+      "sha256": "641ccb11dbeeb79f1fcc158d19d1f6293cb43eb99883da6a91cc2e779d2eb860",
+      "seed": 47,
+      "group": "parameters",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 2.0,
+        "conservation": null,
+        "edits": 3
+      },
+      "memberships": [
+        {
+          "axis": "divergence",
+          "value": 2.0
+        }
+      ]
+    },
+    {
+      "name": "parameters_edits_1_s13",
+      "input": "cases/parameters_edits_1_s13/input.json",
+      "sha256": "3bb34b23a90e99d826cb9f5e501f04e0cade372eca40ee8c319eb4c6b59ba2b5",
+      "seed": 13,
+      "group": "parameters",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 1
+      },
+      "memberships": [
+        {
+          "axis": "edits",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "parameters_edits_1_s29",
+      "input": "cases/parameters_edits_1_s29/input.json",
+      "sha256": "19c9a154f6ae14b4df66d49a5007dc8d1b7899407873f7f7ed69adb2a75bd4e5",
+      "seed": 29,
+      "group": "parameters",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 1
+      },
+      "memberships": [
+        {
+          "axis": "edits",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "parameters_edits_1_s47",
+      "input": "cases/parameters_edits_1_s47/input.json",
+      "sha256": "4bf6d25a54bbde591bc90515abc70ebdf335031348847ef85cb34eee4691f4dd",
+      "seed": 47,
+      "group": "parameters",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 1
+      },
+      "memberships": [
+        {
+          "axis": "edits",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "parameters_edits_2_s13",
+      "input": "cases/parameters_edits_2_s13/input.json",
+      "sha256": "7ab76c2e54f971b71d499dd0147defafcbce43c78b6770c808465fb6f996c296",
+      "seed": 13,
+      "group": "parameters",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 2
+      },
+      "memberships": [
+        {
+          "axis": "edits",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "name": "parameters_edits_2_s29",
+      "input": "cases/parameters_edits_2_s29/input.json",
+      "sha256": "badaaef985f28d9312aa8d148e895831a148700bfc54c698589d871c61d50670",
+      "seed": 29,
+      "group": "parameters",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 2
+      },
+      "memberships": [
+        {
+          "axis": "edits",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "name": "parameters_edits_2_s47",
+      "input": "cases/parameters_edits_2_s47/input.json",
+      "sha256": "a2a5e4aec77d628df568005f7f51c8654fe9d35cb0e32339fbf95ca0d0b251a4",
+      "seed": 47,
+      "group": "parameters",
+      "settings": {
+        "span": 9000,
+        "taxa": 8,
+        "background_genes": 2,
+        "guides": 24,
+        "divergence": 1.0,
+        "conservation": null,
+        "edits": 2
+      },
+      "memberships": [
+        {
+          "axis": "edits",
+          "value": 2
+        }
+      ]
+    }
+  ]
+}

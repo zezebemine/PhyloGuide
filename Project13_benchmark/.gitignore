@@ -1,0 +1,5 @@
+# Generated measurements stay local.
+/results/
+
+# Downloaded third-party source, compiled classes and platform-specific executables.
+/tools/

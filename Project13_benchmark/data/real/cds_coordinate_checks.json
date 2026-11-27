@@ -1,0 +1,110 @@
+[
+  {
+    "locus": "pan_troglodytes_HBB",
+    "coordinate_cds_bp": 444,
+    "api_cds_bp": 444,
+    "terminal_stop_extra": false
+  },
+  {
+    "locus": "pan_paniscus_HBB",
+    "coordinate_cds_bp": 444,
+    "api_cds_bp": 444,
+    "terminal_stop_extra": false
+  },
+  {
+    "locus": "homo_sapiens_HBB",
+    "coordinate_cds_bp": 444,
+    "api_cds_bp": 444,
+    "terminal_stop_extra": false
+  },
+  {
+    "locus": "gorilla_gorilla_HBB",
+    "coordinate_cds_bp": 444,
+    "api_cds_bp": 444,
+    "terminal_stop_extra": false
+  },
+  {
+    "locus": "pongo_abelii_HBB",
+    "coordinate_cds_bp": 444,
+    "api_cds_bp": 444,
+    "terminal_stop_extra": false
+  },
+  {
+    "locus": "nomascus_leucogenys_HBB",
+    "coordinate_cds_bp": 444,
+    "api_cds_bp": 444,
+    "terminal_stop_extra": false
+  },
+  {
+    "locus": "pan_troglodytes_HBD",
+    "coordinate_cds_bp": 444,
+    "api_cds_bp": 444,
+    "terminal_stop_extra": false
+  },
+  {
+    "locus": "pan_paniscus_HBD",
+    "coordinate_cds_bp": 444,
+    "api_cds_bp": 444,
+    "terminal_stop_extra": false
+  },
+  {
+    "locus": "homo_sapiens_HBD",
+    "coordinate_cds_bp": 444,
+    "api_cds_bp": 444,
+    "terminal_stop_extra": false
+  },
+  {
+    "locus": "gorilla_gorilla_HBD",
+    "coordinate_cds_bp": 444,
+    "api_cds_bp": 444,
+    "terminal_stop_extra": false
+  },
+  {
+    "locus": "pongo_abelii_HBD",
+    "coordinate_cds_bp": 444,
+    "api_cds_bp": 444,
+    "terminal_stop_extra": false
+  },
+  {
+    "locus": "nomascus_leucogenys_HBD",
+    "coordinate_cds_bp": 444,
+    "api_cds_bp": 444,
+    "terminal_stop_extra": false
+  },
+  {
+    "locus": "pan_troglodytes_HPRT1",
+    "coordinate_cds_bp": 657,
+    "api_cds_bp": 657,
+    "terminal_stop_extra": false
+  },
+  {
+    "locus": "pan_paniscus_HPRT1",
+    "coordinate_cds_bp": 633,
+    "api_cds_bp": 633,
+    "terminal_stop_extra": false
+  },
+  {
+    "locus": "homo_sapiens_HPRT1",
+    "coordinate_cds_bp": 657,
+    "api_cds_bp": 657,
+    "terminal_stop_extra": false
+  },
+  {
+    "locus": "gorilla_gorilla_HPRT1",
+    "coordinate_cds_bp": 657,
+    "api_cds_bp": 657,
+    "terminal_stop_extra": false
+  },
+  {
+    "locus": "pongo_abelii_HPRT1",
+    "coordinate_cds_bp": 657,
+    "api_cds_bp": 657,
+    "terminal_stop_extra": false
+  },
+  {
+    "locus": "nomascus_leucogenys_HPRT1",
+    "coordinate_cds_bp": 657,
+    "api_cds_bp": 657,
+    "terminal_stop_extra": false
+  }
+]

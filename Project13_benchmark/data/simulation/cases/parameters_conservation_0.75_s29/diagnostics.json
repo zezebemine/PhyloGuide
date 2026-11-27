@@ -1,0 +1,208 @@
+{
+  "candidate_pool_size": 171,
+  "ancestor_cds_bp": 1500,
+  "protected_ancestor_cds_bp": 1125,
+  "protected_ancestor_cds_fraction": 0.75,
+  "tree_depth": 0.06,
+  "mean_pairwise_cds_substitution_divergence": 0.04847619047619047,
+  "pairwise_cds_divergence": [
+    {
+      "species_a": "t00",
+      "species_b": "t01",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 38,
+      "substitution_divergence": 0.025333333333333333
+    },
+    {
+      "species_a": "t00",
+      "species_b": "t02",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 58,
+      "substitution_divergence": 0.03866666666666667
+    },
+    {
+      "species_a": "t00",
+      "species_b": "t03",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 50,
+      "substitution_divergence": 0.03333333333333333
+    },
+    {
+      "species_a": "t00",
+      "species_b": "t04",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 94,
+      "substitution_divergence": 0.06266666666666666
+    },
+    {
+      "species_a": "t00",
+      "species_b": "t05",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 97,
+      "substitution_divergence": 0.06466666666666666
+    },
+    {
+      "species_a": "t00",
+      "species_b": "t06",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 79,
+      "substitution_divergence": 0.05266666666666667
+    },
+    {
+      "species_a": "t00",
+      "species_b": "t07",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 90,
+      "substitution_divergence": 0.06
+    },
+    {
+      "species_a": "t01",
+      "species_b": "t02",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 56,
+      "substitution_divergence": 0.037333333333333336
+    },
+    {
+      "species_a": "t01",
+      "species_b": "t03",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 50,
+      "substitution_divergence": 0.03333333333333333
+    },
+    {
+      "species_a": "t01",
+      "species_b": "t04",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 92,
+      "substitution_divergence": 0.06133333333333333
+    },
+    {
+      "species_a": "t01",
+      "species_b": "t05",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 96,
+      "substitution_divergence": 0.064
+    },
+    {
+      "species_a": "t01",
+      "species_b": "t06",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 77,
+      "substitution_divergence": 0.051333333333333335
+    },
+    {
+      "species_a": "t01",
+      "species_b": "t07",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 85,
+      "substitution_divergence": 0.056666666666666664
+    },
+    {
+      "species_a": "t02",
+      "species_b": "t03",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 27,
+      "substitution_divergence": 0.018
+    },
+    {
+      "species_a": "t02",
+      "species_b": "t04",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 97,
+      "substitution_divergence": 0.06466666666666666
+    },
+    {
+      "species_a": "t02",
+      "species_b": "t05",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 101,
+      "substitution_divergence": 0.06733333333333333
+    },
+    {
+      "species_a": "t02",
+      "species_b": "t06",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 82,
+      "substitution_divergence": 0.05466666666666667
+    },
+    {
+      "species_a": "t02",
+      "species_b": "t07",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 89,
+      "substitution_divergence": 0.059333333333333335
+    },
+    {
+      "species_a": "t03",
+      "species_b": "t04",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 91,
+      "substitution_divergence": 0.06066666666666667
+    },
+    {
+      "species_a": "t03",
+      "species_b": "t05",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 96,
+      "substitution_divergence": 0.064
+    },
+    {
+      "species_a": "t03",
+      "species_b": "t06",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 76,
+      "substitution_divergence": 0.050666666666666665
+    },
+    {
+      "species_a": "t03",
+      "species_b": "t07",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 84,
+      "substitution_divergence": 0.056
+    },
+    {
+      "species_a": "t04",
+      "species_b": "t05",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 35,
+      "substitution_divergence": 0.023333333333333334
+    },
+    {
+      "species_a": "t04",
+      "species_b": "t06",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 62,
+      "substitution_divergence": 0.04133333333333333
+    },
+    {
+      "species_a": "t04",
+      "species_b": "t07",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 69,
+      "substitution_divergence": 0.046
+    },
+    {
+      "species_a": "t05",
+      "species_b": "t06",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 64,
+      "substitution_divergence": 0.042666666666666665
+    },
+    {
+      "species_a": "t05",
+      "species_b": "t07",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 71,
+      "substitution_divergence": 0.04733333333333333
+    },
+    {
+      "species_a": "t06",
+      "species_b": "t07",
+      "compared_ancestral_cds_sites": 1500,
+      "substitutions": 30,
+      "substitution_divergence": 0.02
+    }
+  ],
+  "sequence_query_digest": "da079e72d525e6880db3d2249a30e23218d7b4d0480a7b8d2219deb0adebc081",
+  "actual_gc": 0.46584536092030737
+}

@@ -1,0 +1,6 @@
+{
+  "url": "https://rest.ensembl.org/sequence/region/gorilla_gorilla/X:134515617..134556595:1?content-type=text/plain",
+  "sha256": "d9c0e95cc3ffe47034dd337f36ffd0db0bd38eb951f2b6a6907c77c3d32db5e9",
+  "bytes": 40979,
+  "file_modified_utc": "2026-11-26T14:07:17.276624+00:00"
+}

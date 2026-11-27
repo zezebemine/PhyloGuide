@@ -1,0 +1,6 @@
+{
+  "url": "https://rest.ensembl.org/lookup/symbol/homo_sapiens/HBD?expand=1;content-type=application/json",
+  "sha256": "a31111e6fc46f77dafe6501c78ac766362c3fd0f44b234c683923f16274a89b5",
+  "bytes": 8901,
+  "file_modified_utc": "2026-11-26T14:06:14.443297+00:00"
+}

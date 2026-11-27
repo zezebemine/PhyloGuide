@@ -1,0 +1,6 @@
+{
+  "url": "https://rest.ensembl.org/lookup/symbol/pongo_abelii/HBB?expand=1;content-type=application/json",
+  "sha256": "533c8f9af6e7ab8cbe45d3f61392aec3eda495f1cc8ae12045a19f6438092b1e",
+  "bytes": 1631,
+  "file_modified_utc": "2026-11-26T14:11:11.379936+00:00"
+}

@@ -1,0 +1,659 @@
+{
+  "ensembl_release": 116,
+  "loci": [
+    {
+      "species": "pan_troglodytes",
+      "orthogroup": "HBB",
+      "gene_id": "ENSPTRG00000040047",
+      "display_name": "HBB",
+      "canonical_transcript": "ENSPTRT00000006177",
+      "assembly": "Pan_tro_3.0",
+      "chromosome": "11",
+      "start_1based": 4980274,
+      "end_1based": 4982001,
+      "strand": -1,
+      "span_bp": 1728,
+      "ambiguous_bp": 0,
+      "exon_count": 3,
+      "orthology": "ortholog_one2one"
+    },
+    {
+      "species": "pan_paniscus",
+      "orthogroup": "HBB",
+      "gene_id": "ENSPPAG00000019351",
+      "display_name": "HBB",
+      "canonical_transcript": "ENSPPAT00000021208",
+      "assembly": "panpan1.1",
+      "chromosome": "11",
+      "start_1based": 5043095,
+      "end_1based": 5044826,
+      "strand": -1,
+      "span_bp": 1732,
+      "ambiguous_bp": 0,
+      "exon_count": 3,
+      "orthology": "ortholog_one2one"
+    },
+    {
+      "species": "homo_sapiens",
+      "orthogroup": "HBB",
+      "gene_id": "ENSG00000244734",
+      "display_name": "HBB",
+      "canonical_transcript": "ENST00000335295",
+      "assembly": "GRCh38",
+      "chromosome": "11",
+      "start_1based": 5225464,
+      "end_1based": 5229395,
+      "strand": -1,
+      "span_bp": 3932,
+      "ambiguous_bp": 0,
+      "exon_count": 3,
+      "orthology": "human source"
+    },
+    {
+      "species": "gorilla_gorilla",
+      "orthogroup": "HBB",
+      "gene_id": "ENSGGOG00000043805",
+      "display_name": "HBB",
+      "canonical_transcript": "ENSGGOT00000034400",
+      "assembly": "gorGor4",
+      "chromosome": "11",
+      "start_1based": 4937369,
+      "end_1based": 4939100,
+      "strand": -1,
+      "span_bp": 1732,
+      "ambiguous_bp": 0,
+      "exon_count": 3,
+      "orthology": "ortholog_one2one"
+    },
+    {
+      "species": "pongo_abelii",
+      "orthogroup": "HBB",
+      "gene_id": "ENSPPYG00000003585",
+      "display_name": "HBB",
+      "canonical_transcript": "ENSPPYT00000004275",
+      "assembly": "Susie_PABv2",
+      "chromosome": "11",
+      "start_1based": 61910299,
+      "end_1based": 61911762,
+      "strand": 1,
+      "span_bp": 1464,
+      "ambiguous_bp": 0,
+      "exon_count": 3,
+      "orthology": "ortholog_one2one"
+    },
+    {
+      "species": "nomascus_leucogenys",
+      "orthogroup": "HBB",
+      "gene_id": "ENSNLEG00000026827",
+      "display_name": "HBB",
+      "canonical_transcript": "ENSNLET00000022127",
+      "assembly": "Nleu_3.0",
+      "chromosome": "15",
+      "start_1based": 67092436,
+      "end_1based": 67093873,
+      "strand": -1,
+      "span_bp": 1438,
+      "ambiguous_bp": 0,
+      "exon_count": 4,
+      "orthology": "ortholog_one2one"
+    },
+    {
+      "species": "pan_troglodytes",
+      "orthogroup": "HBD",
+      "gene_id": "ENSPTRG00000003238",
+      "display_name": "HBD",
+      "canonical_transcript": "ENSPTRT00000062293",
+      "assembly": "Pan_tro_3.0",
+      "chromosome": "11",
+      "start_1based": 4987487,
+      "end_1based": 4989440,
+      "strand": -1,
+      "span_bp": 1954,
+      "ambiguous_bp": 0,
+      "exon_count": 3,
+      "orthology": "ortholog_one2one"
+    },
+    {
+      "species": "pan_paniscus",
+      "orthogroup": "HBD",
+      "gene_id": "ENSPPAG00000029670",
+      "display_name": "HBD",
+      "canonical_transcript": "ENSPPAT00000035675",
+      "assembly": "panpan1.1",
+      "chromosome": "11",
+      "start_1based": 5050308,
+      "end_1based": 5052243,
+      "strand": -1,
+      "span_bp": 1936,
+      "ambiguous_bp": 0,
+      "exon_count": 3,
+      "orthology": "ortholog_one2one"
+    },
+    {
+      "species": "homo_sapiens",
+      "orthogroup": "HBD",
+      "gene_id": "ENSG00000223609",
+      "display_name": "HBD",
+      "canonical_transcript": "ENST00000650601",
+      "assembly": "GRCh38",
+      "chromosome": "11",
+      "start_1based": 5232678,
+      "end_1based": 5243698,
+      "strand": -1,
+      "span_bp": 11021,
+      "ambiguous_bp": 0,
+      "exon_count": 3,
+      "orthology": "human source"
+    },
+    {
+      "species": "gorilla_gorilla",
+      "orthogroup": "HBD",
+      "gene_id": "ENSGGOG00000021936",
+      "display_name": "HBD",
+      "canonical_transcript": "ENSGGOT00000023302",
+      "assembly": "gorGor4",
+      "chromosome": "11",
+      "start_1based": 4944885,
+      "end_1based": 4946820,
+      "strand": -1,
+      "span_bp": 1936,
+      "ambiguous_bp": 0,
+      "exon_count": 3,
+      "orthology": "ortholog_one2one"
+    },
+    {
+      "species": "pongo_abelii",
+      "orthogroup": "HBD",
+      "gene_id": "ENSPPYG00000041759",
+      "display_name": "GLNA2",
+      "canonical_transcript": "ENSPPYT00000058936",
+      "assembly": "Susie_PABv2",
+      "chromosome": "11",
+      "start_1based": 61902880,
+      "end_1based": 61904623,
+      "strand": 1,
+      "span_bp": 1744,
+      "ambiguous_bp": 0,
+      "exon_count": 3,
+      "orthology": "ortholog_one2one"
+    },
+    {
+      "species": "nomascus_leucogenys",
+      "orthogroup": "HBD",
+      "gene_id": "ENSNLEG00000031401",
+      "display_name": "HBD",
+      "canonical_transcript": "ENSNLET00000057756",
+      "assembly": "Nleu_3.0",
+      "chromosome": "15",
+      "start_1based": 67099554,
+      "end_1based": 67101522,
+      "strand": -1,
+      "span_bp": 1969,
+      "ambiguous_bp": 0,
+      "exon_count": 3,
+      "orthology": "ortholog_one2one"
+    },
+    {
+      "species": "pan_troglodytes",
+      "orthogroup": "HPRT1",
+      "gene_id": "ENSPTRG00000022287",
+      "display_name": "HPRT1",
+      "canonical_transcript": "ENSPTRT00000092477",
+      "assembly": "Pan_tro_3.0",
+      "chromosome": "X",
+      "start_1based": 134330780,
+      "end_1based": 134371300,
+      "strand": 1,
+      "span_bp": 40521,
+      "ambiguous_bp": 0,
+      "exon_count": 9,
+      "orthology": "ortholog_one2one"
+    },
+    {
+      "species": "pan_paniscus",
+      "orthogroup": "HPRT1",
+      "gene_id": "ENSPPAG00000034522",
+      "display_name": "HPRT1",
+      "canonical_transcript": "ENSPPAT00000045547",
+      "assembly": "panpan1.1",
+      "chromosome": "X",
+      "start_1based": 133916681,
+      "end_1based": 133948197,
+      "strand": 1,
+      "span_bp": 31517,
+      "ambiguous_bp": 228,
+      "exon_count": 8,
+      "orthology": "ortholog_one2one"
+    },
+    {
+      "species": "homo_sapiens",
+      "orthogroup": "HPRT1",
+      "gene_id": "ENSG00000165704",
+      "display_name": "HPRT1",
+      "canonical_transcript": "ENST00000298556",
+      "assembly": "GRCh38",
+      "chromosome": "X",
+      "start_1based": 134460139,
+      "end_1based": 134527168,
+      "strand": 1,
+      "span_bp": 67030,
+      "ambiguous_bp": 0,
+      "exon_count": 9,
+      "orthology": "human source"
+    },
+    {
+      "species": "gorilla_gorilla",
+      "orthogroup": "HPRT1",
+      "gene_id": "ENSGGOG00000008050",
+      "display_name": "HPRT1",
+      "canonical_transcript": "ENSGGOT00000025969",
+      "assembly": "gorGor4",
+      "chromosome": "X",
+      "start_1based": 134515617,
+      "end_1based": 134556595,
+      "strand": 1,
+      "span_bp": 40979,
+      "ambiguous_bp": 150,
+      "exon_count": 9,
+      "orthology": "ortholog_one2one"
+    },
+    {
+      "species": "pongo_abelii",
+      "orthogroup": "HPRT1",
+      "gene_id": "ENSPPYG00000020733",
+      "display_name": "HPRT1",
+      "canonical_transcript": "ENSPPYT00000024182",
+      "assembly": "Susie_PABv2",
+      "chromosome": "X",
+      "start_1based": 129117226,
+      "end_1based": 129157594,
+      "strand": 1,
+      "span_bp": 40369,
+      "ambiguous_bp": 0,
+      "exon_count": 9,
+      "orthology": "ortholog_one2one"
+    },
+    {
+      "species": "nomascus_leucogenys",
+      "orthogroup": "HPRT1",
+      "gene_id": "ENSNLEG00000001970",
+      "display_name": "HPRT1",
+      "canonical_transcript": "ENSNLET00000002557",
+      "assembly": "Nleu_3.0",
+      "chromosome": "X",
+      "start_1based": 121115133,
+      "end_1based": 121156894,
+      "strand": 1,
+      "span_bp": 41762,
+      "ambiguous_bp": 0,
+      "exon_count": 9,
+      "orthology": "ortholog_one2one"
+    }
+  ],
+  "tree_source": "https://raw.githubusercontent.com/Ensembl/ensembl-compara/release/115/conf/vertebrates/species_tree.branch_len.nw",
+  "tree_release": 115,
+  "tree_selection": "Release115 source topology agrees with the reference Homo-Pan sister relationship and Pan monophyly (Perelman2011, doi:10.1371/journal.pgen.1001342); release116 topology retained in downloads but not used for the figure.",
+  "files": {
+    "nomascus_leucogenys_HBB_canonical_cds.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/id/ENSNLET00000022127?type=cds;content-type=text/plain",
+      "sha256": "cfa477f4d430b0e18536fcae157ead3fc8025a06a529dce68544652081806cdc",
+      "bytes": 444,
+      "file_modified_utc": "2026-11-26T14:11:28.861255+00:00"
+    },
+    "ensembl_release.json.source.json": {
+      "url": "https://rest.ensembl.org/info/data?content-type=application/json",
+      "sha256": "86e87c46ae1a424702676493d024d0508ce60f6c951b0b2803ce10269e09c20c",
+      "bytes": 18,
+      "file_modified_utc": "2026-11-26T14:10:56.724699+00:00"
+    },
+    "pongo_abelii_HBD_canonical_cds.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/id/ENSPPYT00000058936?type=cds;content-type=text/plain",
+      "sha256": "97d0ec2742d8a92868a78bb73d31dfc4623c97a001df9ce392e383c2572c78fd",
+      "bytes": 444,
+      "file_modified_utc": "2026-11-26T14:11:46.876940+00:00"
+    },
+    "HBB_homology.json.source.json": {
+      "url": "https://rest.ensembl.org/homology/id/homo_sapiens/ENSG00000244734?target_taxon=9443;type=orthologues;content-type=application/json",
+      "sha256": "088290ef6520b29cb2700b73894cae02fae6303ebe494925681fbb656f789efa",
+      "bytes": 12439,
+      "file_modified_utc": "2026-11-26T14:11:01.507966+00:00"
+    },
+    "pongo_abelii_HBB_genomic.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/region/pongo_abelii/11:61910299..61911762:1?content-type=text/plain",
+      "sha256": "dbcac11c3e41fed45f2f81dab1d89b4eea7309cd1b9ed7e876ccef74f17a13de",
+      "bytes": 1464,
+      "file_modified_utc": "2026-11-26T14:07:18.261969+00:00"
+    },
+    "pongo_abelii_HBD_lookup.json.source.json": {
+      "url": "https://rest.ensembl.org/lookup/id/ENSPPYG00000041759?expand=1;content-type=application/json",
+      "sha256": "81ba68d083ffe66c907a1c9a74720f054b0bff883d2b754810396d604f12db23",
+      "bytes": 2855,
+      "file_modified_utc": "2026-11-26T14:07:37.107897+00:00"
+    },
+    "nomascus_leucogenys_HPRT1_genomic.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/region/nomascus_leucogenys/X:121115133..121156894:1?content-type=text/plain",
+      "sha256": "26117418e89441abc69768132de37236c80db8022f6b62f7b6decc33a7ac8aeb",
+      "bytes": 41762,
+      "file_modified_utc": "2026-11-26T14:07:22.170411+00:00"
+    },
+    "gorilla_gorilla_HBD_genomic.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/region/gorilla_gorilla/11:4944885..4946820:1?content-type=text/plain",
+      "sha256": "842c492439710c0abc94446863c7a8afa7e2595ccbcf601eae1163067cc82d4b",
+      "bytes": 1936,
+      "file_modified_utc": "2026-11-26T14:07:18.851399+00:00"
+    },
+    "gorilla_gorilla_HBB_lookup.json.source.json": {
+      "url": "https://rest.ensembl.org/lookup/symbol/gorilla_gorilla/HBB?expand=1;content-type=application/json",
+      "sha256": "0db01e0c669993cb05b8739ccce27c7b23bf6ad25ca20560cca1b0519a3a7fac",
+      "bytes": 1622,
+      "file_modified_utc": "2026-11-26T14:11:06.401287+00:00"
+    },
+    "pan_paniscus_HBB_canonical_cds.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/id/ENSPPAT00000021208?type=cds;content-type=text/plain",
+      "sha256": "12303429964cd1eb18961005365b2e5d34b3d15278283188944f6b3afaec0776",
+      "bytes": 444,
+      "file_modified_utc": "2026-11-26T14:11:04.987382+00:00"
+    },
+    "pongo_abelii_HPRT1_canonical_cds.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/id/ENSPPYT00000024182?type=cds;content-type=text/plain",
+      "sha256": "17a48efa219bc328a1deaa14da13be64e88f31ca69b362432d5513af8f0dc0a1",
+      "bytes": 657,
+      "file_modified_utc": "2026-11-26T14:11:51.677925+00:00"
+    },
+    "gorilla_gorilla_HBB_canonical_cds.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/id/ENSGGOT00000034400?type=cds;content-type=text/plain",
+      "sha256": "4d8b55f8296a039b2dd954b23c8187411413bb62aef0e71f2b8a3d3767b7b472",
+      "bytes": 444,
+      "file_modified_utc": "2026-11-26T14:11:11.957438+00:00"
+    },
+    "pongo_abelii_HPRT1_lookup.json.source.json": {
+      "url": "https://rest.ensembl.org/lookup/symbol/pongo_abelii/HPRT1?expand=1;content-type=application/json",
+      "sha256": "fb73d51ccb69b751fb4b5359bbc5ac14a1fa7ce38a1813bed543334c0a95add8",
+      "bytes": 2864,
+      "file_modified_utc": "2026-11-26T14:06:23.180439+00:00"
+    },
+    "gorilla_gorilla_HBD_canonical_cds.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/id/ENSGGOT00000023302?type=cds;content-type=text/plain",
+      "sha256": "dcd739f711ba473cf03f7bd0870087194ad6357caa7c5bb5b12ea8301cf09857",
+      "bytes": 444,
+      "file_modified_utc": "2026-11-26T14:11:35.413221+00:00"
+    },
+    "pan_paniscus_HBD_canonical_cds.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/id/ENSPPAT00000035675?type=cds;content-type=text/plain",
+      "sha256": "cea32ad77db62bc6cce85c0e4f69b628852e9efd7d192caf658fc04ca67e013d",
+      "bytes": 444,
+      "file_modified_utc": "2026-11-26T14:11:31.791861+00:00"
+    },
+    "pan_paniscus_HPRT1_genomic.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/region/pan_paniscus/X:133916681..133948197:1?content-type=text/plain",
+      "sha256": "7d3deea11d39260d7ff742b8a337bf75e96ea7c348190723c610cc189a561bc3",
+      "bytes": 31517,
+      "file_modified_utc": "2026-11-26T14:07:22.270467+00:00"
+    },
+    "homo_sapiens_HPRT1_lookup.json.source.json": {
+      "url": "https://rest.ensembl.org/lookup/symbol/homo_sapiens/HPRT1?expand=1;content-type=application/json",
+      "sha256": "8064ea6bc742c8365a09432ae54eab3e0d965de3542480c0df527d9ae82a8469",
+      "bytes": 47987,
+      "file_modified_utc": "2026-11-26T14:06:06.510496+00:00"
+    },
+    "pan_troglodytes_HBB_lookup.json.source.json": {
+      "url": "https://rest.ensembl.org/lookup/symbol/pan_troglodytes/HBB?expand=1;content-type=application/json",
+      "sha256": "55dbacf96865abe194f95f8c8ecfa5db8b4de1148bdad8b94ba13096dcf2497f",
+      "bytes": 1642,
+      "file_modified_utc": "2026-11-26T14:11:09.729261+00:00"
+    },
+    "pan_troglodytes_HBD_genomic.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/region/pan_troglodytes/11:4987487..4989440:1?content-type=text/plain",
+      "sha256": "ccdf7190144facf2cbc9308af8b44600fe4d0c956e5469fed5e4b3f8ea75aac6",
+      "bytes": 1954,
+      "file_modified_utc": "2026-11-26T14:07:20.792840+00:00"
+    },
+    "pan_paniscus_HBD_genomic.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/region/pan_paniscus/11:5050308..5052243:1?content-type=text/plain",
+      "sha256": "360d97a36a78d0ab33b3649b48767e74532f9828f908534b2d607bbb26df3635",
+      "bytes": 1936,
+      "file_modified_utc": "2026-11-26T14:07:14.646843+00:00"
+    },
+    "pan_paniscus_HBB_lookup.json.source.json": {
+      "url": "https://rest.ensembl.org/lookup/symbol/pan_paniscus/HBB?expand=1;content-type=application/json",
+      "sha256": "3b0d45fb04f4fcf08c54c0835d80a3f226c4270bc8bbc24a878b9a894dbabc68",
+      "bytes": 1614,
+      "file_modified_utc": "2026-11-26T14:11:02.796025+00:00"
+    },
+    "nomascus_leucogenys_HBD_genomic.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/region/nomascus_leucogenys/15:67099554..67101522:1?content-type=text/plain",
+      "sha256": "bed055a4cf3dbb5167e25252004c16642b773d550af0a415edde5146a52fd928",
+      "bytes": 1969,
+      "file_modified_utc": "2026-11-26T14:07:20.883084+00:00"
+    },
+    "homo_sapiens_HBB_lookup.json.source.json": {
+      "url": "https://rest.ensembl.org/lookup/symbol/homo_sapiens/HBB?expand=1;content-type=application/json",
+      "sha256": "2821cb59c7fee9b714603f2cf01756f9332d871d8ffa2c6df2491adc7f3d45df",
+      "bytes": 22959,
+      "file_modified_utc": "2026-11-26T14:11:03.075982+00:00"
+    },
+    "pan_troglodytes_HPRT1_genomic.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/region/pan_troglodytes/X:134330780..134371300:1?content-type=text/plain",
+      "sha256": "2d230f6f6f6ef90ec47ffac5a20843ada763b4a83d55bc87ee2d6ab2cf351a0c",
+      "bytes": 40521,
+      "file_modified_utc": "2026-11-26T14:07:18.745860+00:00"
+    },
+    "nomascus_leucogenys_HBB_lookup.json.source.json": {
+      "url": "https://rest.ensembl.org/lookup/symbol/nomascus_leucogenys/HBB?expand=1;content-type=application/json",
+      "sha256": "fb987f04764c800c7f218f4d15900e31b159c870340c5076ef588c9ffef2f564",
+      "bytes": 1867,
+      "file_modified_utc": "2026-11-26T14:06:23.080874+00:00"
+    },
+    "gorilla_gorilla_HPRT1_genomic.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/region/gorilla_gorilla/X:134515617..134556595:1?content-type=text/plain",
+      "sha256": "d9c0e95cc3ffe47034dd337f36ffd0db0bd38eb951f2b6a6907c77c3d32db5e9",
+      "bytes": 40979,
+      "file_modified_utc": "2026-11-26T14:07:17.276624+00:00"
+    },
+    "homo_sapiens_HBD_genomic.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/region/homo_sapiens/11:5232678..5243698:1?content-type=text/plain",
+      "sha256": "e06157cb9dd17db8df027be7addfa121d709e171f185ecdf9f4b14bc7c6c67f8",
+      "bytes": 11021,
+      "file_modified_utc": "2026-11-26T14:07:20.411026+00:00"
+    },
+    "pongo_abelii_HBB_canonical_cds.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/id/ENSPPYT00000004275?type=cds;content-type=text/plain",
+      "sha256": "e66c3ee7d1d79f8e019670302b4f0587247fa01d0ed0e843d3e5d2c3088f5484",
+      "bytes": 444,
+      "file_modified_utc": "2026-11-26T14:11:29.840575+00:00"
+    },
+    "nomascus_leucogenys_HPRT1_canonical_cds.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/id/ENSNLET00000002557?type=cds;content-type=text/plain",
+      "sha256": "c31d8fd61d73c8c8e389e1ac3d6600253cf9d334fa9f307fd3a1843286cc7cd0",
+      "bytes": 657,
+      "file_modified_utc": "2026-11-26T14:11:53.883047+00:00"
+    },
+    "nomascus_leucogenys_HBD_canonical_cds.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/id/ENSNLET00000057756?type=cds;content-type=text/plain",
+      "sha256": "2f6ea1624e37cca743be7812dcd289492e3dac9fcbef8e09ede336221ac1ee28",
+      "bytes": 444,
+      "file_modified_utc": "2026-11-26T14:11:36.360307+00:00"
+    },
+    "pan_paniscus_HBD_lookup.json.source.json": {
+      "url": "https://rest.ensembl.org/lookup/symbol/pan_paniscus/HBD?expand=1;content-type=application/json",
+      "sha256": "7dc0d35419772e6f2dc522e675a6df6df99ff0de64362aeafb7e25c098100abb",
+      "bytes": 2808,
+      "file_modified_utc": "2026-11-26T14:06:17.778197+00:00"
+    },
+    "pan_paniscus_HBB_genomic.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/region/pan_paniscus/11:5043095..5044826:1?content-type=text/plain",
+      "sha256": "78da6b8cc8254ad296869d4f5d14eece7c1447c94987128c02de457d71343284",
+      "bytes": 1732,
+      "file_modified_utc": "2026-11-26T14:11:03.940070+00:00"
+    },
+    "homo_sapiens_HBB_genomic.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/region/homo_sapiens/11:5225464..5229395:1?content-type=text/plain",
+      "sha256": "a1286c21423b3d129f0a818edb1545549e040a8356605c436171a8b1025bc50a",
+      "bytes": 3932,
+      "file_modified_utc": "2026-11-26T14:11:07.755404+00:00"
+    },
+    "nomascus_leucogenys_HBD_lookup.json.source.json": {
+      "url": "https://rest.ensembl.org/lookup/symbol/nomascus_leucogenys/HBD?expand=1;content-type=application/json",
+      "sha256": "8a222686dcf7e1ef15d5c5584ef1394e2181f6e9596f5e1ff680bc60da65d44e",
+      "bytes": 2898,
+      "file_modified_utc": "2026-11-26T14:06:19.424901+00:00"
+    },
+    "pan_troglodytes_HBB_canonical_cds.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/id/ENSPTRT00000006177?type=cds;content-type=text/plain",
+      "sha256": "12303429964cd1eb18961005365b2e5d34b3d15278283188944f6b3afaec0776",
+      "bytes": 444,
+      "file_modified_utc": "2026-11-26T14:11:27.296678+00:00"
+    },
+    "homo_sapiens_HBD_lookup.json.source.json": {
+      "url": "https://rest.ensembl.org/lookup/symbol/homo_sapiens/HBD?expand=1;content-type=application/json",
+      "sha256": "a31111e6fc46f77dafe6501c78ac766362c3fd0f44b234c683923f16274a89b5",
+      "bytes": 8901,
+      "file_modified_utc": "2026-11-26T14:06:14.443297+00:00"
+    },
+    "gorilla_gorilla_HPRT1_lookup.json.source.json": {
+      "url": "https://rest.ensembl.org/lookup/symbol/gorilla_gorilla/HPRT1?expand=1;content-type=application/json",
+      "sha256": "e3d57274ea9fb6d24be5349eb5d9551cf94214d33b7540d3319a23f652ec1afa",
+      "bytes": 11688,
+      "file_modified_utc": "2026-11-26T14:06:19.177221+00:00"
+    },
+    "nomascus_leucogenys_HBB_genomic.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/region/nomascus_leucogenys/15:67092436..67093873:1?content-type=text/plain",
+      "sha256": "3388344ae4975d6ade1ddbc53e4b6949286f0f1f1b80f2f18bf0c2b646b919cc",
+      "bytes": 1438,
+      "file_modified_utc": "2026-11-26T14:07:13.166662+00:00"
+    },
+    "pan_troglodytes_HPRT1_lookup.json.source.json": {
+      "url": "https://rest.ensembl.org/lookup/symbol/pan_troglodytes/HPRT1?expand=1;content-type=application/json",
+      "sha256": "969b54e6d751570e6c61f28bf8a812e7ea59adf3ef6063f9b1105ee21c4fbfc6",
+      "bytes": 11877,
+      "file_modified_utc": "2026-11-26T14:06:09.412184+00:00"
+    },
+    "pongo_abelii_HPRT1_genomic.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/region/pongo_abelii/X:129117226..129157594:1?content-type=text/plain",
+      "sha256": "0ad3e49c02f444c56c22188fe9b28688ad6a081eb2bd0f05a03ef8022c0059ea",
+      "bytes": 40369,
+      "file_modified_utc": "2026-11-26T14:07:16.466199+00:00"
+    },
+    "pan_paniscus_HPRT1_canonical_cds.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/id/ENSPPAT00000045547?type=cds;content-type=text/plain",
+      "sha256": "6eabc16d205773677198b0d1f57d4fe4796ca6c6d438b155cf73fe757bf35221",
+      "bytes": 633,
+      "file_modified_utc": "2026-11-26T14:11:48.053524+00:00"
+    },
+    "HPRT1_homology.json.source.json": {
+      "url": "https://rest.ensembl.org/homology/id/homo_sapiens/ENSG00000165704?target_taxon=9443;type=orthologues;content-type=application/json",
+      "sha256": "1e32e2364c3ee6dd02ff0ed98544303c4b96c6d408e528281baec2f603e4b6b9",
+      "bytes": 20469,
+      "file_modified_utc": "2026-11-26T14:06:48.225452+00:00"
+    },
+    "homo_sapiens_HPRT1_canonical_cds.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/id/ENST00000298556?type=cds;content-type=text/plain",
+      "sha256": "c31d8fd61d73c8c8e389e1ac3d6600253cf9d334fa9f307fd3a1843286cc7cd0",
+      "bytes": 657,
+      "file_modified_utc": "2026-11-26T14:11:48.000686+00:00"
+    },
+    "homo_sapiens_HBD_canonical_cds.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/id/ENST00000650601?type=cds;content-type=text/plain",
+      "sha256": "2390d5b82e107fd4caaa7dcd6fa2594c979a14a19ef8be78c7001c3e8ca5df85",
+      "bytes": 444,
+      "file_modified_utc": "2026-11-26T14:11:33.277236+00:00"
+    },
+    "pan_paniscus_HPRT1_lookup.json.source.json": {
+      "url": "https://rest.ensembl.org/lookup/symbol/pan_paniscus/HPRT1?expand=1;content-type=application/json",
+      "sha256": "be6b1b82fdb6327529090181025636a261f10147e4cb7d629a952a5bd400c2ad",
+      "bytes": 9231,
+      "file_modified_utc": "2026-11-26T14:06:11.804957+00:00"
+    },
+    "species_tree.release115.nw.source.json": {
+      "url": "https://raw.githubusercontent.com/Ensembl/ensembl-compara/release/115/conf/vertebrates/species_tree.branch_len.nw",
+      "sha256": "6feae871798bfbe4263fa290917f5e28e1a0388cac59715ffbd9712ad8280059",
+      "bytes": 11761,
+      "file_modified_utc": "2026-11-26T14:18:56.991195+00:00"
+    },
+    "pan_troglodytes_HBB_genomic.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/region/pan_troglodytes/11:4980274..4982001:1?content-type=text/plain",
+      "sha256": "8d9b67d7de29a99670062305acd38bffccf626ef0a53114d9982a427b751bafb",
+      "bytes": 1728,
+      "file_modified_utc": "2026-11-26T14:11:11.847358+00:00"
+    },
+    "homo_sapiens_HPRT1_genomic.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/region/homo_sapiens/X:134460139..134527168:1?content-type=text/plain",
+      "sha256": "8b0d35f6cbfc49eaefd92d1bf0a676b731c45c7149e3fb8514019a818a589345",
+      "bytes": 67030,
+      "file_modified_utc": "2026-11-26T14:07:14.240193+00:00"
+    },
+    "pan_troglodytes_HBD_lookup.json.source.json": {
+      "url": "https://rest.ensembl.org/lookup/symbol/pan_troglodytes/HBD?expand=1;content-type=application/json",
+      "sha256": "39fd122b7112a229b12af48fdc8062f4358e6ffc4539fb37bc41e7e29a0ec49b",
+      "bytes": 2859,
+      "file_modified_utc": "2026-11-26T14:06:09.414707+00:00"
+    },
+    "pongo_abelii_HBB_lookup.json.source.json": {
+      "url": "https://rest.ensembl.org/lookup/symbol/pongo_abelii/HBB?expand=1;content-type=application/json",
+      "sha256": "533c8f9af6e7ab8cbe45d3f61392aec3eda495f1cc8ae12045a19f6438092b1e",
+      "bytes": 1631,
+      "file_modified_utc": "2026-11-26T14:11:11.379936+00:00"
+    },
+    "gorilla_gorilla_HPRT1_canonical_cds.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/id/ENSGGOT00000025969?type=cds;content-type=text/plain",
+      "sha256": "d11af6b0797c7ddf1ff19ebcb68130714859df73efabd2562ed490d5d15416e6",
+      "bytes": 657,
+      "file_modified_utc": "2026-11-26T14:11:51.240748+00:00"
+    },
+    "pongo_abelii_HBD_genomic.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/region/pongo_abelii/11:61902880..61904623:1?content-type=text/plain",
+      "sha256": "e5222b1953d753c307b7f2f9a067eb312567f5f64be040678975e6416efddc5b",
+      "bytes": 1744,
+      "file_modified_utc": "2026-11-26T14:11:41.940135+00:00"
+    },
+    "gorilla_gorilla_HBD_lookup.json.source.json": {
+      "url": "https://rest.ensembl.org/lookup/symbol/gorilla_gorilla/HBD?expand=1;content-type=application/json",
+      "sha256": "ad610b0cf2546bb45aec660f68a0b702faf44ef99b19d73b3ceaa2d0f3341772",
+      "bytes": 3020,
+      "file_modified_utc": "2026-11-26T14:06:16.465638+00:00"
+    },
+    "nomascus_leucogenys_HPRT1_lookup.json.source.json": {
+      "url": "https://rest.ensembl.org/lookup/symbol/nomascus_leucogenys/HPRT1?expand=1;content-type=application/json",
+      "sha256": "85d214466b8e13e3821686cf9a6a57f8f26d9b7da1d368433d799daf1f2bad90",
+      "bytes": 5169,
+      "file_modified_utc": "2026-11-26T14:06:20.880552+00:00"
+    },
+    "gorilla_gorilla_HBB_genomic.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/region/gorilla_gorilla/11:4937369..4939100:1?content-type=text/plain",
+      "sha256": "bbf55ade7766c13493c03f167db4b2f36f021d1674a8f0fe83149ff8b144bcf5",
+      "bytes": 1732,
+      "file_modified_utc": "2026-11-26T14:11:10.036748+00:00"
+    },
+    "homo_sapiens_HBB_canonical_cds.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/id/ENST00000335295?type=cds;content-type=text/plain",
+      "sha256": "838ee6276e734b829a5ca342989eb04464173f44da33ca3a5eb3267ad66a495e",
+      "bytes": 444,
+      "file_modified_utc": "2026-11-26T14:11:09.147511+00:00"
+    },
+    "HBD_homology.json.source.json": {
+      "url": "https://rest.ensembl.org/homology/id/homo_sapiens/ENSG00000223609?target_taxon=9443;type=orthologues;content-type=application/json",
+      "sha256": "09a7f11b39c38564cfee3feec7fe96f3cc8eba8be0f1fb425d2e662a36116d6d",
+      "bytes": 13347,
+      "file_modified_utc": "2026-11-26T14:06:50.800579+00:00"
+    },
+    "pan_troglodytes_HPRT1_canonical_cds.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/id/ENSPTRT00000092477?type=cds;content-type=text/plain",
+      "sha256": "d65cfcbce220ef2195ddede218673a80453600005db22ef39e76734bf3dadd33",
+      "bytes": 657,
+      "file_modified_utc": "2026-11-26T14:11:48.852896+00:00"
+    },
+    "pan_troglodytes_HBD_canonical_cds.txt.source.json": {
+      "url": "https://rest.ensembl.org/sequence/id/ENSPTRT00000062293?type=cds;content-type=text/plain",
+      "sha256": "6d38aa580039d80beaaa4634c85142de2b0dadd40224c7e171c12e0c0f542979",
+      "bytes": 444,
+      "file_modified_utc": "2026-11-26T14:11:32.010080+00:00"
+    },
+    "species_tree.release116.nw.source.json": {
+      "url": "https://raw.githubusercontent.com/Ensembl/ensembl-compara/release/116/conf/vertebrates/species_tree.branch_len.nw",
+      "sha256": "580f9fe5124f7ba551d83d0a34e9bb41cd9f622c032c7563e2e84d97c7a7807a",
+      "bytes": 9914,
+      "file_modified_utc": "2026-11-26T14:10:57.242578+00:00"
+    }
+  },
+  "unknown_bases": "split at non-ACGT runs; no imputation; shared exact fragments"
+}

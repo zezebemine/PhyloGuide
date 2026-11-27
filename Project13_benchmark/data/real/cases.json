@@ -1,0 +1,24 @@
+{
+  "suite": "real",
+  "design": "single_case_study",
+  "cases": [
+    {
+      "name": "species6_background_genes2_guides48",
+      "input": "cases/species6_background_genes2_guides48/input.json",
+      "sha256": "c6f8bba8d43b9018c67a6883ddf954f95c7f1195fb0c3c3d285dc26acca149e0",
+      "seed": 0,
+      "group": "real",
+      "settings": {
+        "species": 6,
+        "background_genes": 2,
+        "guides": 48
+      },
+      "memberships": [
+        {
+          "axis": "case",
+          "value": "full"
+        }
+      ]
+    }
+  ]
+}

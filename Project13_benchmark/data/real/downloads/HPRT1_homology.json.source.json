@@ -1,0 +1,6 @@
+{
+  "url": "https://rest.ensembl.org/homology/id/homo_sapiens/ENSG00000165704?target_taxon=9443;type=orthologues;content-type=application/json",
+  "sha256": "1e32e2364c3ee6dd02ff0ed98544303c4b96c6d408e528281baec2f603e4b6b9",
+  "bytes": 20469,
+  "file_modified_utc": "2026-11-26T14:06:48.225452+00:00"
+}

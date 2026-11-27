@@ -22,3 +22,10 @@ dist/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Local figures, examples and exploratory benchmark artifacts
+/benchmark/
+/benchmark_figures/
+/figures/
+/examples/
+/outs/

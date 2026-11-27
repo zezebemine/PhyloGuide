@@ -1,0 +1,2647 @@
+{
+  "GENE": {
+    "subs": {
+      "k": 4422,
+      "applied": 4422,
+      "skipped": 0,
+      "by_branch": {
+        "wanted_near": {
+          "k": 327,
+          "applied": 327,
+          "skipped": 0,
+          "distinct_sites": 327
+        },
+        "far_4": {
+          "k": 325,
+          "applied": 325,
+          "skipped": 0,
+          "distinct_sites": 325
+        },
+        "wanted": {
+          "k": 306,
+          "applied": 306,
+          "skipped": 0,
+          "distinct_sites": 306
+        },
+        "near": {
+          "k": 294,
+          "applied": 294,
+          "skipped": 0,
+          "distinct_sites": 294
+        },
+        "n1": {
+          "k": 336,
+          "applied": 336,
+          "skipped": 0,
+          "distinct_sites": 336
+        },
+        "n2": {
+          "k": 274,
+          "applied": 274,
+          "skipped": 0,
+          "distinct_sites": 274
+        },
+        "t00": {
+          "k": 319,
+          "applied": 319,
+          "skipped": 0,
+          "distinct_sites": 319
+        },
+        "t01": {
+          "k": 306,
+          "applied": 306,
+          "skipped": 0,
+          "distinct_sites": 306
+        },
+        "t02": {
+          "k": 315,
+          "applied": 315,
+          "skipped": 0,
+          "distinct_sites": 315
+        },
+        "t03": {
+          "k": 300,
+          "applied": 300,
+          "skipped": 0,
+          "distinct_sites": 300
+        },
+        "t04": {
+          "k": 329,
+          "applied": 329,
+          "skipped": 0,
+          "distinct_sites": 329
+        },
+        "t05": {
+          "k": 310,
+          "applied": 310,
+          "skipped": 0,
+          "distinct_sites": 310
+        },
+        "t06": {
+          "k": 355,
+          "applied": 355,
+          "skipped": 0,
+          "distinct_sites": 355
+        },
+        "t07": {
+          "k": 326,
+          "applied": 326,
+          "skipped": 0,
+          "distinct_sites": 326
+        }
+      }
+    },
+    "indels": {
+      "k": 80,
+      "applied": 80,
+      "ins": 34,
+      "del": 46,
+      "dropped": 0,
+      "rejected_stop": 0,
+      "rejected_len": 0,
+      "rejected_block": 0,
+      "rejected_boundary": 0,
+      "rejected_policy": 0,
+      "rejected_conserved": 0,
+      "by_block": {
+        "neutral": 79,
+        "taxon_specific": 1
+      },
+      "by_branch": {
+        "wanted_near": {
+          "events": [
+            {
+              "pos": 738,
+              "length": 2,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 2653,
+              "length": 7,
+              "kind": "del",
+              "region": "intron2"
+            },
+            {
+              "pos": 6319,
+              "length": 2,
+              "kind": "ins",
+              "region": "intron6"
+            },
+            {
+              "pos": 1921,
+              "length": 4,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 8382,
+              "length": 1,
+              "kind": "del",
+              "region": "intron8"
+            },
+            {
+              "pos": 5327,
+              "length": 1,
+              "kind": "del",
+              "region": "intron4"
+            },
+            {
+              "pos": 1538,
+              "length": 4,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 7223,
+              "length": 4,
+              "kind": "del",
+              "region": "intron7"
+            },
+            {
+              "pos": 6802,
+              "length": 8,
+              "kind": "del",
+              "region": "intron6"
+            },
+            {
+              "pos": 5881,
+              "length": 6,
+              "kind": "del",
+              "region": "intron5"
+            },
+            {
+              "pos": 4456,
+              "length": 4,
+              "kind": "del",
+              "region": "intron4"
+            },
+            {
+              "pos": 6286,
+              "length": 3,
+              "kind": "del",
+              "region": "intron6"
+            }
+          ],
+          "k": 12,
+          "applied": 12,
+          "del": 9,
+          "by_region": {
+            "intron1": 3,
+            "intron2": 1,
+            "intron6": 3,
+            "intron8": 1,
+            "intron4": 2,
+            "intron7": 1,
+            "intron5": 1
+          },
+          "by_block": {
+            "neutral": 12
+          },
+          "ins": 3
+        },
+        "far_4": {
+          "events": [
+            {
+              "pos": 869,
+              "length": 5,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 1490,
+              "length": 7,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 3054,
+              "length": 4,
+              "kind": "ins",
+              "region": "intron2"
+            },
+            {
+              "pos": 5654,
+              "length": 5,
+              "kind": "del",
+              "region": "intron5"
+            },
+            {
+              "pos": 6532,
+              "length": 1,
+              "kind": "del",
+              "region": "intron6"
+            },
+            {
+              "pos": 5298,
+              "length": 4,
+              "kind": "del",
+              "region": "intron4"
+            }
+          ],
+          "k": 6,
+          "applied": 6,
+          "ins": 2,
+          "by_region": {
+            "intron1": 2,
+            "intron2": 1,
+            "intron5": 1,
+            "intron6": 1,
+            "intron4": 1
+          },
+          "by_block": {
+            "neutral": 6
+          },
+          "del": 4
+        },
+        "wanted": {
+          "events": [
+            {
+              "pos": 4815,
+              "length": 6,
+              "kind": "ins",
+              "region": "intron4"
+            },
+            {
+              "pos": 2846,
+              "length": 6,
+              "kind": "ins",
+              "region": "intron2"
+            }
+          ],
+          "k": 2,
+          "applied": 2,
+          "ins": 2,
+          "by_region": {
+            "intron4": 1,
+            "intron2": 1
+          },
+          "by_block": {
+            "neutral": 2
+          }
+        },
+        "near": {
+          "events": [
+            {
+              "pos": 8585,
+              "length": 8,
+              "kind": "ins",
+              "region": "intron8"
+            },
+            {
+              "pos": 868,
+              "length": 5,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 4495,
+              "length": 7,
+              "kind": "del",
+              "region": "intron4"
+            },
+            {
+              "pos": 3822,
+              "length": 3,
+              "kind": "del",
+              "region": "intron3"
+            }
+          ],
+          "k": 4,
+          "applied": 4,
+          "ins": 1,
+          "by_region": {
+            "intron8": 1,
+            "intron1": 1,
+            "intron4": 1,
+            "intron3": 1
+          },
+          "by_block": {
+            "neutral": 4
+          },
+          "del": 3
+        },
+        "n1": {
+          "events": [
+            {
+              "pos": 5011,
+              "length": 3,
+              "kind": "ins",
+              "region": "intron4"
+            },
+            {
+              "pos": 726,
+              "length": 1,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 1973,
+              "length": 4,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 8426,
+              "length": 3,
+              "kind": "del",
+              "region": "intron8"
+            },
+            {
+              "pos": 2456,
+              "length": 3,
+              "kind": "del",
+              "region": "intron2"
+            },
+            {
+              "pos": 2297,
+              "length": 4,
+              "kind": "del",
+              "region": "intron1"
+            }
+          ],
+          "k": 6,
+          "applied": 6,
+          "ins": 2,
+          "by_region": {
+            "intron4": 1,
+            "intron1": 3,
+            "intron8": 1,
+            "intron2": 1
+          },
+          "by_block": {
+            "neutral": 6
+          },
+          "del": 4
+        },
+        "n2": {
+          "events": [
+            {
+              "pos": 6759,
+              "length": 8,
+              "kind": "del",
+              "region": "intron6"
+            },
+            {
+              "pos": 5615,
+              "length": 4,
+              "kind": "ins",
+              "region": "intron5"
+            },
+            {
+              "pos": 463,
+              "length": 1,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 104,
+              "length": 4,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 654,
+              "length": 2,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 4189,
+              "length": 8,
+              "kind": "ins",
+              "region": "intron4"
+            },
+            {
+              "pos": 1145,
+              "length": 2,
+              "kind": "del",
+              "region": "intron1"
+            }
+          ],
+          "k": 7,
+          "applied": 7,
+          "del": 5,
+          "by_region": {
+            "intron6": 1,
+            "intron5": 1,
+            "intron1": 4,
+            "intron4": 1
+          },
+          "by_block": {
+            "neutral": 7
+          },
+          "ins": 2
+        },
+        "t00": {
+          "events": [
+            {
+              "pos": 828,
+              "length": 4,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 3788,
+              "length": 6,
+              "kind": "ins",
+              "region": "intron3"
+            },
+            {
+              "pos": 665,
+              "length": 8,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 2006,
+              "length": 2,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 4345,
+              "length": 7,
+              "kind": "del",
+              "region": "intron4"
+            }
+          ],
+          "k": 5,
+          "applied": 5,
+          "ins": 4,
+          "by_region": {
+            "intron1": 3,
+            "intron3": 1,
+            "intron4": 1
+          },
+          "by_block": {
+            "neutral": 5
+          },
+          "del": 1
+        },
+        "t01": {
+          "events": [
+            {
+              "pos": 1292,
+              "length": 3,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 6261,
+              "length": 7,
+              "kind": "ins",
+              "region": "intron6"
+            },
+            {
+              "pos": 3219,
+              "length": 8,
+              "kind": "del",
+              "region": "intron2"
+            },
+            {
+              "pos": 8300,
+              "length": 7,
+              "kind": "ins",
+              "region": "intron8"
+            },
+            {
+              "pos": 1267,
+              "length": 2,
+              "kind": "del",
+              "region": "intron1"
+            }
+          ],
+          "k": 5,
+          "applied": 5,
+          "ins": 3,
+          "by_region": {
+            "intron1": 2,
+            "intron6": 1,
+            "intron2": 1,
+            "intron8": 1
+          },
+          "by_block": {
+            "neutral": 5
+          },
+          "del": 2
+        },
+        "t02": {
+          "events": [
+            {
+              "pos": 1316,
+              "length": 6,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 1043,
+              "length": 8,
+              "kind": "ins",
+              "region": "intron1"
+            }
+          ],
+          "k": 2,
+          "applied": 2,
+          "ins": 2,
+          "by_region": {
+            "intron1": 2
+          },
+          "by_block": {
+            "neutral": 2
+          }
+        },
+        "t03": {
+          "events": [
+            {
+              "pos": 3964,
+              "length": 3,
+              "kind": "del",
+              "region": "exon4"
+            },
+            {
+              "pos": 1823,
+              "length": 5,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 8309,
+              "length": 8,
+              "kind": "del",
+              "region": "intron8"
+            },
+            {
+              "pos": 1381,
+              "length": 6,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 697,
+              "length": 5,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 1582,
+              "length": 1,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 1382,
+              "length": 2,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 7381,
+              "length": 6,
+              "kind": "del",
+              "region": "intron7"
+            },
+            {
+              "pos": 4959,
+              "length": 1,
+              "kind": "del",
+              "region": "intron4"
+            }
+          ],
+          "k": 9,
+          "applied": 9,
+          "del": 6,
+          "by_region": {
+            "exon4": 1,
+            "intron1": 5,
+            "intron8": 1,
+            "intron7": 1,
+            "intron4": 1
+          },
+          "by_block": {
+            "taxon_specific": 1,
+            "neutral": 8
+          },
+          "ins": 3
+        },
+        "t04": {
+          "events": [
+            {
+              "pos": 6981,
+              "length": 3,
+              "kind": "del",
+              "region": "intron6"
+            },
+            {
+              "pos": 2134,
+              "length": 8,
+              "kind": "del",
+              "region": "intron1"
+            }
+          ],
+          "k": 2,
+          "applied": 2,
+          "del": 2,
+          "by_region": {
+            "intron6": 1,
+            "intron1": 1
+          },
+          "by_block": {
+            "neutral": 2
+          }
+        },
+        "t05": {
+          "events": [
+            {
+              "pos": 4490,
+              "length": 4,
+              "kind": "del",
+              "region": "intron4"
+            },
+            {
+              "pos": 5740,
+              "length": 8,
+              "kind": "del",
+              "region": "intron5"
+            },
+            {
+              "pos": 5054,
+              "length": 3,
+              "kind": "ins",
+              "region": "intron4"
+            },
+            {
+              "pos": 3570,
+              "length": 5,
+              "kind": "ins",
+              "region": "intron3"
+            },
+            {
+              "pos": 5024,
+              "length": 7,
+              "kind": "del",
+              "region": "intron4"
+            },
+            {
+              "pos": 541,
+              "length": 3,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 8955,
+              "length": 3,
+              "kind": "del",
+              "region": "exon9"
+            },
+            {
+              "pos": 633,
+              "length": 5,
+              "kind": "ins",
+              "region": "intron1"
+            }
+          ],
+          "k": 8,
+          "applied": 8,
+          "del": 4,
+          "by_region": {
+            "intron4": 3,
+            "intron5": 1,
+            "intron3": 1,
+            "intron1": 2,
+            "exon9": 1
+          },
+          "by_block": {
+            "neutral": 8
+          },
+          "ins": 4
+        },
+        "t06": {
+          "events": [
+            {
+              "pos": 2536,
+              "length": 3,
+              "kind": "ins",
+              "region": "intron2"
+            },
+            {
+              "pos": 479,
+              "length": 1,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 996,
+              "length": 4,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 6204,
+              "length": 2,
+              "kind": "ins",
+              "region": "intron6"
+            },
+            {
+              "pos": 2863,
+              "length": 4,
+              "kind": "ins",
+              "region": "intron2"
+            },
+            {
+              "pos": 7537,
+              "length": 1,
+              "kind": "ins",
+              "region": "intron7"
+            }
+          ],
+          "k": 6,
+          "applied": 6,
+          "ins": 4,
+          "by_region": {
+            "intron2": 2,
+            "intron1": 2,
+            "intron6": 1,
+            "intron7": 1
+          },
+          "by_block": {
+            "neutral": 6
+          },
+          "del": 2
+        },
+        "t07": {
+          "events": [
+            {
+              "pos": 867,
+              "length": 4,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 8104,
+              "length": 5,
+              "kind": "del",
+              "region": "intron8"
+            },
+            {
+              "pos": 3620,
+              "length": 8,
+              "kind": "ins",
+              "region": "intron3"
+            },
+            {
+              "pos": 2700,
+              "length": 8,
+              "kind": "del",
+              "region": "intron2"
+            },
+            {
+              "pos": 6477,
+              "length": 7,
+              "kind": "ins",
+              "region": "intron6"
+            },
+            {
+              "pos": 8349,
+              "length": 5,
+              "kind": "del",
+              "region": "intron8"
+            }
+          ],
+          "k": 6,
+          "applied": 6,
+          "del": 4,
+          "by_region": {
+            "intron1": 1,
+            "intron8": 2,
+            "intron3": 1,
+            "intron2": 1,
+            "intron6": 1
+          },
+          "by_block": {
+            "neutral": 6
+          },
+          "ins": 2
+        }
+      }
+    }
+  },
+  "BG1": {
+    "subs": {
+      "k": 3728,
+      "applied": 3728,
+      "skipped": 0,
+      "by_branch": {
+        "wanted_near": {
+          "k": 263,
+          "applied": 263,
+          "skipped": 0,
+          "distinct_sites": 263
+        },
+        "far_4": {
+          "k": 286,
+          "applied": 286,
+          "skipped": 0,
+          "distinct_sites": 286
+        },
+        "wanted": {
+          "k": 262,
+          "applied": 262,
+          "skipped": 0,
+          "distinct_sites": 262
+        },
+        "near": {
+          "k": 279,
+          "applied": 279,
+          "skipped": 0,
+          "distinct_sites": 279
+        },
+        "n1": {
+          "k": 265,
+          "applied": 265,
+          "skipped": 0,
+          "distinct_sites": 265
+        },
+        "n2": {
+          "k": 258,
+          "applied": 258,
+          "skipped": 0,
+          "distinct_sites": 258
+        },
+        "t00": {
+          "k": 257,
+          "applied": 257,
+          "skipped": 0,
+          "distinct_sites": 257
+        },
+        "t01": {
+          "k": 289,
+          "applied": 289,
+          "skipped": 0,
+          "distinct_sites": 289
+        },
+        "t02": {
+          "k": 268,
+          "applied": 268,
+          "skipped": 0,
+          "distinct_sites": 268
+        },
+        "t03": {
+          "k": 248,
+          "applied": 248,
+          "skipped": 0,
+          "distinct_sites": 248
+        },
+        "t04": {
+          "k": 260,
+          "applied": 260,
+          "skipped": 0,
+          "distinct_sites": 260
+        },
+        "t05": {
+          "k": 289,
+          "applied": 289,
+          "skipped": 0,
+          "distinct_sites": 289
+        },
+        "t06": {
+          "k": 245,
+          "applied": 245,
+          "skipped": 0,
+          "distinct_sites": 245
+        },
+        "t07": {
+          "k": 259,
+          "applied": 259,
+          "skipped": 0,
+          "distinct_sites": 259
+        }
+      }
+    },
+    "indels": {
+      "k": 77,
+      "applied": 77,
+      "ins": 47,
+      "del": 30,
+      "dropped": 0,
+      "rejected_stop": 0,
+      "rejected_len": 0,
+      "rejected_block": 0,
+      "rejected_boundary": 0,
+      "rejected_policy": 0,
+      "rejected_conserved": 0,
+      "by_block": {
+        "neutral": 77
+      },
+      "by_branch": {
+        "wanted_near": {
+          "events": [
+            {
+              "pos": 3991,
+              "length": 5,
+              "kind": "del",
+              "region": "intron3"
+            },
+            {
+              "pos": 1881,
+              "length": 7,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 4448,
+              "length": 6,
+              "kind": "ins",
+              "region": "intron4"
+            },
+            {
+              "pos": 2961,
+              "length": 2,
+              "kind": "del",
+              "region": "intron2"
+            },
+            {
+              "pos": 5465,
+              "length": 5,
+              "kind": "del",
+              "region": "intron4"
+            }
+          ],
+          "k": 5,
+          "applied": 5,
+          "del": 4,
+          "by_region": {
+            "intron3": 1,
+            "intron1": 1,
+            "intron4": 2,
+            "intron2": 1
+          },
+          "by_block": {
+            "neutral": 5
+          },
+          "ins": 1
+        },
+        "far_4": {
+          "events": [
+            {
+              "pos": 3559,
+              "length": 1,
+              "kind": "del",
+              "region": "intron3"
+            },
+            {
+              "pos": 5377,
+              "length": 3,
+              "kind": "del",
+              "region": "intron4"
+            },
+            {
+              "pos": 5277,
+              "length": 6,
+              "kind": "ins",
+              "region": "intron4"
+            },
+            {
+              "pos": 6013,
+              "length": 5,
+              "kind": "ins",
+              "region": "intron5"
+            },
+            {
+              "pos": 6465,
+              "length": 7,
+              "kind": "del",
+              "region": "intron6"
+            },
+            {
+              "pos": 5740,
+              "length": 1,
+              "kind": "del",
+              "region": "intron5"
+            },
+            {
+              "pos": 3220,
+              "length": 5,
+              "kind": "ins",
+              "region": "intron2"
+            }
+          ],
+          "k": 7,
+          "applied": 7,
+          "del": 4,
+          "by_region": {
+            "intron3": 1,
+            "intron4": 2,
+            "intron5": 2,
+            "intron6": 1,
+            "intron2": 1
+          },
+          "by_block": {
+            "neutral": 7
+          },
+          "ins": 3
+        },
+        "wanted": {
+          "events": [
+            {
+              "pos": 5207,
+              "length": 8,
+              "kind": "ins",
+              "region": "intron4"
+            },
+            {
+              "pos": 1658,
+              "length": 8,
+              "kind": "del",
+              "region": "intron1"
+            }
+          ],
+          "k": 2,
+          "applied": 2,
+          "ins": 1,
+          "by_region": {
+            "intron4": 1,
+            "intron1": 1
+          },
+          "by_block": {
+            "neutral": 2
+          },
+          "del": 1
+        },
+        "near": {
+          "events": [
+            {
+              "pos": 3243,
+              "length": 2,
+              "kind": "del",
+              "region": "intron2"
+            },
+            {
+              "pos": 2438,
+              "length": 6,
+              "kind": "del",
+              "region": "exon2"
+            },
+            {
+              "pos": 558,
+              "length": 1,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 134,
+              "length": 1,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 1298,
+              "length": 2,
+              "kind": "del",
+              "region": "intron1"
+            }
+          ],
+          "k": 5,
+          "applied": 5,
+          "del": 4,
+          "by_region": {
+            "intron2": 1,
+            "exon2": 1,
+            "intron1": 3
+          },
+          "by_block": {
+            "neutral": 5
+          },
+          "ins": 1
+        },
+        "n1": {
+          "events": [
+            {
+              "pos": 5389,
+              "length": 1,
+              "kind": "del",
+              "region": "intron4"
+            },
+            {
+              "pos": 2766,
+              "length": 5,
+              "kind": "ins",
+              "region": "intron2"
+            },
+            {
+              "pos": 1773,
+              "length": 5,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 1872,
+              "length": 6,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 1990,
+              "length": 5,
+              "kind": "ins",
+              "region": "intron1"
+            }
+          ],
+          "k": 5,
+          "applied": 5,
+          "del": 1,
+          "by_region": {
+            "intron4": 1,
+            "intron2": 1,
+            "intron1": 3
+          },
+          "by_block": {
+            "neutral": 5
+          },
+          "ins": 4
+        },
+        "n2": {
+          "events": [
+            {
+              "pos": 2963,
+              "length": 2,
+              "kind": "del",
+              "region": "intron2"
+            },
+            {
+              "pos": 422,
+              "length": 8,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 3084,
+              "length": 7,
+              "kind": "ins",
+              "region": "intron2"
+            },
+            {
+              "pos": 275,
+              "length": 3,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 4508,
+              "length": 7,
+              "kind": "del",
+              "region": "intron4"
+            },
+            {
+              "pos": 1914,
+              "length": 2,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 6240,
+              "length": 5,
+              "kind": "ins",
+              "region": "intron6"
+            },
+            {
+              "pos": 6832,
+              "length": 3,
+              "kind": "del",
+              "region": "intron6"
+            }
+          ],
+          "k": 8,
+          "applied": 8,
+          "del": 3,
+          "by_region": {
+            "intron2": 2,
+            "intron1": 3,
+            "intron4": 1,
+            "intron6": 2
+          },
+          "by_block": {
+            "neutral": 8
+          },
+          "ins": 5
+        },
+        "t00": {
+          "events": [
+            {
+              "pos": 1202,
+              "length": 8,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 1776,
+              "length": 3,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 6754,
+              "length": 2,
+              "kind": "ins",
+              "region": "intron6"
+            },
+            {
+              "pos": 919,
+              "length": 8,
+              "kind": "ins",
+              "region": "intron1"
+            }
+          ],
+          "k": 4,
+          "applied": 4,
+          "del": 2,
+          "by_region": {
+            "intron1": 3,
+            "intron6": 1
+          },
+          "by_block": {
+            "neutral": 4
+          },
+          "ins": 2
+        },
+        "t01": {
+          "events": [
+            {
+              "pos": 1453,
+              "length": 3,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 6034,
+              "length": 3,
+              "kind": "ins",
+              "region": "intron5"
+            },
+            {
+              "pos": 3237,
+              "length": 2,
+              "kind": "ins",
+              "region": "intron2"
+            },
+            {
+              "pos": 3969,
+              "length": 3,
+              "kind": "ins",
+              "region": "intron3"
+            },
+            {
+              "pos": 1076,
+              "length": 5,
+              "kind": "ins",
+              "region": "intron1"
+            }
+          ],
+          "k": 5,
+          "applied": 5,
+          "ins": 5,
+          "by_region": {
+            "intron1": 2,
+            "intron5": 1,
+            "intron2": 1,
+            "intron3": 1
+          },
+          "by_block": {
+            "neutral": 5
+          }
+        },
+        "t02": {
+          "events": [
+            {
+              "pos": 4236,
+              "length": 1,
+              "kind": "del",
+              "region": "intron4"
+            },
+            {
+              "pos": 2934,
+              "length": 8,
+              "kind": "ins",
+              "region": "intron2"
+            },
+            {
+              "pos": 3587,
+              "length": 3,
+              "kind": "ins",
+              "region": "intron3"
+            },
+            {
+              "pos": 4659,
+              "length": 2,
+              "kind": "ins",
+              "region": "intron4"
+            },
+            {
+              "pos": 4552,
+              "length": 5,
+              "kind": "ins",
+              "region": "intron4"
+            },
+            {
+              "pos": 2785,
+              "length": 2,
+              "kind": "ins",
+              "region": "intron2"
+            },
+            {
+              "pos": 5623,
+              "length": 1,
+              "kind": "del",
+              "region": "intron5"
+            }
+          ],
+          "k": 7,
+          "applied": 7,
+          "del": 2,
+          "by_region": {
+            "intron4": 3,
+            "intron2": 2,
+            "intron3": 1,
+            "intron5": 1
+          },
+          "by_block": {
+            "neutral": 7
+          },
+          "ins": 5
+        },
+        "t03": {
+          "events": [
+            {
+              "pos": 3332,
+              "length": 4,
+              "kind": "ins",
+              "region": "intron2"
+            },
+            {
+              "pos": 3590,
+              "length": 2,
+              "kind": "del",
+              "region": "intron3"
+            },
+            {
+              "pos": 2816,
+              "length": 3,
+              "kind": "ins",
+              "region": "intron2"
+            },
+            {
+              "pos": 1975,
+              "length": 5,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 1443,
+              "length": 7,
+              "kind": "ins",
+              "region": "intron1"
+            }
+          ],
+          "k": 5,
+          "applied": 5,
+          "ins": 4,
+          "by_region": {
+            "intron2": 2,
+            "intron3": 1,
+            "intron1": 2
+          },
+          "by_block": {
+            "neutral": 5
+          },
+          "del": 1
+        },
+        "t04": {
+          "events": [
+            {
+              "pos": 6681,
+              "length": 2,
+              "kind": "ins",
+              "region": "intron6"
+            },
+            {
+              "pos": 5561,
+              "length": 1,
+              "kind": "ins",
+              "region": "intron4"
+            },
+            {
+              "pos": 3158,
+              "length": 1,
+              "kind": "ins",
+              "region": "intron2"
+            },
+            {
+              "pos": 3713,
+              "length": 3,
+              "kind": "del",
+              "region": "intron3"
+            },
+            {
+              "pos": 2107,
+              "length": 1,
+              "kind": "del",
+              "region": "intron1"
+            }
+          ],
+          "k": 5,
+          "applied": 5,
+          "ins": 3,
+          "by_region": {
+            "intron6": 1,
+            "intron4": 1,
+            "intron2": 1,
+            "intron3": 1,
+            "intron1": 1
+          },
+          "by_block": {
+            "neutral": 5
+          },
+          "del": 2
+        },
+        "t05": {
+          "events": [
+            {
+              "pos": 4577,
+              "length": 8,
+              "kind": "ins",
+              "region": "intron4"
+            },
+            {
+              "pos": 7100,
+              "length": 7,
+              "kind": "ins",
+              "region": "intron6"
+            },
+            {
+              "pos": 4735,
+              "length": 5,
+              "kind": "ins",
+              "region": "intron4"
+            },
+            {
+              "pos": 4492,
+              "length": 8,
+              "kind": "del",
+              "region": "intron4"
+            }
+          ],
+          "k": 4,
+          "applied": 4,
+          "ins": 3,
+          "by_region": {
+            "intron4": 3,
+            "intron6": 1
+          },
+          "by_block": {
+            "neutral": 4
+          },
+          "del": 1
+        },
+        "t06": {
+          "events": [
+            {
+              "pos": 5875,
+              "length": 5,
+              "kind": "del",
+              "region": "intron5"
+            },
+            {
+              "pos": 6072,
+              "length": 3,
+              "kind": "ins",
+              "region": "intron5"
+            },
+            {
+              "pos": 6362,
+              "length": 8,
+              "kind": "ins",
+              "region": "intron6"
+            },
+            {
+              "pos": 2131,
+              "length": 3,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 5889,
+              "length": 2,
+              "kind": "ins",
+              "region": "intron5"
+            },
+            {
+              "pos": 1687,
+              "length": 8,
+              "kind": "del",
+              "region": "intron1"
+            }
+          ],
+          "k": 6,
+          "applied": 6,
+          "del": 3,
+          "by_region": {
+            "intron5": 3,
+            "intron6": 1,
+            "intron1": 2
+          },
+          "by_block": {
+            "neutral": 6
+          },
+          "ins": 3
+        },
+        "t07": {
+          "events": [
+            {
+              "pos": 5425,
+              "length": 6,
+              "kind": "ins",
+              "region": "intron4"
+            },
+            {
+              "pos": 4737,
+              "length": 8,
+              "kind": "ins",
+              "region": "intron4"
+            },
+            {
+              "pos": 5726,
+              "length": 2,
+              "kind": "ins",
+              "region": "intron5"
+            },
+            {
+              "pos": 810,
+              "length": 1,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 5256,
+              "length": 7,
+              "kind": "ins",
+              "region": "intron4"
+            },
+            {
+              "pos": 5040,
+              "length": 7,
+              "kind": "ins",
+              "region": "intron4"
+            },
+            {
+              "pos": 6038,
+              "length": 5,
+              "kind": "ins",
+              "region": "intron5"
+            },
+            {
+              "pos": 1473,
+              "length": 7,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 537,
+              "length": 4,
+              "kind": "ins",
+              "region": "intron1"
+            }
+          ],
+          "k": 9,
+          "applied": 9,
+          "ins": 7,
+          "by_region": {
+            "intron4": 4,
+            "intron5": 2,
+            "intron1": 3
+          },
+          "by_block": {
+            "neutral": 9
+          },
+          "del": 2
+        }
+      }
+    }
+  },
+  "BG2": {
+    "subs": {
+      "k": 5223,
+      "applied": 5223,
+      "skipped": 0,
+      "by_branch": {
+        "wanted_near": {
+          "k": 356,
+          "applied": 356,
+          "skipped": 0,
+          "distinct_sites": 356
+        },
+        "far_4": {
+          "k": 372,
+          "applied": 372,
+          "skipped": 0,
+          "distinct_sites": 372
+        },
+        "wanted": {
+          "k": 354,
+          "applied": 354,
+          "skipped": 0,
+          "distinct_sites": 354
+        },
+        "near": {
+          "k": 351,
+          "applied": 351,
+          "skipped": 0,
+          "distinct_sites": 351
+        },
+        "n1": {
+          "k": 368,
+          "applied": 368,
+          "skipped": 0,
+          "distinct_sites": 368
+        },
+        "n2": {
+          "k": 389,
+          "applied": 389,
+          "skipped": 0,
+          "distinct_sites": 389
+        },
+        "t00": {
+          "k": 405,
+          "applied": 405,
+          "skipped": 0,
+          "distinct_sites": 405
+        },
+        "t01": {
+          "k": 374,
+          "applied": 374,
+          "skipped": 0,
+          "distinct_sites": 374
+        },
+        "t02": {
+          "k": 389,
+          "applied": 389,
+          "skipped": 0,
+          "distinct_sites": 389
+        },
+        "t03": {
+          "k": 367,
+          "applied": 367,
+          "skipped": 0,
+          "distinct_sites": 367
+        },
+        "t04": {
+          "k": 360,
+          "applied": 360,
+          "skipped": 0,
+          "distinct_sites": 360
+        },
+        "t05": {
+          "k": 367,
+          "applied": 367,
+          "skipped": 0,
+          "distinct_sites": 367
+        },
+        "t06": {
+          "k": 386,
+          "applied": 386,
+          "skipped": 0,
+          "distinct_sites": 386
+        },
+        "t07": {
+          "k": 385,
+          "applied": 385,
+          "skipped": 0,
+          "distinct_sites": 385
+        }
+      }
+    },
+    "indels": {
+      "k": 109,
+      "applied": 109,
+      "ins": 70,
+      "del": 39,
+      "dropped": 0,
+      "rejected_stop": 1,
+      "rejected_len": 0,
+      "rejected_block": 0,
+      "rejected_boundary": 0,
+      "rejected_policy": 0,
+      "rejected_conserved": 0,
+      "by_block": {
+        "neutral": 109
+      },
+      "by_branch": {
+        "wanted_near": {
+          "events": [
+            {
+              "pos": 10169,
+              "length": 5,
+              "kind": "ins",
+              "region": "intron10"
+            },
+            {
+              "pos": 4463,
+              "length": 4,
+              "kind": "del",
+              "region": "intron4"
+            },
+            {
+              "pos": 8688,
+              "length": 1,
+              "kind": "ins",
+              "region": "intron8"
+            },
+            {
+              "pos": 2848,
+              "length": 8,
+              "kind": "ins",
+              "region": "intron2"
+            },
+            {
+              "pos": 8564,
+              "length": 5,
+              "kind": "ins",
+              "region": "intron8"
+            },
+            {
+              "pos": 5476,
+              "length": 6,
+              "kind": "ins",
+              "region": "intron4"
+            },
+            {
+              "pos": 5875,
+              "length": 7,
+              "kind": "ins",
+              "region": "intron5"
+            },
+            {
+              "pos": 3181,
+              "length": 5,
+              "kind": "del",
+              "region": "intron2"
+            }
+          ],
+          "k": 8,
+          "applied": 8,
+          "ins": 6,
+          "by_region": {
+            "intron10": 1,
+            "intron4": 2,
+            "intron8": 2,
+            "intron2": 2,
+            "intron5": 1
+          },
+          "by_block": {
+            "neutral": 8
+          },
+          "del": 2
+        },
+        "far_4": {
+          "events": [
+            {
+              "pos": 1795,
+              "length": 4,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 7815,
+              "length": 6,
+              "kind": "ins",
+              "region": "exon8"
+            },
+            {
+              "pos": 6065,
+              "length": 1,
+              "kind": "del",
+              "region": "intron5"
+            },
+            {
+              "pos": 9473,
+              "length": 6,
+              "kind": "ins",
+              "region": "exon10"
+            },
+            {
+              "pos": 2869,
+              "length": 4,
+              "kind": "ins",
+              "region": "intron2"
+            },
+            {
+              "pos": 3670,
+              "length": 6,
+              "kind": "ins",
+              "region": "intron3"
+            },
+            {
+              "pos": 4185,
+              "length": 5,
+              "kind": "del",
+              "region": "intron4"
+            },
+            {
+              "pos": 1772,
+              "length": 2,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 1256,
+              "length": 8,
+              "kind": "del",
+              "region": "intron1"
+            }
+          ],
+          "k": 9,
+          "applied": 9,
+          "del": 4,
+          "by_region": {
+            "intron1": 3,
+            "exon8": 1,
+            "intron5": 1,
+            "exon10": 1,
+            "intron2": 1,
+            "intron3": 1,
+            "intron4": 1
+          },
+          "by_block": {
+            "neutral": 9
+          },
+          "ins": 5
+        },
+        "wanted": {
+          "events": [
+            {
+              "pos": 4411,
+              "length": 1,
+              "kind": "ins",
+              "region": "intron4"
+            },
+            {
+              "pos": 6369,
+              "length": 8,
+              "kind": "ins",
+              "region": "intron6"
+            },
+            {
+              "pos": 6754,
+              "length": 2,
+              "kind": "ins",
+              "region": "intron6"
+            },
+            {
+              "pos": 8919,
+              "length": 3,
+              "kind": "ins",
+              "region": "exon9"
+            },
+            {
+              "pos": 2506,
+              "length": 2,
+              "kind": "ins",
+              "region": "intron2"
+            },
+            {
+              "pos": 4515,
+              "length": 6,
+              "kind": "ins",
+              "region": "intron4"
+            },
+            {
+              "pos": 4784,
+              "length": 3,
+              "kind": "ins",
+              "region": "intron4"
+            },
+            {
+              "pos": 9301,
+              "length": 8,
+              "kind": "ins",
+              "region": "intron9"
+            },
+            {
+              "pos": 10369,
+              "length": 8,
+              "kind": "ins",
+              "region": "intron10"
+            },
+            {
+              "pos": 6495,
+              "length": 7,
+              "kind": "ins",
+              "region": "intron6"
+            }
+          ],
+          "k": 10,
+          "applied": 10,
+          "ins": 10,
+          "by_region": {
+            "intron4": 3,
+            "intron6": 3,
+            "exon9": 1,
+            "intron2": 1,
+            "intron9": 1,
+            "intron10": 1
+          },
+          "by_block": {
+            "neutral": 10
+          }
+        },
+        "near": {
+          "events": [
+            {
+              "pos": 1524,
+              "length": 7,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 2727,
+              "length": 2,
+              "kind": "ins",
+              "region": "intron2"
+            },
+            {
+              "pos": 6651,
+              "length": 8,
+              "kind": "ins",
+              "region": "intron6"
+            },
+            {
+              "pos": 10589,
+              "length": 5,
+              "kind": "del",
+              "region": "intron10"
+            },
+            {
+              "pos": 10571,
+              "length": 3,
+              "kind": "ins",
+              "region": "intron10"
+            },
+            {
+              "pos": 9080,
+              "length": 3,
+              "kind": "del",
+              "region": "intron9"
+            },
+            {
+              "pos": 5960,
+              "length": 3,
+              "kind": "ins",
+              "region": "intron5"
+            },
+            {
+              "pos": 2757,
+              "length": 4,
+              "kind": "del",
+              "region": "intron2"
+            },
+            {
+              "pos": 4881,
+              "length": 6,
+              "kind": "del",
+              "region": "intron4"
+            }
+          ],
+          "k": 9,
+          "applied": 9,
+          "ins": 5,
+          "by_region": {
+            "intron1": 1,
+            "intron2": 2,
+            "intron6": 1,
+            "intron10": 2,
+            "intron9": 1,
+            "intron5": 1,
+            "intron4": 1
+          },
+          "by_block": {
+            "neutral": 9
+          },
+          "del": 4
+        },
+        "n1": {
+          "events": [
+            {
+              "pos": 10138,
+              "length": 5,
+              "kind": "ins",
+              "region": "intron10"
+            },
+            {
+              "pos": 2186,
+              "length": 7,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 5419,
+              "length": 8,
+              "kind": "ins",
+              "region": "intron4"
+            },
+            {
+              "pos": 619,
+              "length": 7,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 5116,
+              "length": 4,
+              "kind": "ins",
+              "region": "intron4"
+            },
+            {
+              "pos": 366,
+              "length": 6,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 2008,
+              "length": 4,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 4698,
+              "length": 8,
+              "kind": "del",
+              "region": "intron4"
+            }
+          ],
+          "k": 8,
+          "applied": 8,
+          "ins": 4,
+          "by_region": {
+            "intron10": 1,
+            "intron1": 4,
+            "intron4": 3
+          },
+          "by_block": {
+            "neutral": 8
+          },
+          "del": 4
+        },
+        "n2": {
+          "events": [
+            {
+              "pos": 1378,
+              "length": 3,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 408,
+              "length": 3,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 2265,
+              "length": 4,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 7595,
+              "length": 4,
+              "kind": "ins",
+              "region": "intron7"
+            }
+          ],
+          "k": 4,
+          "applied": 4,
+          "ins": 3,
+          "by_region": {
+            "intron1": 3,
+            "intron7": 1
+          },
+          "by_block": {
+            "neutral": 4
+          },
+          "del": 1
+        },
+        "t00": {
+          "events": [
+            {
+              "pos": 7592,
+              "length": 8,
+              "kind": "ins",
+              "region": "intron7"
+            },
+            {
+              "pos": 9174,
+              "length": 2,
+              "kind": "del",
+              "region": "intron9"
+            },
+            {
+              "pos": 6575,
+              "length": 5,
+              "kind": "ins",
+              "region": "intron6"
+            },
+            {
+              "pos": 8602,
+              "length": 2,
+              "kind": "ins",
+              "region": "intron8"
+            }
+          ],
+          "k": 4,
+          "applied": 4,
+          "ins": 3,
+          "by_region": {
+            "intron7": 1,
+            "intron9": 1,
+            "intron6": 1,
+            "intron8": 1
+          },
+          "by_block": {
+            "neutral": 4
+          },
+          "del": 1
+        },
+        "t01": {
+          "events": [
+            {
+              "pos": 1845,
+              "length": 8,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 1930,
+              "length": 2,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 494,
+              "length": 7,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 4520,
+              "length": 5,
+              "kind": "ins",
+              "region": "intron4"
+            },
+            {
+              "pos": 10574,
+              "length": 3,
+              "kind": "ins",
+              "region": "intron10"
+            },
+            {
+              "pos": 8248,
+              "length": 5,
+              "kind": "ins",
+              "region": "intron8"
+            },
+            {
+              "pos": 9094,
+              "length": 7,
+              "kind": "ins",
+              "region": "intron9"
+            }
+          ],
+          "k": 7,
+          "applied": 7,
+          "del": 1,
+          "by_region": {
+            "intron1": 3,
+            "intron4": 1,
+            "intron10": 1,
+            "intron8": 1,
+            "intron9": 1
+          },
+          "by_block": {
+            "neutral": 7
+          },
+          "ins": 6
+        },
+        "t02": {
+          "events": [
+            {
+              "pos": 3138,
+              "length": 8,
+              "kind": "ins",
+              "region": "intron2"
+            },
+            {
+              "pos": 8933,
+              "length": 3,
+              "kind": "ins",
+              "region": "exon9"
+            },
+            {
+              "pos": 7396,
+              "length": 8,
+              "kind": "del",
+              "region": "intron7"
+            },
+            {
+              "pos": 518,
+              "length": 5,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 1249,
+              "length": 6,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 2488,
+              "length": 1,
+              "kind": "del",
+              "region": "intron2"
+            }
+          ],
+          "k": 6,
+          "applied": 6,
+          "ins": 2,
+          "by_region": {
+            "intron2": 2,
+            "exon9": 1,
+            "intron7": 1,
+            "intron1": 2
+          },
+          "by_block": {
+            "neutral": 6
+          },
+          "del": 4
+        },
+        "t03": {
+          "events": [
+            {
+              "pos": 1561,
+              "length": 6,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 6796,
+              "length": 3,
+              "kind": "del",
+              "region": "intron6"
+            },
+            {
+              "pos": 2111,
+              "length": 4,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 9136,
+              "length": 1,
+              "kind": "ins",
+              "region": "intron9"
+            },
+            {
+              "pos": 10758,
+              "length": 6,
+              "kind": "ins",
+              "region": "exon11"
+            }
+          ],
+          "k": 5,
+          "applied": 5,
+          "ins": 4,
+          "by_region": {
+            "intron1": 2,
+            "intron6": 1,
+            "intron9": 1,
+            "exon11": 1
+          },
+          "by_block": {
+            "neutral": 5
+          },
+          "del": 1
+        },
+        "t04": {
+          "events": [
+            {
+              "pos": 1104,
+              "length": 8,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 8291,
+              "length": 8,
+              "kind": "del",
+              "region": "intron8"
+            },
+            {
+              "pos": 6311,
+              "length": 7,
+              "kind": "del",
+              "region": "intron6"
+            },
+            {
+              "pos": 10741,
+              "length": 6,
+              "kind": "ins",
+              "region": "exon11"
+            },
+            {
+              "pos": 168,
+              "length": 2,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 2096,
+              "length": 4,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 7369,
+              "length": 1,
+              "kind": "del",
+              "region": "intron7"
+            },
+            {
+              "pos": 10334,
+              "length": 3,
+              "kind": "ins",
+              "region": "intron10"
+            },
+            {
+              "pos": 844,
+              "length": 2,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 1356,
+              "length": 2,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 1294,
+              "length": 5,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 9101,
+              "length": 2,
+              "kind": "ins",
+              "region": "intron9"
+            }
+          ],
+          "k": 12,
+          "applied": 12,
+          "del": 6,
+          "by_region": {
+            "intron1": 6,
+            "intron8": 1,
+            "intron6": 1,
+            "exon11": 1,
+            "intron7": 1,
+            "intron10": 1,
+            "intron9": 1
+          },
+          "by_block": {
+            "neutral": 12
+          },
+          "ins": 6
+        },
+        "t05": {
+          "events": [
+            {
+              "pos": 2923,
+              "length": 1,
+              "kind": "ins",
+              "region": "intron2"
+            },
+            {
+              "pos": 9120,
+              "length": 2,
+              "kind": "del",
+              "region": "intron9"
+            },
+            {
+              "pos": 6637,
+              "length": 5,
+              "kind": "del",
+              "region": "intron6"
+            },
+            {
+              "pos": 9402,
+              "length": 8,
+              "kind": "del",
+              "region": "intron9"
+            },
+            {
+              "pos": 7356,
+              "length": 3,
+              "kind": "del",
+              "region": "intron7"
+            },
+            {
+              "pos": 2618,
+              "length": 6,
+              "kind": "del",
+              "region": "intron2"
+            },
+            {
+              "pos": 2525,
+              "length": 6,
+              "kind": "ins",
+              "region": "intron2"
+            },
+            {
+              "pos": 8634,
+              "length": 6,
+              "kind": "del",
+              "region": "intron8"
+            },
+            {
+              "pos": 9216,
+              "length": 4,
+              "kind": "ins",
+              "region": "intron9"
+            },
+            {
+              "pos": 5358,
+              "length": 7,
+              "kind": "del",
+              "region": "intron4"
+            }
+          ],
+          "k": 10,
+          "rejected_stop": 1,
+          "applied": 10,
+          "ins": 3,
+          "by_region": {
+            "intron2": 3,
+            "intron9": 3,
+            "intron6": 1,
+            "intron7": 1,
+            "intron8": 1,
+            "intron4": 1
+          },
+          "by_block": {
+            "neutral": 10
+          },
+          "del": 7
+        },
+        "t06": {
+          "events": [
+            {
+              "pos": 9467,
+              "length": 1,
+              "kind": "ins",
+              "region": "intron9"
+            },
+            {
+              "pos": 8489,
+              "length": 8,
+              "kind": "ins",
+              "region": "intron8"
+            },
+            {
+              "pos": 3727,
+              "length": 5,
+              "kind": "del",
+              "region": "intron3"
+            },
+            {
+              "pos": 5986,
+              "length": 3,
+              "kind": "del",
+              "region": "intron5"
+            },
+            {
+              "pos": 8103,
+              "length": 1,
+              "kind": "ins",
+              "region": "intron8"
+            },
+            {
+              "pos": 5926,
+              "length": 2,
+              "kind": "ins",
+              "region": "intron5"
+            },
+            {
+              "pos": 1667,
+              "length": 6,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 2230,
+              "length": 8,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 3851,
+              "length": 3,
+              "kind": "ins",
+              "region": "intron3"
+            },
+            {
+              "pos": 5035,
+              "length": 6,
+              "kind": "ins",
+              "region": "intron4"
+            },
+            {
+              "pos": 10293,
+              "length": 8,
+              "kind": "ins",
+              "region": "intron10"
+            },
+            {
+              "pos": 1577,
+              "length": 5,
+              "kind": "del",
+              "region": "intron1"
+            }
+          ],
+          "k": 12,
+          "applied": 12,
+          "ins": 9,
+          "by_region": {
+            "intron9": 1,
+            "intron8": 2,
+            "intron3": 2,
+            "intron5": 2,
+            "intron1": 3,
+            "intron4": 1,
+            "intron10": 1
+          },
+          "by_block": {
+            "neutral": 12
+          },
+          "del": 3
+        },
+        "t07": {
+          "events": [
+            {
+              "pos": 9333,
+              "length": 1,
+              "kind": "ins",
+              "region": "intron9"
+            },
+            {
+              "pos": 3198,
+              "length": 7,
+              "kind": "ins",
+              "region": "intron2"
+            },
+            {
+              "pos": 2208,
+              "length": 7,
+              "kind": "del",
+              "region": "intron1"
+            },
+            {
+              "pos": 1141,
+              "length": 1,
+              "kind": "ins",
+              "region": "intron1"
+            },
+            {
+              "pos": 881,
+              "length": 2,
+              "kind": "ins",
+              "region": "intron1"
+            }
+          ],
+          "k": 5,
+          "applied": 5,
+          "ins": 4,
+          "by_region": {
+            "intron9": 1,
+            "intron2": 1,
+            "intron1": 3
+          },
+          "by_block": {
+            "neutral": 5
+          },
+          "del": 1
+        }
+      }
+    }
+  }
+}

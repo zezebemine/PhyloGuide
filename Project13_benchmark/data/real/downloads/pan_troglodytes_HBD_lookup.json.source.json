@@ -1,0 +1,6 @@
+{
+  "url": "https://rest.ensembl.org/lookup/symbol/pan_troglodytes/HBD?expand=1;content-type=application/json",
+  "sha256": "39fd122b7112a229b12af48fdc8062f4358e6ffc4539fb37bc41e7e29a0ec49b",
+  "bytes": 2859,
+  "file_modified_utc": "2026-11-26T14:06:09.414707+00:00"
+}

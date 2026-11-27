@@ -1,0 +1,6 @@
+{
+  "url": "https://rest.ensembl.org/lookup/symbol/gorilla_gorilla/HPRT1?expand=1;content-type=application/json",
+  "sha256": "e3d57274ea9fb6d24be5349eb5d9551cf94214d33b7540d3319a23f652ec1afa",
+  "bytes": 11688,
+  "file_modified_utc": "2026-11-26T14:06:19.177221+00:00"
+}

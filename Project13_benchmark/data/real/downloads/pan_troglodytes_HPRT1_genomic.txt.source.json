@@ -1,0 +1,6 @@
+{
+  "url": "https://rest.ensembl.org/sequence/region/pan_troglodytes/X:134330780..134371300:1?content-type=text/plain",
+  "sha256": "2d230f6f6f6ef90ec47ffac5a20843ada763b4a83d55bc87ee2d6ab2cf351a0c",
+  "bytes": 40521,
+  "file_modified_utc": "2026-11-26T14:07:18.745860+00:00"
+}

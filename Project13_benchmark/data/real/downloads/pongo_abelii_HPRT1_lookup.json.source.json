@@ -1,0 +1,6 @@
+{
+  "url": "https://rest.ensembl.org/lookup/symbol/pongo_abelii/HPRT1?expand=1;content-type=application/json",
+  "sha256": "fb73d51ccb69b751fb4b5359bbc5ac14a1fa7ce38a1813bed543334c0a95add8",
+  "bytes": 2864,
+  "file_modified_utc": "2026-11-26T14:06:23.180439+00:00"
+}

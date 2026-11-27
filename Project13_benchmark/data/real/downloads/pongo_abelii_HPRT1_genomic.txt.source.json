@@ -1,0 +1,6 @@
+{
+  "url": "https://rest.ensembl.org/sequence/region/pongo_abelii/X:129117226..129157594:1?content-type=text/plain",
+  "sha256": "0ad3e49c02f444c56c22188fe9b28688ad6a081eb2bd0f05a03ef8022c0059ea",
+  "bytes": 40369,
+  "file_modified_utc": "2026-11-26T14:07:16.466199+00:00"
+}

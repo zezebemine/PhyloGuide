@@ -1,0 +1,212 @@
+{
+  "ACAAGGATTATACTAAGTCC": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "+",
+      "pam_start": 8975,
+      "pam_end": 8978
+    }
+  ],
+  "ACAGGCATTATAATAAGTAC": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "+",
+      "pam_start": 9010,
+      "pam_end": 9013
+    }
+  ],
+  "AGCATCATAGTGTCAGAAGC": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "-",
+      "pam_start": 7111,
+      "pam_end": 7114
+    }
+  ],
+  "TTATACCCTTCCAAGCTTCT": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "-",
+      "pam_start": 3383,
+      "pam_end": 3386
+    }
+  ],
+  "TTACACACCTACACCGTGGT": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "-",
+      "pam_start": 7676,
+      "pam_end": 7679
+    }
+  ],
+  "TATTGCCCGGAAGCATGGCA": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "+",
+      "pam_start": 3449,
+      "pam_end": 3452
+    }
+  ],
+  "GCCTACTTGCTTGGCATGAT": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "+",
+      "pam_start": 2401,
+      "pam_end": 2404
+    }
+  ],
+  "ACCCATCATGCAAAGCAGGT": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "-",
+      "pam_start": 2430,
+      "pam_end": 2433
+    }
+  ],
+  "ATATGTGCCAATCGTCCACT": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "+",
+      "pam_start": 7165,
+      "pam_end": 7168
+    }
+  ],
+  "GTGGATGTCCACTACATAAA": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "-",
+      "pam_start": 6116,
+      "pam_end": 6119
+    }
+  ],
+  "AGACAACATACATTGTGACA": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "-",
+      "pam_start": 6094,
+      "pam_end": 6097
+    }
+  ],
+  "ACAGTCGACTGGGTGCTAAA": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "+",
+      "pam_start": 5515,
+      "pam_end": 5518
+    }
+  ],
+  "TGCTGGTTAGTGGTGTTGGT": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "+",
+      "pam_start": 6053,
+      "pam_end": 6056
+    },
+    {
+      "reference_id": "t01_GENE",
+      "strand": "+",
+      "pam_start": 6012,
+      "pam_end": 6015
+    }
+  ],
+  "TATACTCAAGTGGCCCTAAG": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "+",
+      "pam_start": 5553,
+      "pam_end": 5556
+    }
+  ],
+  "CTCTGTATCAAGTTATGTAG": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "+",
+      "pam_start": 6087,
+      "pam_end": 6090
+    }
+  ],
+  "AAGTGTGTAATCTACCCAGG": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "+",
+      "pam_start": 7747,
+      "pam_end": 7750
+    }
+  ],
+  "GTAGTTTTGGTAGTCCGCCT": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "-",
+      "pam_start": 7741,
+      "pam_end": 7744
+    },
+    {
+      "reference_id": "t01_GENE",
+      "strand": "-",
+      "pam_start": 7703,
+      "pam_end": 7706
+    }
+  ],
+  "CTTACTAATCACCTGGCGAA": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "-",
+      "pam_start": 3984,
+      "pam_end": 3987
+    }
+  ],
+  "GCACCATAGTGTCAGAAGCG": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "-",
+      "pam_start": 7160,
+      "pam_end": 7163
+    }
+  ],
+  "AGCACCATAGTGTCAGAAGC": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "-",
+      "pam_start": 7161,
+      "pam_end": 7164
+    }
+  ],
+  "TCTATACAACGAGAGGGCGC": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "+",
+      "pam_start": 8894,
+      "pam_end": 8897
+    },
+    {
+      "reference_id": "t01_GENE",
+      "strand": "+",
+      "pam_start": 8859,
+      "pam_end": 8862
+    }
+  ],
+  "CGATTCCGAGGTAATGACAT": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "+",
+      "pam_start": 7851,
+      "pam_end": 7854
+    }
+  ],
+  "CTGCTTAGAAACGAATAACC": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "+",
+      "pam_start": 7858,
+      "pam_end": 7861
+    }
+  ],
+  "GTACTAGCTGTCACTGTGCA": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "+",
+      "pam_start": 2336,
+      "pam_end": 2339
+    }
+  ]
+}

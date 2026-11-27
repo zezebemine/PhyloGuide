@@ -1,0 +1,6 @@
+{
+  "url": "https://rest.ensembl.org/lookup/symbol/pan_paniscus/HPRT1?expand=1;content-type=application/json",
+  "sha256": "be6b1b82fdb6327529090181025636a261f10147e4cb7d629a952a5bd400c2ad",
+  "bytes": 9231,
+  "file_modified_utc": "2026-11-26T14:06:11.804957+00:00"
+}

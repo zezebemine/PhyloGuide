@@ -1,0 +1,501 @@
+{
+  "seed": 29,
+  "groups": {
+    "wanted": [
+      "t00",
+      "t01"
+    ],
+    "near": [
+      "t02",
+      "t03"
+    ],
+    "far": [
+      "t04",
+      "t05",
+      "t06",
+      "t07"
+    ]
+  },
+  "newick": "(((t00:0.0200,t01:0.0200)wanted:0.0200,(t02:0.0200,t03:0.0200)near:0.0200)wanted_near:0.0200,((t04:0.0200,t05:0.0200):0.0200,(t06:0.0200,t07:0.0200):0.0200)far_4:0.0200)root;",
+  "target_gene": "GENE",
+  "scopes": {
+    "wanted": [
+      "t00",
+      "t01"
+    ],
+    "wanted_near": [
+      "t00",
+      "t01",
+      "t02",
+      "t03"
+    ],
+    "single": [
+      "t00"
+    ]
+  },
+  "gc": 0.45,
+  "intron_rate": 4.0,
+  "rho_indel": 0.02,
+  "min_exon_len": 60,
+  "depth": 0.06,
+  "generations": 3,
+  "per_generation": 0.02,
+  "stop_guard": true,
+  "indel_exons": true,
+  "n_similar_copies": 0,
+  "similar_copy_mismatches": [
+    0,
+    1,
+    2
+  ],
+  "genes": [
+    {
+      "name": "GENE",
+      "length": 3000,
+      "exons": [
+        [
+          0,
+          96
+        ],
+        [
+          537,
+          681
+        ],
+        [
+          857,
+          977
+        ],
+        [
+          1065,
+          1245
+        ],
+        [
+          1509,
+          1659
+        ],
+        [
+          1747,
+          1957
+        ],
+        [
+          2133,
+          2268
+        ],
+        [
+          2356,
+          2596
+        ],
+        [
+          2775,
+          3000
+        ]
+      ],
+      "introns": [
+        [
+          96,
+          537
+        ],
+        [
+          681,
+          857
+        ],
+        [
+          977,
+          1065
+        ],
+        [
+          1245,
+          1509
+        ],
+        [
+          1659,
+          1747
+        ],
+        [
+          1957,
+          2133
+        ],
+        [
+          2268,
+          2356
+        ],
+        [
+          2596,
+          2775
+        ]
+      ],
+      "blocks": [
+        {
+          "start": 0,
+          "end": 34,
+          "kind": "shared_outside",
+          "clade": "wanted"
+        },
+        {
+          "start": 34,
+          "end": 42,
+          "kind": "clade_conserved",
+          "clade": "wanted_near"
+        },
+        {
+          "start": 42,
+          "end": 46,
+          "kind": "clade_conserved",
+          "clade": "wanted"
+        },
+        {
+          "start": 46,
+          "end": 49,
+          "kind": "taxon_specific",
+          "clade": "wanted"
+        },
+        {
+          "start": 537,
+          "end": 587,
+          "kind": "shared_outside",
+          "clade": "wanted"
+        },
+        {
+          "start": 587,
+          "end": 599,
+          "kind": "clade_conserved",
+          "clade": "wanted_near"
+        },
+        {
+          "start": 599,
+          "end": 605,
+          "kind": "clade_conserved",
+          "clade": "wanted"
+        },
+        {
+          "start": 605,
+          "end": 609,
+          "kind": "taxon_specific",
+          "clade": "wanted"
+        },
+        {
+          "start": 857,
+          "end": 899,
+          "kind": "shared_outside",
+          "clade": "wanted"
+        },
+        {
+          "start": 899,
+          "end": 909,
+          "kind": "clade_conserved",
+          "clade": "wanted_near"
+        },
+        {
+          "start": 909,
+          "end": 914,
+          "kind": "clade_conserved",
+          "clade": "wanted"
+        },
+        {
+          "start": 914,
+          "end": 918,
+          "kind": "taxon_specific",
+          "clade": "wanted"
+        },
+        {
+          "start": 1065,
+          "end": 1128,
+          "kind": "shared_outside",
+          "clade": "wanted"
+        },
+        {
+          "start": 1128,
+          "end": 1142,
+          "kind": "clade_conserved",
+          "clade": "wanted_near"
+        },
+        {
+          "start": 1142,
+          "end": 1149,
+          "kind": "clade_conserved",
+          "clade": "wanted"
+        },
+        {
+          "start": 1149,
+          "end": 1154,
+          "kind": "taxon_specific",
+          "clade": "wanted"
+        },
+        {
+          "start": 1509,
+          "end": 1561,
+          "kind": "shared_outside",
+          "clade": "wanted"
+        },
+        {
+          "start": 1561,
+          "end": 1573,
+          "kind": "clade_conserved",
+          "clade": "wanted_near"
+        },
+        {
+          "start": 1573,
+          "end": 1579,
+          "kind": "clade_conserved",
+          "clade": "wanted"
+        },
+        {
+          "start": 1579,
+          "end": 1583,
+          "kind": "taxon_specific",
+          "clade": "wanted"
+        },
+        {
+          "start": 1747,
+          "end": 1821,
+          "kind": "shared_outside",
+          "clade": "wanted"
+        },
+        {
+          "start": 1821,
+          "end": 1838,
+          "kind": "clade_conserved",
+          "clade": "wanted_near"
+        },
+        {
+          "start": 1838,
+          "end": 1846,
+          "kind": "clade_conserved",
+          "clade": "wanted"
+        },
+        {
+          "start": 1846,
+          "end": 1852,
+          "kind": "taxon_specific",
+          "clade": "wanted"
+        },
+        {
+          "start": 2133,
+          "end": 2180,
+          "kind": "shared_outside",
+          "clade": "wanted"
+        },
+        {
+          "start": 2180,
+          "end": 2191,
+          "kind": "clade_conserved",
+          "clade": "wanted_near"
+        },
+        {
+          "start": 2191,
+          "end": 2196,
+          "kind": "clade_conserved",
+          "clade": "wanted"
+        },
+        {
+          "start": 2196,
+          "end": 2200,
+          "kind": "taxon_specific",
+          "clade": "wanted"
+        },
+        {
+          "start": 2356,
+          "end": 2440,
+          "kind": "shared_outside",
+          "clade": "wanted"
+        },
+        {
+          "start": 2440,
+          "end": 2459,
+          "kind": "clade_conserved",
+          "clade": "wanted_near"
+        },
+        {
+          "start": 2459,
+          "end": 2469,
+          "kind": "clade_conserved",
+          "clade": "wanted"
+        },
+        {
+          "start": 2469,
+          "end": 2476,
+          "kind": "taxon_specific",
+          "clade": "wanted"
+        },
+        {
+          "start": 2775,
+          "end": 2854,
+          "kind": "shared_outside",
+          "clade": "wanted"
+        },
+        {
+          "start": 2854,
+          "end": 2872,
+          "kind": "clade_conserved",
+          "clade": "wanted_near"
+        },
+        {
+          "start": 2872,
+          "end": 2881,
+          "kind": "clade_conserved",
+          "clade": "wanted"
+        },
+        {
+          "start": 2881,
+          "end": 2888,
+          "kind": "taxon_specific",
+          "clade": "wanted"
+        }
+      ]
+    },
+    {
+      "name": "BG1",
+      "length": 2400,
+      "exons": [
+        [
+          0,
+          120
+        ],
+        [
+          655,
+          790
+        ],
+        [
+          1004,
+          1154
+        ],
+        [
+          1261,
+          1441
+        ],
+        [
+          1762,
+          1852
+        ],
+        [
+          1959,
+          2079
+        ],
+        [
+          2295,
+          2400
+        ]
+      ],
+      "introns": [
+        [
+          120,
+          655
+        ],
+        [
+          790,
+          1004
+        ],
+        [
+          1154,
+          1261
+        ],
+        [
+          1441,
+          1762
+        ],
+        [
+          1852,
+          1959
+        ],
+        [
+          2079,
+          2295
+        ]
+      ],
+      "blocks": []
+    },
+    {
+      "name": "BG2",
+      "length": 3600,
+      "exons": [
+        [
+          0,
+          120
+        ],
+        [
+          495,
+          675
+        ],
+        [
+          825,
+          975
+        ],
+        [
+          1050,
+          1290
+        ],
+        [
+          1515,
+          1680
+        ],
+        [
+          1755,
+          1935
+        ],
+        [
+          2085,
+          2295
+        ],
+        [
+          2370,
+          2520
+        ],
+        [
+          2670,
+          2910
+        ],
+        [
+          2985,
+          3210
+        ],
+        [
+          3360,
+          3600
+        ]
+      ],
+      "introns": [
+        [
+          120,
+          495
+        ],
+        [
+          675,
+          825
+        ],
+        [
+          975,
+          1050
+        ],
+        [
+          1290,
+          1515
+        ],
+        [
+          1680,
+          1755
+        ],
+        [
+          1935,
+          2085
+        ],
+        [
+          2295,
+          2370
+        ],
+        [
+          2520,
+          2670
+        ],
+        [
+          2910,
+          2985
+        ],
+        [
+          3210,
+          3360
+        ]
+      ],
+      "blocks": []
+    }
+  ]
+}

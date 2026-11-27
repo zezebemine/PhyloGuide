@@ -1,0 +1,6 @@
+{
+  "url": "https://rest.ensembl.org/lookup/symbol/gorilla_gorilla/HBB?expand=1;content-type=application/json",
+  "sha256": "0db01e0c669993cb05b8739ccce27c7b23bf6ad25ca20560cca1b0519a3a7fac",
+  "bytes": 1622,
+  "file_modified_utc": "2026-11-26T14:11:06.401287+00:00"
+}

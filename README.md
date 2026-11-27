@@ -1,6 +1,72 @@
-# Project 13 数据生成、搜索与评分 v1.8.0
+# Project 13 数据生成、搜索、评分与 Benchmark
 
-三个独立模块完成完整流程。**生成器产生序列和元数据；搜索产生所有比对方案；评分查表计算 CFD、同一 PAM 选优、计算 CTSI 和 F。**
+项目包含四个模块：**generating 生成序列和元数据；searching 搜索所有允许的比对方案；scoring 计算 CFD、CTSI 和 F 并排名；benchmark 使用固定输入评估搜索算法的时间、内存和完整性。**
+
+前三个模块组成设计流程，由 `run_project.py` 连接；benchmark 通过独立入口运行，比较穷举搜索、当前搜索算法、SWOffinder 和 BLAST，不运行评分或排名评估。
+
+## 项目结构
+
+下面展示当前主要源码、固定输入及本地输出的位置：
+
+```text
+bmi3_ica_project13/
+├── README.md                         # 项目说明、依赖与运行方式
+├── run_project.py                    # 连接 generating → searching → scoring
+├── Project13_generating/             # 数据生成
+│   ├── generator.py                  # DatasetGenerator 入口
+│   ├── cli.py                        # 生成器命令行
+│   ├── config.py                     # 参数和预设
+│   ├── evolve.py、scenarios.py        # 演化和模拟场景
+│   ├── tree.py、regions.py、sites.py  # 物种树、区域和位点
+│   ├── refscan/                      # 可选参考扫描与自检
+│   └── README.md                     # 生成端详细说明
+├── Project13_searching/              # 候选生成、索引与搜索
+│   ├── candidate_searcher.py         # CandidateSearcher 入口
+│   ├── candidate_builder.py          # PAM、候选和索引构建
+│   ├── aligner.py                    # 编辑距离与 bulge 比对
+│   ├── search_output.py              # 整理搜索结果
+│   └── README.md                     # 搜索端详细说明
+├── Project13_scoring/                # CFD、物种统计与 guide 排名
+│   ├── guide_scorer.py               # GuideScorer 入口
+│   ├── pipeline.py                   # 评分流程与同 PAM 选优
+│   ├── cfd.py、bulge.py              # 单条比对方案评分
+│   ├── classification.py、numeric.py # CTSI、F 与排名计算
+│   ├── models.py、validation.py      # 数据模型与字段处理
+│   ├── io.py、cli.py                 # 文件与命令行入口
+│   └── data/                        # 评分系数及来源
+├── Project13_benchmark/              # 独立 alignment benchmark
+│   ├── __init__.py、__main__.py      # Python 接口与命令行入口
+│   ├── benchmark_runner.py           # 实验调度、内存监测与结果保存
+│   ├── config.py                     # 路径、重复次数与超时
+│   ├── worker.py                     # 在新进程中执行单种方法
+│   ├── simulation.py                 # 模拟输入和七组参数实验
+│   ├── realdata.py                   # 真实输入与位点分类统计
+│   ├── utils.py                      # 文件读写、哈希和统计汇总
+│   ├── adapters/                     # 第三方调用与结果标准化
+│   │   ├── blast.py
+│   │   ├── swoffinder.py
+│   │   └── normalize.py
+│   ├── plots/                        # 从最终 CSV 绘图
+│   │   ├── simulation.py
+│   │   └── realdata.py
+│   ├── data/                         # 冻结输入与数据来源
+│   │   ├── simulation/
+│   │   └── real/
+│   ├── results/<label>/              # 本地实验结果，不提交 Git
+│   │   ├── simulation.csv            # 模拟实验的唯一结果文件
+│   │   └── real.csv                  # 真实实验的唯一结果文件
+│   └── tools/                        # 本地 SWOffinder、BLAST，不提交 Git
+├── benchmark_figures/                # 本地绘图结果，不提交 Git
+│   ├── benchmark.png                 # 模拟实验图
+│   └── real_data_benchmark.png        # 真实案例图
+├── tests/                           # 原有生成器及流程测试
+├── 版本更新说明_v1.7.0.md
+└── 版本更新说明_v1.8.0.md
+```
+
+树中合写的文件名表示同目录下的独立文件，省略了部分辅助文件和 `__init__.py`。`results/<label>/` 展示新运行的输出格式；现有 `baseline/` 还保留早期历史目录。`.venv/`、`__pycache__/` 和 `*.egg-info/` 是本地环境、缓存或安装生成信息，已加入 Git 忽略规则。
+
+Benchmark 每套实验只保存一个最终 CSV，绘图另行执行。CSV 位于 `Project13_benchmark/results/<label>/`，图片默认位于根目录 `benchmark_figures/`；第三方工具安装、实验设计及命令见[第 7 节](#7-alignment-benchmark)。
 
 ```text
 DatasetGenerator                          Project13_generating/
@@ -23,7 +89,7 @@ GuideScorer                               Project13_scoring/
 
 ## 1. 直接运行
 
-Python 3.10 以上，无第三方运行依赖。在仓库根目录执行完整流程：
+Python 3.10 以上。生成、搜索和评分的主流程无第三方运行依赖；benchmark 的 Python 依赖和第三方工具见第 7 节。在仓库根目录执行完整流程：
 
 ```powershell
 python run_project.py --generate v0 --seed 13 --scope wanted --output-dir output
@@ -35,13 +101,13 @@ python run_project.py --generate v0 --seed 13 --scope wanted --output-dir output
 python run_project.py --dataset output/dataset --scope wanted_near --output-dir output_near
 ```
 
-仍可直接使用现有的搜索输入：
+也可使用自备的搜索输入，将下列路径替换为实际文件：
 
 ```powershell
-python run_project.py --genes examples/genes.json --task examples/task.json --output-dir output
+python run_project.py --genes path/to/genes.json --task path/to/task.json --output-dir output
 ```
 
-`genes.json` 是参考序列记录列表，完整字段说明见 [搜索端说明](Project13_searching/README.md)。`task.json` 指定 wanted / unwanted 物种，以及每个物种的目标基因 ID。示例全部是人工序列，供验证接口使用。
+`genes.json` 是参考序列记录列表，完整字段说明见 [搜索端说明](Project13_searching/README.md)。`task.json` 指定 wanted / unwanted 物种，以及每个物种的目标基因 ID。
 
 输出：
 
@@ -66,7 +132,7 @@ python -m Project13_scoring.cli --search-dir output/bundle.json --target-definit
 
 `--search-dir` 也接受含 `bundle.json` 的目录，或含 `guides.tsv`、`hits.tsv`、`references.tsv`、`search_meta.json` 的目录。TSV 内的 `mismatch_details`、`gaps`、`annotations` 必须是 JSON 数组字符串。旧版只记录 target 序列、没有比对差异的 TSV 不属于本版接口。
 
-## 2. 三个模块的独立入口
+## 2. 生成、搜索与评分的独立入口
 
 单独生成数据，不运行搜索和评分：
 
@@ -107,7 +173,7 @@ result.species_scores   # 物种内汇总
 result.guides           # 按 F 排列的结果
 ```
 
-三个模块均不导入另外两个模块。最外层 `run_project.py` 负责连接三个公开入口。目录名就是 Python 导入名，旧的 `project13.scoring` 路径已取消。
+生成、搜索、评分三个模块均不导入另外两个模块。最外层 `run_project.py` 负责连接三个公开入口；benchmark 单独调用生成和搜索相关功能。目录名就是 Python 导入名，旧的 `project13.scoring` 路径已取消。
 
 数据交接和生成器的其他功能见 [生成端说明](Project13_generating/README.md)。
 
@@ -197,6 +263,9 @@ Mismatch/PAM 数据和单 bulge 数据来源见 `Project13_scoring/data/cfd/` �
 | `Project13_scoring/validation.py` | 简单字段转换和 gap 坐标映射；不再重新比对 |
 | `Project13_scoring/guide_scorer.py` | 评分的用户类入口 |
 | `Project13_scoring/io.py`、`cli.py` | 文件读写与命令行入口 |
+| `Project13_benchmark/benchmark_runner.py`、`worker.py` | 调度四种搜索方法，在独立进程中测量并保存一个最终 CSV |
+| `Project13_benchmark/simulation.py`、`realdata.py` | 准备两套固定输入，汇总模拟实验和真实案例统计 |
+| `Project13_benchmark/adapters/`、`plots/` | 第三方工具适配，以及从 CSV 生成两张最终图 |
 
 测试：
 
@@ -206,4 +275,235 @@ python -B -m unittest discover -s tests -v
 
 部分原包测试需要先生成 `out/v0`、`out/v3` 并运行参考扫描和标签。完整验证步骤见生成端说明；已验证 67 项测试全部通过，四套预设的数据指纹与原包一致。
 
-参考扫描与项目搜索采用不同规则：前者使用 PAM 近端 12 nt 完全一致、远端最多 2 个错配，不含 gap；项目搜索使用指定 wanted 物种产生候选，默认允许总编辑距离 3 和单个 1 nt bulge。两套候选数量和 hits 格式可能不同，不能把参考 `hits.tsv` 直接交给评分。以后 benchmark 应按 spacer 序列匹配候选，并明确两边的搜索范围。本版未新增 benchmark 指标计算。
+参考扫描与项目搜索采用不同规则：前者使用 PAM 近端 12 nt 完全一致、远端最多 2 个错配，不含 gap；项目搜索使用指定 wanted 物种产生候选，默认允许总编辑距离 3 和单个 1 nt bulge。两套候选数量和 hits 格式可能不同，不能把参考 `hits.tsv` 直接交给评分。Alignment benchmark 使用同一批固定 guide 和参考 DNA 比较四种方法，运行方式和统计口径见第 7 节。
+
+## 7. Alignment benchmark
+
+本节统一说明 `Project13_benchmark/`。下文单独写出的 `data/`、`results/`、`tools/` 路径均相对于该模块；所有命令从项目根目录执行。
+
+独立的 alignment benchmark 模块。比较穷举、当前 `Project13_searching.CandidateSearcher`、SWOffinder 和 BLAST 的运行时间、峰值内存与位点召回率，不包含 scoring 或 guide 排名评估。
+
+默认使用已经冻结的模拟数据和真实数据。搜索模块更新后直接重跑，不重新生成输入，不复用旧计时结果。
+
+### 工程结构
+
+```text
+Project13_benchmark/
+├── __init__.py             # 对外提供 BenchmarkConfig、BenchmarkRunner
+├── __main__.py             # prepare / run / plot 命令行入口
+├── config.py               # 路径、种子、重复次数和超时
+├── benchmark_runner.py     # 调度四方法、外部监测内存、校验和保存结果
+├── worker.py               # 独立进程中实际执行一种方法并计时
+├── simulation.py           # 基因结构、模拟数据生成和七组实验准备
+├── realdata.py             # 真实数据准备、坐标/物种树及漏检类别分析
+├── utils.py                # 公共 JSON/CSV、哈希、统计汇总和 FASTA 转换
+├── adapters/               # BLAST / SWOffinder 调用与输出标准化
+├── plots/                  # 最终模拟图、真实案例图
+├── data/                   # 固定输入、真实来源和 cases.json
+├── results/                # 每个版本仅保存 simulation.csv 和 real.csv
+└── tools/                  # 本机第三方工具，不随 Git 提交
+```
+
+不修改 generating、searching、scoring 模块。第三方结果仅按共同的 PAM、坐标、编辑规则验收，不用自家比对器补齐漏检。
+
+### 安装与运行
+
+使用 Python 3.10 或更新版本。Benchmark 需要 Matplotlib、NumPy、pandas 和 psutil，按下面的命令直接安装即可；从项目根目录运行，无需安装或打包项目本身。
+
+在项目根目录运行。本机现成环境已移到根目录 `.venv/`：
+
+```bash
+# 新环境使用；本机环境已安装依赖
+python3 -m venv .venv
+.venv/bin/python -m pip install "matplotlib>=3.9,<4" "numpy>=2,<3" "pandas>=2,<4" "psutil>=7,<8"
+
+# 用当前代码重跑模拟实验，保存为一个新版本
+.venv/bin/python -m Project13_benchmark run --suite simulation --label memory_optimized
+
+# 重跑真实数据
+.venv/bin/python -m Project13_benchmark run --suite real --label memory_optimized
+
+# 用新结果更新对应最终图
+.venv/bin/python -m Project13_benchmark plot --suite simulation \
+  --results Project13_benchmark/results/memory_optimized/simulation.csv
+.venv/bin/python -m Project13_benchmark plot --suite real \
+  --results Project13_benchmark/results/memory_optimized/real.csv
+```
+
+也可以用 `--image /其他目录/图片.png` 预览，避免覆盖最终图。公开图片目录始终只保留：
+
+- `benchmark_figures/benchmark.png`：A 为参考规模与时间/内存的实际折线；B 为速度–召回率散点与包络面；C 为七组参数的完整结果。
+- `benchmark_figures/real_data_benchmark.png`：真实物种树、18 个基因位点信息；单个完整案例的时间、内存、召回率三个性能图，以及漏检类别表。
+
+没有给 `--label` 时自动使用运行时间作为目录名。同名 CSV 不会被覆盖；更换代码或重新测量时使用新 label。每套实验完成后只保存一个最终 CSV，工具原始输出、日志、临时 FASTA 和 BLAST 数据库在运行结束或失败后自动清除。不保留中间检查点；中断后需要重新运行。
+
+完整模拟实验包含 51 份输入、300 次方法测量；真实实验固定 1 份完整输入，默认 3 次重复 × 4 种方法 = 12 次测量。`--limit 1` 可先跑第一份输入，但它不一定很小。四种方法依次运行，不并行争用资源。
+
+### Python 接口
+
+```python
+from Project13_benchmark import BenchmarkConfig, BenchmarkRunner
+
+runner = BenchmarkRunner(BenchmarkConfig())
+results = runner.run(suite="simulation", label="memory_optimized")
+runner.plot("simulation", results)
+```
+
+`BenchmarkConfig` 可设置数据/结果目录、种子、重复次数、超时、SWOffinder 目录、BLAST bin 目录及 Java 命令。与历史实验一致，默认前四组每方法每输入 1 次；后三组外部工具每输入 3 次、两个 Python 方法 1 次；真实数据各方法 3 次。若要统一重复次数，可同时设置 `repeats`、`external_repeats`。
+
+### 第三方 benchmark 工具安装
+
+`Project13_benchmark/tools/` 已加入 `.gitignore`，不会随 Git 下载。它只用于本机安装的外部对照工具，不存放自研算法或输入数据。以下命令均从项目根目录执行；已安装工具的电脑无需重新下载。
+
+#### 1. 安装 Java JDK
+
+SWOffinder 需要 Java 和编译器 `javac`。其官方 README 使用 JDK 17 测试；现有 benchmark 使用 OpenJDK **25.0.2**。可从 [Eclipse Temurin](https://adoptium.net/temurin/releases/) 安装对应操作系统/CPU 的 JDK，完成后确认：
+
+```bash
+java -version
+javac -version
+```
+
+如果希望与现有计时结果尽量一致，使用相同 JDK 版本。更换 Java 版本后用新 label 重新测量，不恢复旧运行。
+
+#### 2. 下载并编译 SWOffinder
+
+官方仓库：[OrensteinLab/SWOffinder](https://github.com/OrensteinLab/SWOffinder)。固定到现有测量使用的提交，避免下载新版本改变算法行为：
+
+```bash
+mkdir -p Project13_benchmark/tools
+git clone https://github.com/OrensteinLab/SWOffinder.git Project13_benchmark/tools/SWOffinder
+git -C Project13_benchmark/tools/SWOffinder checkout c35d4183cef2f758fb22c2be66edb6919ea10171
+javac -d Project13_benchmark/tools/SWOffinder/bin Project13_benchmark/tools/SWOffinder/SmithWatermanOffTarget/*.java
+
+# 检查编译结果和工具入口
+java -cp Project13_benchmark/tools/SWOffinder/bin SmithWatermanOffTarget.SmithWatermanOffTargetSearchAlign --help
+```
+
+源码及许可证随官方仓库下载；使用时引用其 [SWOffinder 论文](https://www.sciencedirect.com/science/article/pii/S2589004223026342)。
+
+#### 3. 下载 BLAST+ 2.17.0
+
+官方版本目录：[NCBI BLAST+ 2.17.0](https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.17.0/)。下载与你的操作系统、CPU 架构一致的文件，不要把 macOS 程序用于 Linux。
+
+本机为 Apple Silicon macOS，下载和解压命令为：
+
+```bash
+mkdir -p Project13_benchmark/tools
+curl -fL https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.17.0/ncbi-blast-2.17.0+-aarch64-macosx.tar.gz -o /tmp/project13-blast-2.17.0.tar.gz
+tar -xzf /tmp/project13-blast-2.17.0.tar.gz -C Project13_benchmark/tools
+
+# 检查两个实际使用的程序
+Project13_benchmark/tools/ncbi-blast-2.17.0+/bin/blastn -version
+Project13_benchmark/tools/ncbi-blast-2.17.0+/bin/makeblastdb -version
+```
+
+其他平台在同一官方目录选取对应安装包：Intel macOS 使用 `x64-macosx`，Linux x86_64 使用 `x64-linux`，Linux ARM64 使用 `aarch64-linux`。若用系统包管理器安装，也应核对实际版本。
+
+按上述目录安装后，benchmark 默认即可找到工具：
+
+```text
+Project13_benchmark/tools/
+├── SWOffinder/
+│   ├── SmithWatermanOffTarget/    # 官方 Java 源码
+│   └── bin/                      # javac 编译输出
+└── ncbi-blast-2.17.0+/
+    └── bin/
+        ├── blastn
+        └── makeblastdb
+```
+
+#### 4. 工具安装在其他目录时
+
+通过命令行传入实际路径，无需修改源码：
+
+```bash
+.venv/bin/python -m Project13_benchmark run --suite real --label tool_setup_check \
+  --swoffinder /absolute/path/to/SWOffinder \
+  --blast-bin /absolute/path/to/blast/bin \
+  --java /absolute/path/to/jdk/bin/java
+```
+
+`--swoffinder` 指向包含 `bin/` 的仓库根目录；`--blast-bin` 指向包含 `blastn` 和 `makeblastdb` 的目录；`--java` 是 Java 可执行文件。对照历史结果时应保持工具版本一致。各方法使用单搜索线程；SW 每批 guide 启动一个新 JVM，BLAST 使用固定 `blastn-short` 配置，不做参数敏感性实验。
+
+
+### 输入与结果在哪里
+
+以下路径均相对于 `Project13_benchmark/`：
+
+| 内容 | 位置 |
+|---|---|
+| 固定模拟输入 | `data/simulation/` |
+| 固定真实输入及来源 | `data/real/` |
+| 最终模拟数据 | `results/<label>/simulation.csv` |
+| 最终真实数据 | `results/<label>/real.csv` |
+
+`run` 只输出相应套件的一个 CSV；`plot` 才生成图片。模拟 CSV 每行是一个参数水平下某种方法的汇总数据，完整实验共 84 行，包含中位数和观察范围。真实 CSV 每行是一次方法测量，默认共 12 行，包含时间、内存、召回率、两类位点的恢复数量和完整命中集合一致性校验。真实 CSV 的第一行还保存物种树及基因信息，供绘图读取。
+
+两种图都只需要对应的 CSV 和绘图代码，无需工具原始输出或原始输入文件。模拟图仍按原协议先对同一种子内重复取中位数，再跨种子汇总；真实图保留每次测量的点并在绘图时计算中位数。
+
+现有 baseline 已转换为这两个 CSV，原测量数值不变。此前保存的历史结果目录暂时保留，新运行不会再生成这些中间文件。重新绘制 baseline 图：
+
+```bash
+.venv/bin/python -m Project13_benchmark plot --suite simulation
+.venv/bin/python -m Project13_benchmark plot --suite real
+```
+
+### 模拟实验设计
+
+基准：8 物种，每物种目标基因和 2 个背景基因；目标跨度 9 kb、CDS 1.5 kb、9 外显子；24 条 guide。保留完整内含子和外显子，CDS 读框受保护，不模拟完整真实基因组的所有性质。
+
+| 参数 | 水平 |
+|---|---|
+| 基因跨度 | 3 / 9 / 21 kb；背景基因跨度按 0.8 / 1.2 倍同比变化 |
+| 物种数 | 8 / 16 / 32 |
+| 每物种背景基因数 | 2 / 5 / 10 |
+| Guide 数 | 12 / 24 / 48 |
+| 分化枝长倍率 | 0.5 / 1 / 2 |
+| 受保护祖先 CDS 比例 | 25% / 50% / 75% |
+| 总编辑上限 | 1 / 2 / 3 |
+
+种子 13、29、47。Guide 从目标物种目标基因的单个编码外显子内选取，20 nt 与 NGG 必须完整位于同一外显子；按固定哈希排序，不按算法表现挑选。参考搜索仍包含内含子。各方法使用同一批 guide 和参考 DNA。
+
+编辑上限组严格复用 DNA、注释和 guide；分化/保护组重新演化并按同一规则抽样 guide。保护比例是低突变率区域的长度比例，不是保证的序列一致率；它有独立的区块布局，没有与其他六组完全相同的基准输入。前四组、后三组的基准点历史上独立测量，保留各自重复协议，不合并冒充新独立种子。
+
+生成新输入是独立操作，不在每次测量前自动执行。保留当前冻结数据作优化前后比较；若要重新生成，写到一个新目录：
+
+```bash
+.venv/bin/python -m Project13_benchmark prepare --suite simulation --data /tmp/new_benchmark_data
+.venv/bin/python -m Project13_benchmark run --suite simulation --data /tmp/new_benchmark_data --label regenerated
+```
+
+### 真实数据
+
+Ensembl release 116 的六种类人猿：黑猩猩、倭黑猩猩、人、大猩猩、苏门答腊猩猩、北白颊长臂猿。每物种 HBB、HBD、HPRT1 三个直系同源基因区域；目标是两种 Pan 的 HBB。猩猩 HBD 的实际注释名称为 GLNA2，保留原名。
+
+18 个生物学位点原跨度 294,764 bp；按连续 ACGT 区间统一排除 378 个 N，实际搜索 294,386 bp。保留内含子，不跨未知区间拼接。物种树采用公开 Ensembl Compara 115 原树的修剪拓扑；图不表示分歧时间。canonical CDS 已与独立 API 序列核对。
+
+主案例固定使用全部 6 个物种 × 3 个直系同源基因组、48 条预设 guide；选择理由是使用全部既定真实参考与最大预设查询批次，不按算法表现挑案例。真实实验不再扫描物种数、背景基因数或 guide 数，这些规律由模拟实验研究。默认每方法运行同一输入 3 次，公开图展示全部测量点和中位数。使用 `--real-repeats 5` 可以在新 label 下统一补测为 5 次，不与旧计时混合。
+
+图中还列出两类互斥物理 PAM 位点的找回/漏检数量：`gap_free_possible` 表示穷举存在至少一个合法无 bulge 匹配方案；`bulge_required` 表示只有带 bulge 才能匹配。计数单位为 guide ID + reference fragment + strand + PAM 坐标，即每条 guide 对应的 PAM 位点；即使同一位点存在多个 RNA/DNA bulge 比对方案，也只计数一次；任意符合共同规则的第三方 hit 均可找回该物理位点。两类位点的逐次计数直接保存在 `real.csv` 中，绘图时计算汇总，不再输出额外的表。
+
+一个案例只能证明本输入上的表现，不能代表所有物种或全基因组；测量重复不是独立的生物学数据重复。旧 7 配置的 84 次测量仍作为补充证据保存，其中当前主案例的 12 次记录被复用，而非新计时。
+
+真实原始下载及 URL/SHA256 sidecar 在 `data/real/downloads/`；`selected_loci.json`、`download_manifest.json`、`species_tree.selected.nw` 保留来源、组装与坐标。`prepare --suite real` 从本地冻结下载重建输入，不重新联网获取可能已更新的数据。
+
+### 测量口径与后续内存优化
+
+- 精确 NGG；总 bulge ≤1 nt；总编辑默认 ≤3，编辑组除外。
+- 穷举与索引共用当前精细比对器，区别为 `use_seed_filter=False/True`。完整 hit 集合哈希相等验证筛选不漏结果，不等于独立证明精细比对器正确。
+- 计时包含必要的构建、整批搜索、外部进程启动、输出解析；不包含公共输入生成/转换和证据哈希。
+- 内存为外部每 2 ms 采样的 worker + 子进程同时 RSS，包括 JVM；另存 OS 报告的 worker/child 峰值。它不是索引文件大小，也不是各数据结构的内存分解。
+- 模拟数据先取每个 seed 内重复中位数，再跨 seed 取中位数及 min–max；真实数据取相同固定输入三次重复的中位数及 min–max。范围均不是置信区间。
+- 第三方只统计其原生输出满足共同接受规则的位点，不执行补救比对。
+
+同学合并内存优化模块时，保留 `CandidateSearcher.build()`、`.candidates`、`.search()` 及现有 hit 字段，即可直接重跑。若接口改变，只调整 `worker.py` 的本地方法适配。冻结输入和测量协议保持不变，每个新进程都会导入当时最新的生产代码。
+
+
+### 物种树的文献依据
+
+图中的树直接修剪自 [Ensembl Compara release 115 的物种树](https://raw.githubusercontent.com/Ensembl/ensembl-compara/release/115/conf/vertebrates/species_tree.branch_len.nw)，只保留六个研究物种并折叠单子节点，没有用三个选定基因重新推断物种树。来源文件及 SHA256 位于 `data/real/downloads/species_tree.release115.nw.source.json`。
+
+亲缘关系的论文依据：Perelman P, Johnson WE, Roos C, et al. (2011). **A Molecular Phylogeny of Living Primates.** *PLoS Genetics*, 7(3): e1001342. [doi:10.1371/journal.pgen.1001342](https://doi.org/10.1371/journal.pgen.1001342)。参见 Figure 2 和 Results 的 Hominoidea 小节：人类与 Pan 为姐妹支，Gorilla 位于该支之外，Pongo 为 Homininae 的姐妹支；Pan 的两个研究物种组成一支。本文用于支持拓扑，图的直接数据源仍是 Ensembl，不能把数据库原树误称为该论文的原树。
+
+图仅展示物种亲缘拓扑；绘制的水平线长度不表示遗传距离或分歧时间。物种树也不意味着 HBB/HBD/HPRT1 的各个基因树或每一个局部片段都具有完全相同的历史。

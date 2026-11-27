@@ -1,0 +1,6 @@
+{
+  "url": "https://rest.ensembl.org/lookup/symbol/pan_troglodytes/HPRT1?expand=1;content-type=application/json",
+  "sha256": "969b54e6d751570e6c61f28bf8a812e7ea59adf3ef6063f9b1105ee21c4fbfc6",
+  "bytes": 11877,
+  "file_modified_utc": "2026-11-26T14:06:09.412184+00:00"
+}

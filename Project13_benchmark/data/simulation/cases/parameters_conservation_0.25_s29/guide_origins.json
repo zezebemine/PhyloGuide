@@ -1,0 +1,218 @@
+{
+  "TGTCAGCGTATTATGCAGCT": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "+",
+      "pam_start": 2434,
+      "pam_end": 2437
+    }
+  ],
+  "TCCAGTCCAATGTACCTTAG": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "-",
+      "pam_start": 5467,
+      "pam_end": 5470
+    },
+    {
+      "reference_id": "t01_GENE",
+      "strand": "-",
+      "pam_start": 5443,
+      "pam_end": 5446
+    }
+  ],
+  "GTCAGCGTATTATGCAGCTC": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "+",
+      "pam_start": 2435,
+      "pam_end": 2438
+    }
+  ],
+  "TGTAACCCATCATACAAAGC": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "-",
+      "pam_start": 2380,
+      "pam_end": 2383
+    },
+    {
+      "reference_id": "t01_GENE",
+      "strand": "-",
+      "pam_start": 2374,
+      "pam_end": 2377
+    }
+  ],
+  "TTACACACCTACACCGTGGT": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "-",
+      "pam_start": 7673,
+      "pam_end": 7676
+    },
+    {
+      "reference_id": "t01_GENE",
+      "strand": "-",
+      "pam_start": 7641,
+      "pam_end": 7644
+    }
+  ],
+  "CTGCATCCTGAATCAACTTC": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "+",
+      "pam_start": 7205,
+      "pam_end": 7208
+    }
+  ],
+  "GCACAGATAGATGTACATAG": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "+",
+      "pam_start": 2347,
+      "pam_end": 2350
+    }
+  ],
+  "ATCTCTGTATCATTTTATGT": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "+",
+      "pam_start": 6082,
+      "pam_end": 6085
+    }
+  ],
+  "CTATTGGCTCTTCACTCAAG": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "+",
+      "pam_start": 8958,
+      "pam_end": 8961
+    }
+  ],
+  "TTCGACCCAATTGTGAACTG": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "-",
+      "pam_start": 8883,
+      "pam_end": 8886
+    }
+  ],
+  "TTGCGGAATTAGCTACCATC": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "+",
+      "pam_start": 3991,
+      "pam_end": 3994
+    }
+  ],
+  "CATGTCTGACTCGTTGAGGG": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "-",
+      "pam_start": 14,
+      "pam_end": 17
+    }
+  ],
+  "CAAATGTAAAACGCGACCCT": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "-",
+      "pam_start": 8872,
+      "pam_end": 8875
+    }
+  ],
+  "TACTATTACAATGATTTTGC": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "-",
+      "pam_start": 3927,
+      "pam_end": 3930
+    }
+  ],
+  "CTGTCCACGACGTGTCCCAT": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "-",
+      "pam_start": 5529,
+      "pam_end": 5532
+    }
+  ],
+  "TAAGTCCAGGAATGAACTTA": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "+",
+      "pam_start": 8965,
+      "pam_end": 8968
+    },
+    {
+      "reference_id": "t01_GENE",
+      "strand": "+",
+      "pam_start": 8935,
+      "pam_end": 8938
+    }
+  ],
+  "CACTATTACAATGATTTTGC": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "-",
+      "pam_start": 3932,
+      "pam_end": 3935
+    }
+  ],
+  "CAATAAGATATCCATGGTCA": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "-",
+      "pam_start": 7713,
+      "pam_end": 7716
+    }
+  ],
+  "ACATATAATGATACAGAGAT": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "-",
+      "pam_start": 6077,
+      "pam_end": 6080
+    }
+  ],
+  "CCGCAAAATCATTGTAATAG": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "+",
+      "pam_start": 3953,
+      "pam_end": 3956
+    }
+  ],
+  "AAGGCAGCAAGATGATGACG": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "-",
+      "pam_start": 6039,
+      "pam_end": 6042
+    }
+  ],
+  "CCCATCATACAAAGCAGGTA": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "-",
+      "pam_start": 2369,
+      "pam_end": 2372
+    }
+  ],
+  "TGTACACTGAATTGTCCCTA": [
+    {
+      "reference_id": "t00_GENE",
+      "strand": "+",
+      "pam_start": 5533,
+      "pam_end": 5536
+    }
+  ],
+  "CCCTACCTGCTTTGTATGAT": [
+    {
+      "reference_id": "t01_GENE",
+      "strand": "+",
+      "pam_start": 2389,
+      "pam_end": 2392
+    }
+  ]
+}

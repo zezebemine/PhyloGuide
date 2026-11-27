@@ -1,0 +1,6 @@
+{
+  "url": "https://rest.ensembl.org/sequence/region/homo_sapiens/X:134460139..134527168:1?content-type=text/plain",
+  "sha256": "8b0d35f6cbfc49eaefd92d1bf0a676b731c45c7149e3fb8514019a818a589345",
+  "bytes": 67030,
+  "file_modified_utc": "2026-11-26T14:07:14.240193+00:00"
+}

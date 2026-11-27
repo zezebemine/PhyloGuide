@@ -1,0 +1,6 @@
+{
+  "url": "https://rest.ensembl.org/lookup/symbol/homo_sapiens/HPRT1?expand=1;content-type=application/json",
+  "sha256": "8064ea6bc742c8365a09432ae54eab3e0d965de3542480c0df527d9ae82a8469",
+  "bytes": 47987,
+  "file_modified_utc": "2026-11-26T14:06:06.510496+00:00"
+}
