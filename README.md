@@ -336,7 +336,7 @@ python3 -m venv .venv
 
 - [模拟 benchmark 总图](benchmark_figures/benchmark.png)可以直接用于汇报。A 汇总三种参考库规模实验。B 展示 C 中各参数水平的用时和召回率。C 对比八个实验因素，每列三行依次是总用时、峰值内存和位点召回率。
 - `data/published/simulation.csv` 提供 A 的规模数据和 B 的 9 kb 基准数据。`data/published/panel_c.csv` 提供 B、C 的 24 个参数水平和四种方法的测量。多个参数水平复用同一个基准条件。
-- 本地真实案例图输出到 `benchmark_figures/real_data_benchmark.png`。它展示真实物种树、基因位点和四种方法的测量。
+- 真实案例图提供 [PNG 版](benchmark_figures/real_data_benchmark.png)和 [SVG 矢量版](benchmark_figures/real_data_benchmark.svg)。A 是物种树，B 是与物种逐行对应的 18 个基因区域。橙色标出黑猩猩和倭黑猩猩的 HBB。C、D、E 依次展示整批查询的总用时、峰值内存和 PAM 位点召回率。
 
 重绘公布的模拟图只需要 Python 绘图依赖，无需 SWOffinder、BLAST 或工具原始输出。
 
@@ -477,7 +477,15 @@ PAM 位点召回率为找回的穷举位点数除以穷举位点总数。位点�
 
 ### 真实案例绘图
 
-运行 `plot --suite real --results Project13_alignment_benchmark/results/<label>/real.csv` 可以重绘对应的真实案例。一次真实测量对应 CSV 中的一行，默认 12 行。文件含测量值、位点恢复类别及绘图所用的物种树与基因信息。
+公布的 `data/published/real.csv` 包含同一份真实输入的 12 次测量，四种方法各运行三次。CSV 还记录位点恢复类别和绘图所用的物种树及基因信息。直接从仓库里的 CSV 重绘时，只需安装绘图依赖。
+
+```bash
+.venv/bin/python -m Project13_alignment_benchmark plot --suite real
+.venv/bin/python -m Project13_alignment_benchmark plot --suite real \
+  --image benchmark_figures/real_data_benchmark.svg
+```
+
+用 `--results Project13_alignment_benchmark/results/<label>/real.csv` 可绘制本机重新测量的结果。
 
 ### 真实数据
 
@@ -487,7 +495,7 @@ Ensembl release 116 的六种类人猿：黑猩猩、倭黑猩猩、人、大猩
 
 主案例固定使用全部 6 个物种 × 3 个直系同源基因组、48 条预设 guide；选择理由是使用全部既定真实参考与最大预设查询批次，不按算法表现挑案例。真实实验不再扫描物种数、背景基因数或 guide 数，这些规律由模拟实验研究。默认每方法运行同一输入 3 次，公开图展示全部测量点和中位数。使用 `--real-repeats 5` 可以在新 label 下统一补测为 5 次，不与旧计时混合。
 
-图中还列出两类互斥物理 PAM 位点的找回/漏检数量：`gap_free_possible` 表示穷举存在至少一个合法无 bulge 匹配方案；`bulge_required` 表示只有带 bulge 才能匹配。计数单位为 guide ID + reference fragment + strand + PAM 坐标，即每条 guide 对应的 PAM 位点；即使同一位点存在多个 RNA/DNA bulge 比对方案，也只计数一次；任意符合共同规则的第三方 hit 均可找回该物理位点。两类位点的逐次计数直接保存在 `real.csv` 中，绘图时计算汇总，不再输出额外的表。
+结果 CSV 还记录两类互斥物理 PAM 位点的找回和漏检数量。`gap_free_possible` 表示穷举存在至少一个合法无 bulge 匹配方案；`bulge_required` 表示只有带 bulge 才能匹配。计数单位为 guide ID + reference fragment + strand + PAM 坐标，即每条 guide 对应的 PAM 位点；即使同一位点存在多个 RNA/DNA bulge 比对方案，也只计数一次；任意符合共同规则的第三方 hit 均可找回该物理位点。两类位点的逐次计数直接保存在 `real.csv` 中。
 
 一个案例只能证明本输入上的表现，不能代表所有物种或全基因组；测量重复不是独立的生物学数据重复。旧 7 配置的 84 次测量仍作为补充证据保存，其中当前主案例的 12 次记录被复用，而非新计时。
 

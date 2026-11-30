@@ -59,9 +59,10 @@ def main():
         panel_c = args.panel_c
         if panel_c is not None and args.suite != "simulation":
             parser.error("--panel-c requires the simulation suite")
-        if results is None and args.suite == "simulation" and args.results_root.resolve() == RESULTS_ROOT:
-            results = PUBLISHED_DATA / "simulation.csv"
-            panel_c = panel_c or PUBLISHED_DATA / "panel_c.csv"
+        if results is None and args.results_root.resolve() == RESULTS_ROOT:
+            results = PUBLISHED_DATA / f"{args.suite}.csv"
+            if args.suite == "simulation":
+                panel_c = panel_c or PUBLISHED_DATA / "panel_c.csv"
         if results is None:
             results = args.results_root / "baseline" / f"{args.suite}.csv"
         output = runner.plot(args.suite, results, args.image, panel_c)

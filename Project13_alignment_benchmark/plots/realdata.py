@@ -1,4 +1,4 @@
-"""One complete real case: source tree, loci, repeated measurements and missed sites."""
+"""Plot the source tree, loci and repeated measurements for the real case."""
 
 import csv
 import json
@@ -29,10 +29,13 @@ COMMON = {
     "pongo_abelii": "Sumatran orangutan",
     "nomascus_leucogenys": "Northern white-cheeked gibbon",
 }
+PANEL_TITLE_SIZE = 11
 
 
 def tree_and_loci(fig, spec, loci, newick):
+    from matplotlib.offsetbox import AnnotationBbox
     from matplotlib.patches import Rectangle
+    from .species_icons import portrait
 
     tree = parse_newick(newick)
     ordered = []
@@ -69,13 +72,18 @@ def tree_and_loci(fig, spec, loci, newick):
     position(tree)
     grid = spec.subgridspec(1, 2, width_ratios=[0.48, 0.52], wspace=0.05)
     ax = fig.add_subplot(grid[0])
-    matrix = fig.add_subplot(grid[1])
+    matrix = fig.add_subplot(grid[1], sharey=ax)
 
     def draw(node):
         x, cy = positions[id(node)]
         if node.children:
             ys = [positions[id(c)][1] for c in node.children]
-            ax.plot([x, x], [min(ys), max(ys)], color="#4B5563", lw=1.6)
+            target_split = all(child.is_leaf and child.name in WANTED for child in node.children)
+            ax.plot(
+                [x, x], [min(ys), max(ys)],
+                color=COLORS["indexed"] if target_split else "#4B5563",
+                lw=2 if target_split else 1.6,
+            )
             for child in node.children:
                 xx, yy = positions[id(child)]
                 color = (
@@ -94,9 +102,12 @@ def tree_and_loci(fig, spec, loci, newick):
             target = node.name in WANTED
             color = COLORS["indexed"] if target else "#303946"
             ax.plot(x, cy, "o", ms=5, color=color)
+            icon_x = deepest + 0.52
+            label_x = deepest + 0.96
+            ax.add_artist(AnnotationBbox(portrait(node.name), (icon_x, cy), frameon=False, pad=0))
             ax.text(
-                deepest + 0.15,
-                cy + 0.10,
+                label_x,
+                cy + 0.145,
                 node.name.replace("_", " ").capitalize(),
                 fontstyle="italic",
                 fontsize=9,
@@ -105,8 +116,8 @@ def tree_and_loci(fig, spec, loci, newick):
             )
             suffix = " | HBB guide source" if target else ""
             ax.text(
-                deepest + 0.15,
-                cy - 0.19,
+                label_x,
+                cy - 0.145,
                 COMMON[node.name] + suffix,
                 fontsize=8,
                 color=color,
@@ -118,24 +129,16 @@ def tree_and_loci(fig, spec, loci, newick):
     ax.set_ylim(-0.65, len(ordered) - 0.25)
     ax.axis("off")
     ax.set_title(
-        "A  Real species tree | Ensembl Compara 115",
+        "A",
         loc="left",
-        fontsize=9,
+        fontsize=PANEL_TITLE_SIZE,
         weight="bold",
         pad=17,
     )
-    ax.text(
-        0,
-        -0.13,
-        "Pruned source topology; branch lengths / divergence times are not depicted.",
-        transform=ax.transAxes,
-        fontsize=8,
-        color="#59616B",
-    )
     matrix.set_title(
-        "B  Real gene regions searched in each species",
+        "B",
         loc="left",
-        fontsize=9,
+        fontsize=PANEL_TITLE_SIZE,
         weight="bold",
         pad=17,
     )
@@ -143,7 +146,7 @@ def tree_and_loci(fig, spec, loci, newick):
     for col, gene in enumerate(GENES):
         matrix.text(
             col + 0.5,
-            len(ordered) - 0.02,
+            len(ordered) - 0.20,
             gene,
             ha="center",
             fontsize=9,
@@ -156,28 +159,29 @@ def tree_and_loci(fig, spec, loci, newick):
             target = species in WANTED and gene == "HBB"
             matrix.add_patch(
                 Rectangle(
-                    (col + 0.025, cy - 0.44),
+                    (col + 0.015, cy - 0.475),
+                    0.97,
                     0.95,
-                    0.88,
-                    facecolor="#E0F1ED" if target else "#F2F4F7",
+                    facecolor="#F9DBC2" if target else "#F2F4F7",
                     edgecolor="white",
                 )
             )
             actual = locus["display_name"]
-            star = "*" if actual != gene else ""
             matrix.text(
                 col + 0.5,
-                cy + 0.23,
-                f"{actual}{star} | {locus['span_bp']/1000:.1f} kb",
+                cy + 0.26,
+                f"{actual} | {locus['span_bp']/1000:.1f} kb",
                 ha="center",
+                va="center",
                 fontsize=8.7,
                 weight="bold" if target else "normal",
             )
             matrix.text(
                 col + 0.5,
-                cy - 0.03,
+                cy,
                 locus["gene_id"],
                 ha="center",
+                va="center",
                 fontsize=7.2,
                 color="#3F4852",
             )
@@ -188,23 +192,15 @@ def tree_and_loci(fig, spec, loci, newick):
             )
             matrix.text(
                 col + 0.5,
-                cy - 0.29,
+                cy - 0.26,
                 f"{locus['exon_count']} canonical exons{frag}",
                 ha="center",
+                va="center",
                 fontsize=7.2,
                 color="#5C6570",
             )
     matrix.set_xlim(0, 3)
-    matrix.set_ylim(-0.65, len(ordered) - 0.25)
     matrix.axis("off")
-    matrix.text(
-        0,
-        -0.13,
-        "* GLNA2 is the annotated orangutan gene name for the HBD one-to-one ortholog.",
-        transform=matrix.transAxes,
-        fontsize=8,
-        color="#59616B",
-    )
 
 
 def read_rows(path):
@@ -212,7 +208,7 @@ def read_rows(path):
         return list(csv.DictReader(handle))
 
 
-def method_panel(ax, runs, summary, metric, title, ylabel, letter):
+def method_panel(ax, runs, summary, metric, ylabel, letter):
     """Show every repeat and the median, without connecting different methods."""
     import numpy as np
     from matplotlib.ticker import PercentFormatter
@@ -260,7 +256,7 @@ def method_panel(ax, runs, summary, metric, title, ylabel, letter):
     )
     ax.set_xlim(-0.5, 3.5)
     ax.set_ylabel(ylabel, fontsize=9)
-    ax.set_title(f"{letter}  {title}", loc="left", weight="bold", fontsize=11, pad=12)
+    ax.set_title(letter, loc="left", weight="bold", fontsize=PANEL_TITLE_SIZE, pad=12)
     ax.tick_params(length=3, labelsize=9)
     ax.grid(axis="y", color="#E7EBEF", lw=0.6)
     ax.set_axisbelow(True)
@@ -275,54 +271,6 @@ def method_panel(ax, runs, summary, metric, title, ylabel, letter):
         ax.yaxis.set_major_formatter(PercentFormatter(100))
     else:
         ax.set_ylim(0, max(float(row[metric]) for row in runs) * 1.3)
-
-
-def recovery_table(ax, rows):
-    """Two disjoint reference-site classes; no double counting of bulge alignments."""
-    methods = ("indexed", "exhaustive", "swoffinder", "blast")
-    kinds = ("gap_free_possible", "bulge_required")
-    lookup = {(row["method"], row["site_type"]): row for row in rows}
-    values = []
-    labels = []
-    for kind in kinds:
-        n = int(float(lookup[("exhaustive", kind)]["reference_sites"]))
-        labels.append(
-            ("Gap-free possible" if kind == "gap_free_possible" else "Bulge required")
-            + f" (n={n})"
-        )
-        values.append(
-            [
-                f"{int(float(lookup[(method,kind)]['found_sites']))}/{n} found; "
-                f"{int(float(lookup[(method,kind)]['missed_sites']))} missed"
-                for method in methods
-            ]
-        )
-    ax.axis("off")
-    table = ax.table(
-        cellText=[[label, *row] for label, row in zip(labels, values)],
-        colLabels=["Reference-site class", *[LABELS[m] for m in methods]],
-        colWidths=[0.24, 0.19, 0.19, 0.19, 0.19],
-        cellLoc="center",
-        bbox=[0, 0.08, 1, 0.78],
-    )
-    table.auto_set_font_size(False)
-    table.set_fontsize(9)
-    for (row, col), cell in table.get_celld().items():
-        cell.set_edgecolor("white")
-        cell.set_facecolor("#EFF3F6" if row == 0 else "#F8FAFB")
-        if row == 0:
-            cell.set_text_props(
-                weight="bold", color=COLORS[methods[col - 1]] if col else "#34495B"
-            )
-    ax.text(
-        0,
-        0.99,
-        "Physical-site recovery by reference alignment class",
-        fontsize=10,
-        weight="bold",
-        color="#34495B",
-        va="top",
-    )
 
 
 def plot(results, image=None, data_root=REAL_DATA):
@@ -342,7 +290,7 @@ def plot(results, image=None, data_root=REAL_DATA):
         )
     from ..realdata import plot_tables
 
-    summary, types = plot_tables(runs)
+    summary, _ = plot_tables(runs)
     loci = json.loads(runs[0]["loci_json"])
     repeats = {
         method: sum(row["method"] == method for row in runs) for method in METHODS
@@ -351,7 +299,6 @@ def plot(results, image=None, data_root=REAL_DATA):
         raise ValueError(
             "All four methods must have the same number of repeats in the real case study"
         )
-    n = repeats["indexed"]
     plt.rcParams.update(
         {
             "font.family": "Arial",
@@ -361,29 +308,28 @@ def plot(results, image=None, data_root=REAL_DATA):
             "savefig.dpi": 250,
         }
     )
-    fig = plt.figure(figsize=(14, 9.5))
+    fig = plt.figure(figsize=(14, 7.2), dpi=plt.rcParams["savefig.dpi"])
     grid = fig.add_gridspec(
+        2,
         3,
-        3,
-        height_ratios=[1.35, 1, 0.48],
+        height_ratios=[1.35, 1],
         left=0.065,
         right=0.98,
-        bottom=0.16,
-        top=0.825,
-        hspace=0.59,
+        bottom=0.105,
+        top=0.925,
+        hspace=0.46,
         wspace=0.32,
     )
     tree_and_loci(fig, grid[0, :], loci, runs[0]["species_tree_newick"])
-    for column, (metric, title, ylabel, letter) in enumerate(
+    for column, (metric, ylabel, letter) in enumerate(
         [
-            ("total_seconds", "Runtime", "Total batch time (s, log scale)", "C"),
+            ("total_seconds", "Total batch time (s, log scale)", "C"),
             (
                 "peak_tree_rss_sampled_mib",
-                "Process memory",
                 "Sampled peak RSS (MiB)",
                 "D",
             ),
-            ("site_recall", "Site completeness", "PAM-site recall", "E"),
+            ("site_recall", "PAM-site recall", "E"),
         ]
     ):
         method_panel(
@@ -391,27 +337,9 @@ def plot(results, image=None, data_root=REAL_DATA):
             runs,
             summary,
             metric,
-            title,
             ylabel,
             letter,
         )
-    recovery_table(fig.add_subplot(grid[2, :]), types)
-    fig.suptitle(
-        "Real-data case study | six hominoids, 18 loci, 48 guides",
-        fontsize=18,
-        weight="bold",
-        y=0.978,
-    )
-    searched = sum(locus["searched_bp"] for locus in loci)
-    unknown = sum(locus["ambiguous_bp"] for locus in loci)
-    fig.text(
-        0.5,
-        0.943,
-        f"Ensembl 116 · {searched:,} called bp · HBB target: chimpanzee + bonobo · selected gene regions, not whole genomes",
-        ha="center",
-        fontsize=10,
-        color="#526473",
-    )
     handles = [
         Line2D(
             [],
@@ -428,40 +356,11 @@ def plot(results, image=None, data_root=REAL_DATA):
     ]
     fig.legend(
         handles=handles,
-        loc="upper center",
-        bbox_to_anchor=(0.5, 0.919),
+        loc="lower center",
+        bbox_to_anchor=(0.5, 0.015),
         ncol=4,
         frameon=False,
         fontsize=10,
-    )
-    equal = all(str(row["indexed_equals_exhaustive"]).lower() == "true" for row in runs)
-    note = (
-        f"Our index returned the same full hit sets as exhaustive in {n}/{n} paired repeats."
-        if equal
-        else "Indexed/exhaustive full hit sets differ."
-    )
-    speedup = float(summary["exhaustive"]["total_seconds"]) / float(
-        summary["indexed"]["total_seconds"]
-    )
-    fig.text(
-        0.065,
-        0.131,
-        f"{note}  Speed-up (ratio of medians): {speedup:.1f}×.",
-        fontsize=10,
-        weight="bold",
-        color=COLORS["indexed"],
-    )
-    fig.text(
-        0.065,
-        0.102,
-        f"{n} fresh-process repeats of the same fixed input; small symbols show all runs, short horizontal lines show medians. Ranges are not confidence intervals.\n"
-        "Gap-free possible: at least one valid gap-free exhaustive alignment. Bulge required: no valid gap-free alignment; classes are disjoint.\n"
-        f"Unspliced DNA retained; {unknown} unknown bases excluded by splitting at assembly gaps. Exact NGG; edits ≤3; bulge ≤1 nt.\n"
-        "Runtime includes startup/build/search/normalization; RSS includes JVM. Fixed BLAST settings; no third-party hit rescue. One selected case limits generalization.",
-        fontsize=8,
-        color="#657482",
-        va="top",
-        linespacing=1.5,
     )
     destination.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(destination, facecolor="white")

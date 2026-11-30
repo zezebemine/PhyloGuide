@@ -27,6 +27,8 @@ Thumbs.db
 /benchmark/
 /benchmark_figures/*
 !/benchmark_figures/benchmark.png
+!/benchmark_figures/real_data_benchmark.png
+!/benchmark_figures/real_data_benchmark.svg
 /figures/
 /examples/
 /outs/
