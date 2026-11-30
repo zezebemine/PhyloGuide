@@ -1,33 +1,37 @@
 """Format candidate-search results for downstream scoring."""
 
 
+def format_reference(gene, number):
+    """Convert one input reference to the scoring reference fields."""
+    return {
+        "reference_id": gene.get("reference_id", f"ref_{number}"),
+        "species_id": gene["species"],
+        "sequence_length": len(gene["sequence"]),
+        "gene_id": gene["gene"],
+        "orthogroup_id": gene.get("orthogroup_id", ""),
+        "assembly_or_source": gene.get(
+            "assembly_or_source", "unspecified"
+        ),
+        "coordinate_system": gene.get(
+            "coordinate_system", "reference_fragment"
+        ),
+        "annotation_complete": gene.get(
+            "annotation_complete", bool(gene.get("transcripts"))
+        ),
+    }
+
+
 def format_references(genes):
     """Convert input references to the scoring reference fields."""
     references = []
     seen_ids = set()
     for number, gene in enumerate(genes, 1):
-        reference_id = gene.get("reference_id", f"ref_{number}")
+        reference = format_reference(gene, number)
+        reference_id = reference["reference_id"]
         if reference_id in seen_ids:
             raise ValueError("reference_id should be unique.")
         seen_ids.add(reference_id)
-        references.append(
-            {
-                "reference_id": reference_id,
-                "species_id": gene["species"],
-                "sequence_length": len(gene["sequence"]),
-                "gene_id": gene["gene"],
-                "orthogroup_id": gene.get("orthogroup_id", ""),
-                "assembly_or_source": gene.get(
-                    "assembly_or_source", "unspecified"
-                ),
-                "coordinate_system": gene.get(
-                    "coordinate_system", "reference_fragment"
-                ),
-                "annotation_complete": gene.get(
-                    "annotation_complete", bool(gene.get("transcripts"))
-                ),
-            }
-        )
+        references.append(reference)
     return references
 
 

@@ -35,6 +35,21 @@ results = searcher.search()
 
 `search()` 必须在 `build()` 之后调用。再次调用 `build()` 会替换原来的索引、候选和搜索结果。
 
+对于生成器输出的 `sequences.fasta` 和 `refs.tsv`，可以逐条读取 reference，
+避免全部 DNA 序列同时保存在内存中：
+
+```python
+results = searcher.run_from_files(
+    fasta_path="dataset/sequences.fasta",
+    references_path="dataset/refs.tsv",
+    wanted_species=wanted_species,
+    target_genes_by_species=target_genes_by_species,
+)
+```
+
+文件模式每次只准备并扫描一条 FASTA record。PAM index、candidate 集合和轻量
+reference metadata 仍保存在内存中。
+
 ## 1. 搜索参数
 
 | 参数 | 默认值 | 要求 | 含义 |

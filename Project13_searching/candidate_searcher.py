@@ -1,8 +1,94 @@
-# High-level interface for building and searching CRISPR candidates.
+"""High-level interface for building and searching CRISPR candidates."""
+
+import csv
+from pathlib import Path
 
 from .aligner import find_candidate_matches
 from .candidate_builder import build_index_and_candidates, get_context_extension
-from .search_output import flatten_hits, format_references, format_search_meta
+from .search_output import flatten_hits, format_reference, format_search_meta
+
+
+def _load_reference_rows(path):
+    """Load lightweight reference metadata keyed by reference ID."""
+    rows = {}
+    with Path(path).open(newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle, delimiter="\t"):
+            reference_id = row["reference_id"]
+            if reference_id in rows:
+                raise ValueError("reference_id should be unique.")
+            rows[reference_id] = row
+    return rows
+
+
+def _make_fasta_reference(header, sequence_parts, reference_rows):
+    """Convert one FASTA record and its metadata into a search reference."""
+    fields = dict(part.split("=", 1) for part in header.split(";"))
+    reference_id = fields.get("reference_id")
+    if not reference_id or reference_id not in reference_rows:
+        raise ValueError(
+            "Each FASTA record must contain a reference_id present in refs.tsv."
+        )
+
+    row = reference_rows[reference_id]
+    sequence = "".join(sequence_parts).upper()
+    if len(sequence) != int(row["sequence_length"]):
+        raise ValueError(
+            f"Sequence length for {reference_id} does not match refs.tsv."
+        )
+    return {
+        "reference_id": reference_id,
+        "species": row["species_id"],
+        "gene": row["gene_id"],
+        "orthogroup_id": row["gene_id"],
+        "sequence": sequence,
+        "assembly_or_source": row["assembly_or_source"],
+        "coordinate_system": "reference_fragment",
+        "annotation_complete": True,
+        "transcripts": [
+            {
+                "transcript_id": reference_id,
+                "strand": "+",
+                "exons": [(0, len(sequence))],
+                "cds": [(0, len(sequence))],
+            }
+        ],
+    }
+
+
+def iter_fasta_references(fasta_path, references_path):
+    """Yield one search reference at a time from FASTA and refs.tsv files."""
+    reference_rows = _load_reference_rows(references_path)
+    seen_ids = set()
+    header = None
+    sequence_parts = []
+
+    with Path(fasta_path).open(encoding="utf-8") as handle:
+        for line in handle:
+            line = line.strip()
+            if not line:
+                continue
+            if line.startswith(">"):
+                if header is not None:
+                    reference = _make_fasta_reference(
+                        header, sequence_parts, reference_rows
+                    )
+                    seen_ids.add(reference["reference_id"])
+                    yield reference
+                header = line[1:]
+                sequence_parts = []
+            elif header is None:
+                raise ValueError("FASTA sequence data must follow a header.")
+            else:
+                sequence_parts.append(line)
+
+    if header is not None:
+        reference = _make_fasta_reference(
+            header, sequence_parts, reference_rows
+        )
+        seen_ids.add(reference["reference_id"])
+        yield reference
+    if seen_ids != set(reference_rows):
+        raise ValueError("refs.tsv must describe every FASTA record exactly once.")
 
 
 class CandidateSearcher:
@@ -39,18 +125,38 @@ class CandidateSearcher:
         self.results = None
 
     def build(self, genes, wanted_species, target_genes_by_species):
-        """Build the complete PAM index and target-derived candidates."""
-        genes = list(genes)
+        """Build the PAM index while consuming one reference at a time."""
+        references = []
+
+        def iter_references():
+            for number, gene in enumerate(genes, 1):
+                references.append(format_reference(gene, number))
+                yield gene
+
+        self.index = None
+        self.candidates = None
+        self.references = None
+        self.raw_results = None
+        self.results = None
         self.index, self.candidates = build_index_and_candidates(
-            genes,
+            iter_references(),
             wanted_species,
             target_genes_by_species,
             **self.search_parameters,
         )
-        self.references = format_references(genes)
-        self.raw_results = None
-        self.results = None
+        self.references = references
         return self.index, self.candidates
+
+    def build_from_files(
+        self,
+        fasta_path,
+        references_path,
+        wanted_species,
+        target_genes_by_species,
+    ):
+        """Stream FASTA records into the PAM index."""
+        genes = iter_fasta_references(fasta_path, references_path)
+        return self.build(genes, wanted_species, target_genes_by_species)
 
     def search(self):
         """Search all built candidates and return a scoring-oriented bundle."""
@@ -79,6 +185,22 @@ class CandidateSearcher:
         """Build the index and immediately search all generated candidates."""
         self.build(
             genes=genes,
+            wanted_species=wanted_species,
+            target_genes_by_species=target_genes_by_species,
+        )
+        return self.search()
+
+    def run_from_files(
+        self,
+        fasta_path,
+        references_path,
+        wanted_species,
+        target_genes_by_species,
+    ):
+        """Stream input files, build the index, and search candidates."""
+        self.build_from_files(
+            fasta_path=fasta_path,
+            references_path=references_path,
             wanted_species=wanted_species,
             target_genes_by_species=target_genes_by_species,
         )
