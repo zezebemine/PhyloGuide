@@ -1,8 +1,22 @@
 # Project 13 数据生成、搜索、评分与 Alignment Benchmark
 
-项目包含四个模块：**generating 生成序列和元数据；searching 搜索所有允许的比对方案；scoring 计算 CFD、CTSI 和 F 并排名；benchmark 使用固定输入评估搜索算法的时间、内存和完整性。**
+## Introduction
 
-前三个模块组成设计流程，由 `run_project.py` 连接；benchmark 通过独立入口运行，比较穷举搜索、当前搜索算法、SWOffinder 和 BLAST，不运行评分或排名评估。
+给定目标物种、目标基因和参考 DNA，Project 13 搜索并排序候选 gRNA。它回答两个问题：**一条候选能覆盖哪些目标物种？它还会在其他基因或物种的哪些位置匹配？**
+
+### 真实案例：同时覆盖黑猩猩和倭黑猩猩的 HBB
+
+我们从 Ensembl 116 选取了六种类人猿的 **HBB、HBD 和 HPRT1**，共 **18 个基因区域**。目标是黑猩猩和倭黑猩猩的 **HBB**，在图 A、B 中以橙色标出。四种搜索方法使用从这两个 HBB 区域选出的同一批 **48 条候选**，在全部 18 个区域中查找匹配。
+
+![真实数据案例。A 为六种类人猿的物种树，B 为参考基因区域，C、D、E 分别比较用时、峰值内存和位点召回率。](benchmark_figures/real_data_benchmark.png)
+
+1. **找候选。** 从目标物种的 HBB 区域提取与 NGG PAM 相邻的 20 nt 候选序列。
+2. **搜索参考库。** 对参考序列的 PAM 位点建索引，先用短片段缩小搜索范围，再验证完整比对。每条候选的匹配结果保留物种、基因、坐标和比对信息。比如，某条候选在倭黑猩猩的 HBB 匹配，也在人的 HBB 匹配，这两个位置都会记录下来。
+3. **评分和排名。** 根据搜索结果，优先考虑能覆盖目标物种、同时在其他物种和基因中匹配风险较低的候选。
+
+图 C–E 衡量的是搜索阶段。在这个真实案例中，项目索引在三次运行中都找回了穷举确认的 **788 个 PAM 位点**，完整匹配结果与穷举一致。整批查询的运行时间中位数从穷举的 **56.10 秒**降到 **1.38 秒**，约快 **40.5 倍**。排序由下游评分模块完成。 [查看 SVG 矢量图](benchmark_figures/real_data_benchmark.svg) · [查看实验设置和复现步骤](#7-alignment-benchmark)
+
+项目提供 `generating`、`searching`、`scoring` 和 `benchmark` 四个模块。`run_project.py` 连接数据生成、搜索与评分。Benchmark 可独立运行，用于比较搜索时间、内存和位点召回率。
 
 ## 项目结构
 
@@ -51,14 +65,15 @@ bmi3_ica_project13/
 │   │   └── realdata.py
 │   ├── data/                         # 冻结输入与数据来源
 │   │   ├── simulation/
-│   │   └── real/
+│   │   ├── real/
+│   │   └── published/              # 公布的绘图 CSV
 │   ├── results/<label>/              # 本地实验结果，不提交 Git
 │   │   ├── simulation.csv            # 模拟实验的唯一结果文件
 │   │   └── real.csv                  # 真实实验的唯一结果文件
 │   └── tools/                        # 本地 SWOffinder、BLAST，不提交 Git
-├── benchmark_figures/                # 本地绘图结果，不提交 Git
+├── benchmark_figures/                # 公布的 benchmark 图
 │   ├── benchmark.png                 # 模拟实验图
-│   └── real_data_benchmark.png        # 真实案例图
+│   └── real_data_benchmark.png / .svg # 真实案例图
 ├── tests/                           # 原有生成器及流程测试
 ├── 版本更新说明_v1.7.0.md
 └── 版本更新说明_v1.8.0.md
