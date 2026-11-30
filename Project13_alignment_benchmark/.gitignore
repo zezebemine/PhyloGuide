@@ -1,5 +1,6 @@
 # Generated measurements stay local.
 /results/
+/data/guidance/
 
 # Downloaded third-party source, compiled classes and platform-specific executables.
 /tools/

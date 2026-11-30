@@ -127,7 +127,7 @@ def hgrid(ax):
     ax.set_axisbelow(True)
 
 
-def plot(results, image=None, data_root=None):
+def plot(results, image=None, data_root=None, panel_c_results=None):
     """Render measured medians; joined points are not regression fits."""
     results = Path(results)
     destination = Path(image) if image else FIGURES_ROOT / "benchmark.png"
@@ -157,8 +157,12 @@ def plot(results, image=None, data_root=None):
         ]
         for m in METHODS
     }
-    # Keep all 21 factor-level settings, including repeated baseline records.
-    cond = d.copy()
+    # Panels B and C share a set of factor levels. Panel A keeps its original input.
+    cond = pd.read_csv(panel_c_results) if panel_c_results is not None else d
+    cond = cond.assign(recall=cond.site_recall * 100)
+    settings = len(cond[["axis", "value"]].drop_duplicates())
+    indexed = cond[cond.method == "indexed"]
+    equal = indexed.indexed_equals_exhaustive.astype(str).str.lower().eq("true").sum()
 
     # workload sweep points for scaling panels
     work = d[d.axis.isin(WORKLOAD)].drop_duplicates(
@@ -166,7 +170,7 @@ def plot(results, image=None, data_root=None):
     )
 
     # ----------------------------------------------------------------------------- figure
-    fig = plt.figure(figsize=(7.2, 8.1))
+    fig = plt.figure(figsize=(9.4 if panel_c_results is not None else 7.2, 8.1))
     outer = GridSpec(
         2,
         1,
@@ -176,7 +180,7 @@ def plot(results, image=None, data_root=None):
         left=0.075,
         right=0.985,
         top=0.945,
-        bottom=0.095,
+        bottom=0.055 if panel_c_results is not None else 0.095,
     )
     top = GridSpecFromSubplotSpec(
         2,
@@ -263,15 +267,16 @@ def plot(results, image=None, data_root=None):
         color=STY["indexed"]["c"],
         fontweight="bold",
     )
-    ax_rt.text(
-        0.02,
-        0.97,
-        "Gene span, species and background-gene\nsweeps pooled by reference size",
-        transform=ax_rt.transAxes,
-        fontsize=5.3,
-        color=MUTED,
-        va="top",
-    )
+    if panel_c_results is None:
+        ax_rt.text(
+            0.02,
+            0.97,
+            "Gene span, species and background-gene\nsweeps pooled by reference size",
+            transform=ax_rt.transAxes,
+            fontsize=5.3,
+            color=MUTED,
+            va="top",
+        )
 
     # ---- b: speed–completeness map ------------------------------------------------------
     for m in METHODS:
@@ -304,7 +309,7 @@ def plot(results, image=None, data_root=None):
                 ec=s["c"],
                 zorder=1,
             )
-        if m in ("indexed", "exhaustive"):
+        if m in ("indexed", "exhaustive") and c.recall.eq(100).all():
             ax_map.hlines(
                 100,
                 c.total_seconds.min(),
@@ -341,9 +346,12 @@ def plot(results, image=None, data_root=None):
             clip_on=False,
         )
 
-    log_axis(ax_map, "x", [0.3, 1, 3, 10, 30, 100], (0.2, 160))
-    ax_map.set_ylim(40, 106)
-    ax_map.yaxis.set_major_locator(FixedLocator([40, 50, 60, 70, 80, 90, 100]))
+    map_min = min(0.2, cond.total_seconds.min() * 0.75)
+    map_ticks = [0.1, 0.3, 1, 3, 10, 30, 100] if map_min < 0.1 else [0.3, 1, 3, 10, 30, 100]
+    log_axis(ax_map, "x", map_ticks, (map_min, max(160, cond.total_seconds.max() * 1.2)))
+    minimum_recall = max(0, min(40, 10 * int((cond.recall.min() - 3) // 10)))
+    ax_map.set_ylim(minimum_recall, 106)
+    ax_map.yaxis.set_major_locator(FixedLocator(list(range(minimum_recall, 101, 10))))
     ax_map.set_xlabel("Total runtime (s)")
     ax_map.set_ylabel("PAM-site recall (%)")
     hgrid(ax_map)
@@ -360,7 +368,7 @@ def plot(results, image=None, data_root=None):
     ax_map.text(
         np.sqrt(ti * te),
         104.2,
-        f"{te / ti:.0f}× faster, identical site sets (21/21 conditions)",
+        f"{te / ti:.0f}× faster at baseline · identical site sets at {equal}/{settings} levels",
         ha="center",
         va="bottom",
         fontsize=5.8,
@@ -383,7 +391,7 @@ def plot(results, image=None, data_root=None):
 
     range_label("swoffinder", 4.0, 85)
     range_label("blast", 4.0, 54)
-    ci, ce = cond[cond.method == "indexed"], cond[cond.method == "exhaustive"]
+    ci = cond[cond.method == "indexed"]
     ax_map.text(
         ci.total_seconds.min(),
         96.2,
@@ -393,6 +401,7 @@ def plot(results, image=None, data_root=None):
         ha="left",
         va="top",
     )
+    ce = cond[cond.method == "exhaustive"]
     ax_map.text(
         ce.total_seconds.max(),
         96.2,
@@ -402,154 +411,168 @@ def plot(results, image=None, data_root=None):
         ha="right",
         va="top",
     )
-    ax_map.text(
-        0.985,
-        0.02,
-        "small: 21 settings (incl. shared baselines); large: 9-kb baseline",
-        transform=ax_map.transAxes,
-        ha="right",
-        va="bottom",
-        fontsize=5.3,
-        color=MUTED,
-    )
+    if panel_c_results is None:
+        ax_map.text(
+            0.985,
+            0.02,
+            f"{settings} factor levels include shared baselines. Large points highlight the 9-kb baseline.",
+            transform=ax_map.transAxes,
+            ha="right",
+            va="bottom",
+            fontsize=5.3,
+            color=MUTED,
+        )
 
     # ---- c: full parameter matrix -------------------------------------------------------
-    METRICS = [
-        (
-            "total_seconds",
-            "Total runtime (s)",
-            "log",
-            [0.3, 1, 3, 10, 30, 100],
-            runtime_limits,
-        ),
-        (
-            "peak_tree_rss_sampled_mib",
-            "Peak memory (MiB)",
-            "log",
-            [50, 100, 200, 400],
-            memory_limits,
-        ),
-        ("recall", "PAM-site recall (%)", "lin", [40, 60, 80, 100], (30, 104)),
-    ]
-    mat = GridSpecFromSubplotSpec(
-        3,
-        8,
-        subplot_spec=outer[1],
-        width_ratios=[1, 1, 1, 1, 0.22, 1, 1, 1],
-        height_ratios=[1, 0.82, 1],
-        wspace=0.12,
-        hspace=0.16,
-    )
-    OFF = dict(zip(METHODS, [-0.2, -0.067, 0.067, 0.2]))
-    colpos = [0, 1, 2, 3, 5, 6, 7]
-    mat_axes = {}
-    for ri, (col, ylabel, scale, ticks, lim) in enumerate(METRICS):
-        cmin, cmax = (col + "_min", col + "_max")
-        for ci_, (axis, title, levels, fmt, dflt) in enumerate(AXES):
-            ax = fig.add_subplot(mat[ri, colpos[ci_]], sharey=mat_axes.get((ri, 0)))
-            mat_axes[(ri, ci_)] = ax
-            di = levels.index(dflt)
-            if axis != "conservation":
-                ax.axvspan(di - 0.4, di + 0.4, color=BAND, zorder=0, lw=0)
-            if col == "recall":
-                ax.axhline(100, color="black", lw=0.6, zorder=3)
-            for m in METHODS:
-                if col == "recall" and m == "exhaustive":
-                    continue
-                s = STY[m]
-                rs = [row(axis, lv, m) for lv in levels]
-                x = np.arange(3) + OFF[m]
-                y = np.array([r[col] for r in rs])
-                ax.vlines(
-                    x,
-                    [r[cmin] for r in rs],
-                    [r[cmax] for r in rs],
-                    color=s["c"],
+    if panel_c_results is not None:
+        from .guidance import FACTORS, METRICS, draw_matrix
+
+        grid = GridSpecFromSubplotSpec(
+            len(METRICS), len(FACTORS), subplot_spec=outer[1], wspace=0.18, hspace=0.22,
+        )
+        axes = np.array([[fig.add_subplot(grid[row, column]) for column in range(len(FACTORS))]
+                         for row in range(len(METRICS))])
+        draw_matrix(cond, axes, title_size=6.8)
+        matrix_anchor = axes[0, 0]
+    else:
+        METRICS = [
+            (
+                "total_seconds",
+                "Total runtime (s)",
+                "log",
+                [0.3, 1, 3, 10, 30, 100],
+                runtime_limits,
+            ),
+            (
+                "peak_tree_rss_sampled_mib",
+                "Peak memory (MiB)",
+                "log",
+                [50, 100, 200, 400],
+                memory_limits,
+            ),
+            ("recall", "PAM-site recall (%)", "lin", [40, 60, 80, 100], (30, 104)),
+        ]
+        mat = GridSpecFromSubplotSpec(
+            3,
+            8,
+            subplot_spec=outer[1],
+            width_ratios=[1, 1, 1, 1, 0.22, 1, 1, 1],
+            height_ratios=[1, 0.82, 1],
+            wspace=0.12,
+            hspace=0.16,
+        )
+        OFF = dict(zip(METHODS, [-0.2, -0.067, 0.067, 0.2]))
+        colpos = [0, 1, 2, 3, 5, 6, 7]
+        mat_axes = {}
+        for ri, (col, ylabel, scale, ticks, lim) in enumerate(METRICS):
+            cmin, cmax = (col + "_min", col + "_max")
+            for ci_, (axis, title, levels, fmt, dflt) in enumerate(AXES):
+                ax = fig.add_subplot(mat[ri, colpos[ci_]], sharey=mat_axes.get((ri, 0)))
+                mat_axes[(ri, ci_)] = ax
+                di = levels.index(dflt)
+                if axis != "conservation":
+                    ax.axvspan(di - 0.4, di + 0.4, color=BAND, zorder=0, lw=0)
+                if col == "recall":
+                    ax.axhline(100, color="black", lw=0.6, zorder=3)
+                for m in METHODS:
+                    if col == "recall" and m == "exhaustive":
+                        continue
+                    s = STY[m]
+                    rs = [row(axis, lv, m) for lv in levels]
+                    x = np.arange(3) + OFF[m]
+                    y = np.array([r[col] for r in rs])
+                    ax.vlines(
+                        x,
+                        [r[cmin] for r in rs],
+                        [r[cmax] for r in rs],
+                        color=s["c"],
+                        lw=0.6,
+                        zorder=s["z"],
+                    )
+                    ax.plot(
+                        x,
+                        y,
+                        color=s["c"],
+                        ls=s["ls"],
+                        lw=s["lw"] * 0.85,
+                        marker=s["marker"],
+                        ms=s["ms"] * 0.85,
+                        mfc=s["mfc"],
+                        mec=s["c"],
+                        mew=0.7,
+                        zorder=s["z"],
+                        clip_on=False,
+                    )
+                ax.set_xlim(-0.5, 2.5)
+                ax.set_xticks(range(3))
+                if ri == 2:
+                    ax.set_xticklabels([fmt(v) for v in levels])
+                else:
+                    ax.tick_params(axis="x", labelbottom=False)
+                if scale == "log":
+                    log_axis(ax, "y", ticks, lim)
+                else:
+                    ax.set_ylim(*lim)
+                    ax.yaxis.set_major_locator(FixedLocator(ticks))
+                hgrid(ax)
+                if ci_ == 0:
+                    ax.set_ylabel(ylabel)
+                else:
+                    ax.tick_params(
+                        axis="y", labelleft=(ci_ == 4), length=2.0 if ci_ == 4 else 0
+                    )
+                    if ci_ != 4:
+                        ax.spines["left"].set_visible(False)
+                if ri == 0:
+                    ax.set_title(title, fontsize=6.2, pad=3, linespacing=1.0, va="bottom")
+
+        # annotations in recall row
+        ax0 = mat_axes[(2, 0)]
+        ax0.plot([-0.4, -0.15], [76, 76], color="black", lw=0.6)
+        ax0.text(
+            -0.1,
+            78,
+            "Exhaustive = 100%\n(reference)",
+            fontsize=5.2,
+            va="center",
+            color="black",
+        )
+        ax0.text(
+            -0.4,
+            64,
+            "Our index lies on it\nin all 21 conditions",
+            fontsize=5.2,
+            va="center",
+            color=STY["indexed"]["c"],
+        )
+
+        # group headers above the matrix
+        def group_header(c0, c1, text):
+            a0, a1 = mat_axes[(0, c0)].get_position(), mat_axes[(0, c1)].get_position()
+            y = a0.y1 + 0.038
+            fig.add_artist(
+                Line2D(
+                    [a0.x0, a1.x1],
+                    [y, y],
+                    color="#444444",
                     lw=0.6,
-                    zorder=s["z"],
+                    transform=fig.transFigure,
                 )
-                ax.plot(
-                    x,
-                    y,
-                    color=s["c"],
-                    ls=s["ls"],
-                    lw=s["lw"] * 0.85,
-                    marker=s["marker"],
-                    ms=s["ms"] * 0.85,
-                    mfc=s["mfc"],
-                    mec=s["c"],
-                    mew=0.7,
-                    zorder=s["z"],
-                    clip_on=False,
-                )
-            ax.set_xlim(-0.5, 2.5)
-            ax.set_xticks(range(3))
-            if ri == 2:
-                ax.set_xticklabels([fmt(v) for v in levels])
-            else:
-                ax.tick_params(axis="x", labelbottom=False)
-            if scale == "log":
-                log_axis(ax, "y", ticks, lim)
-            else:
-                ax.set_ylim(*lim)
-                ax.yaxis.set_major_locator(FixedLocator(ticks))
-            hgrid(ax)
-            if ci_ == 0:
-                ax.set_ylabel(ylabel)
-            else:
-                ax.tick_params(
-                    axis="y", labelleft=(ci_ == 4), length=2.0 if ci_ == 4 else 0
-                )
-                if ci_ != 4:
-                    ax.spines["left"].set_visible(False)
-            if ri == 0:
-                ax.set_title(title, fontsize=6.2, pad=3, linespacing=1.0, va="bottom")
-
-    # annotations in recall row
-    ax0 = mat_axes[(2, 0)]
-    ax0.plot([-0.4, -0.15], [76, 76], color="black", lw=0.6)
-    ax0.text(
-        -0.1,
-        78,
-        "Exhaustive = 100%\n(reference)",
-        fontsize=5.2,
-        va="center",
-        color="black",
-    )
-    ax0.text(
-        -0.4,
-        64,
-        "Our index lies on it\nin all 21 conditions",
-        fontsize=5.2,
-        va="center",
-        color=STY["indexed"]["c"],
-    )
-
-    # group headers above the matrix
-    def group_header(c0, c1, text):
-        a0, a1 = mat_axes[(0, c0)].get_position(), mat_axes[(0, c1)].get_position()
-        y = a0.y1 + 0.038
-        fig.add_artist(
-            Line2D(
-                [a0.x0, a1.x1],
-                [y, y],
-                color="#444444",
-                lw=0.6,
-                transform=fig.transFigure,
             )
-        )
-        fig.text(
-            (a0.x0 + a1.x1) / 2,
-            y + 0.004,
-            text,
-            ha="center",
-            va="bottom",
-            fontsize=6.5,
-            fontweight="bold",
-        )
+            fig.text(
+                (a0.x0 + a1.x1) / 2,
+                y + 0.004,
+                text,
+                ha="center",
+                va="bottom",
+                fontsize=6.5,
+                fontweight="bold",
+            )
 
-    group_header(0, 3, "Workload size")
-    group_header(4, 6, "Sequence divergence and search stringency")
+        group_header(0, 3, "Workload size")
+        group_header(4, 6, "Sequence divergence and search stringency")
+
+        matrix_anchor = mat_axes[(0, 0)]
 
     # ---- legend and panel letters --------------------------------------------------------
     handles = [
@@ -567,19 +590,11 @@ def plot(results, image=None, data_root=None):
         )
         for m in METHODS
     ]
-    handles.append(
-        plt.Rectangle((0, 0), 1, 1, fc=BAND, ec="none", label="Baseline level")
-    )
-    fig.legend(
-        handles=handles,
-        loc="upper center",
-        ncol=5,
-        frameon=False,
-        bbox_to_anchor=(0.5, 0.995),
-        handlelength=2.4,
-        columnspacing=1.6,
-        fontsize=6.5,
-    )
+    if panel_c_results is None:
+        handles.append(plt.Rectangle((0, 0), 1, 1, fc=BAND, ec="none", label="Baseline level"))
+    fig.legend(handles=handles, loc="upper center", ncol=len(handles), frameon=False,
+               bbox_to_anchor=(0.5, 0.995), handlelength=2.2, handletextpad=0.5,
+               columnspacing=1.5, fontsize=6.5)
 
     def letter(ax, s, dx=-0.055, dy=0.012):
         p = ax.get_position()
@@ -587,36 +602,37 @@ def plot(results, image=None, data_root=None):
 
     letter(ax_rt, "a")
     letter(ax_map, "b", dx=-0.06)
-    letter(mat_axes[(0, 0)], "c", dy=0.045)
+    letter(matrix_anchor, "c", dy=0.045)
 
-    fig.text(
-        0.075,
-        0.061,
-        "Points: medians over 3 data seeds; vertical lines: seed min–max, not confidence intervals.",
-        fontsize=5.5,
-        color=MUTED,
-    )
-    fig.text(
-        0.075,
-        0.047,
-        "a: medians joined by DNA size across three sweeps (not one-factor trajectories). b: envelopes show condition spread.",
-        fontsize=5.5,
-        color=MUTED,
-    )
-    fig.text(
-        0.075,
-        0.033,
-        "Grey bands: baseline levels; protected-CDS sweep uses an independent layout (no shared baseline).",
-        fontsize=5.5,
-        color=MUTED,
-    )
-    fig.text(
-        0.075,
-        0.019,
-        "Baseline: 8 species × 3 genes, 9-kb target span, 24 guides. Exact NGG; bulge ≤1 nt; edits ≤3 unless varied.",
-        fontsize=5.5,
-        color=MUTED,
-    )
+    if panel_c_results is None:
+        fig.text(
+            0.075,
+            0.061,
+            "Points: medians over 3 data seeds; vertical lines: seed min–max, not confidence intervals.",
+            fontsize=5.5,
+            color=MUTED,
+        )
+        fig.text(
+            0.075,
+            0.047,
+            "a: medians joined by DNA size across three sweeps (not one-factor trajectories). b: envelopes show condition spread.",
+            fontsize=5.5,
+            color=MUTED,
+        )
+        fig.text(
+            0.075,
+            0.033,
+            "Grey bands: baseline levels; protected-CDS sweep uses an independent layout (no shared baseline).",
+            fontsize=5.5,
+            color=MUTED,
+        )
+        fig.text(
+            0.075,
+            0.019,
+            "Baseline: 8 species × 3 genes, 9-kb target span, 24 guides. Exact NGG; bulge ≤1 nt; edits ≤3 unless varied.",
+            fontsize=5.5,
+            color=MUTED,
+        )
     destination.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(destination, dpi=600)
     plt.close(fig)

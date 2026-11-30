@@ -101,6 +101,8 @@ class BenchmarkRunner:
 
     def run(self, suite="simulation", label=None, limit=None):
         """Measure frozen inputs and save one final CSV; discard temporary tool files."""
+        from .guidance_sweeps import scoped_metrics
+
         cfg = self.config
         data = cfg.data_root / suite
         cases = read_json(data / "cases.json")["cases"]
@@ -213,6 +215,8 @@ class BenchmarkRunner:
                                 if k not in ("method", "records", "commands", "raw")
                             },
                             **metrics,
+                            **scoped_metrics(payload, gold, result["records"]),
+                            pam_sites_per_kb=1000 * counts["pam_sites"] / counts["dna_bp"],
                             **categories,
                             indexed_equals_exhaustive=equal,
                         )
@@ -237,9 +241,10 @@ class BenchmarkRunner:
         write_csv(out, rows)
         return out
 
-    def plot(self, suite, results, image=None):
+    def plot(self, suite, results, image=None, panel_c=None):
         if suite == "simulation":
             from .plots.simulation import plot
+            return plot(Path(results), Path(image) if image else None, panel_c_results=panel_c)
         else:
             from .plots.realdata import plot
         return plot(

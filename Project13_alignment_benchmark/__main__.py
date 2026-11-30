@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 
 from . import BenchmarkConfig, BenchmarkRunner
-from .config import DATA_ROOT, RESULTS_ROOT, TOOLS_ROOT
+from .config import DATA_ROOT, PUBLISHED_DATA, RESULTS_ROOT, TOOLS_ROOT
 
 
 def main():
@@ -15,6 +15,7 @@ def main():
     parser.add_argument("--data", type=Path, default=DATA_ROOT)
     parser.add_argument("--results-root", type=Path, default=RESULTS_ROOT)
     parser.add_argument("--results", type=Path, help="Final CSV for plotting")
+    parser.add_argument("--panel-c", type=Path, help="Measured factor-level CSV for panels B and C")
     parser.add_argument("--image", type=Path, help="Optional output PNG path")
     parser.add_argument("--seeds", nargs="+", type=int, default=[13, 29, 47])
     parser.add_argument("--repeats", type=int, default=1)
@@ -54,8 +55,16 @@ def main():
     elif args.command == "run":
         output = runner.run(args.suite, args.label, args.limit)
     else:
-        results = args.results or args.results_root / "baseline" / f"{args.suite}.csv"
-        output = runner.plot(args.suite, results, args.image)
+        results = args.results
+        panel_c = args.panel_c
+        if panel_c is not None and args.suite != "simulation":
+            parser.error("--panel-c requires the simulation suite")
+        if results is None and args.suite == "simulation" and args.results_root.resolve() == RESULTS_ROOT:
+            results = PUBLISHED_DATA / "simulation.csv"
+            panel_c = panel_c or PUBLISHED_DATA / "panel_c.csv"
+        if results is None:
+            results = args.results_root / "baseline" / f"{args.suite}.csv"
+        output = runner.plot(args.suite, results, args.image, panel_c)
     print(output)
 
 

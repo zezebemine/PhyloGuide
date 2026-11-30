@@ -64,6 +64,11 @@ def summarize(rows):
         "site_precision",
         "alignment_recall",
         "alignment_precision",
+        "target_site_recall",
+        "other_gene_specificity",
+        "other_taxon_specificity",
+        "reference_off_target_hits",
+        "pam_sites_per_kb",
         "tp_sites",
         "fp_sites",
         "fn_sites",
@@ -95,7 +100,7 @@ def summarize(rows):
                 values = [
                     r[metric]
                     for r in group
-                    if r["seed"] == seed and r[metric] is not None
+                    if r["seed"] == seed and r.get(metric) is not None
                 ]
                 if values:
                     medians.append(statistics.median(values))

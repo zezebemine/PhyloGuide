@@ -25,7 +25,8 @@ Thumbs.db
 
 # Local figures, examples and exploratory benchmark artifacts
 /benchmark/
-/benchmark_figures/
+/benchmark_figures/*
+!/benchmark_figures/benchmark.png
 /figures/
 /examples/
 /outs/

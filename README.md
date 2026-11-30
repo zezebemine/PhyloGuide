@@ -281,9 +281,9 @@ python -B -m unittest discover -s tests -v
 
 本节统一说明 `Project13_alignment_benchmark/`。下文单独写出的 `data/`、`results/`、`tools/` 路径均相对于该模块；所有命令从项目根目录执行。
 
-独立的 alignment benchmark 模块。比较穷举、当前 `Project13_searching.CandidateSearcher`、SWOffinder 和 BLAST 的运行时间、峰值内存与位点召回率，不包含 scoring 或 guide 排名评估。
+Alignment benchmark 在同一份参考 DNA 和同一批查询上比较穷举、项目索引、SWOffinder 和 BLAST。最终图展示总用时、峰值内存及相对穷举的 PAM 位点召回率。下游评分和候选排名使用独立的评价流程。
 
-默认使用已经冻结的模拟数据和真实数据。搜索模块更新后直接重跑，不重新生成输入，不复用旧计时结果。
+测量使用冻结的模拟及真实输入。搜索模块更新后可对同一输入重新计时。公开总图及绘图用 CSV 随仓库提供，可直接查看或重绘。
 
 ### 工程结构
 
@@ -294,13 +294,15 @@ Project13_alignment_benchmark/
 ├── config.py               # 路径、种子、重复次数和超时
 ├── benchmark_runner.py     # 调度四方法、外部监测内存、校验和保存结果
 ├── worker.py               # 独立进程中实际执行一种方法并计时
-├── simulation.py           # 基因结构、模拟数据生成和七组实验准备
+├── simulation.py           # 基因结构与原始模拟输入
+├── guidance_sweeps.py       # 补充实验输入
+├── guidance_results.py      # 合并最终图 B、C 所需的测量
 ├── realdata.py             # 真实数据准备、坐标/物种树及漏检类别分析
 ├── utils.py                # 公共 JSON/CSV、哈希、统计汇总和 FASTA 转换
 ├── adapters/               # BLAST / SWOffinder 调用与输出标准化
 ├── plots/                  # 最终模拟图、真实案例图
-├── data/                   # 固定输入、真实来源和 cases.json
-├── results/                # 每个版本仅保存 simulation.csv 和 real.csv
+├── data/                   # 冻结输入、真实来源和公布的绘图数据
+├── results/                # 本机测量结果
 └── tools/                  # 本机第三方工具，不随 Git 提交
 ```
 
@@ -310,7 +312,7 @@ Project13_alignment_benchmark/
 
 使用 Python 3.10 或更新版本。Benchmark 需要 Matplotlib、NumPy、pandas 和 psutil，按下面的命令直接安装即可；从项目根目录运行，无需安装或打包项目本身。
 
-在项目根目录运行。本机现成环境已移到根目录 `.venv/`：
+以下命令从项目根目录运行。
 
 ```bash
 # 新环境使用；本机环境已安装依赖
@@ -330,14 +332,19 @@ python3 -m venv .venv
   --results Project13_alignment_benchmark/results/memory_optimized/real.csv
 ```
 
-也可以用 `--image /其他目录/图片.png` 预览，避免覆盖最终图。公开图片目录始终只保留：
+### 最终图与绘图数据
 
-- `benchmark_figures/benchmark.png`：A 为参考规模与时间/内存的实际折线；B 为速度–召回率散点与包络面；C 为七组参数的完整结果。
-- `benchmark_figures/real_data_benchmark.png`：真实物种树、18 个基因位点信息；单个完整案例的时间、内存、召回率三个性能图，以及漏检类别表。
+- [模拟 benchmark 总图](benchmark_figures/benchmark.png)可以直接用于汇报。A 汇总三种参考库规模实验。B 展示 C 中各参数水平的用时和召回率。C 对比八个实验因素，每列三行依次是总用时、峰值内存和位点召回率。
+- `data/published/simulation.csv` 提供 A 的规模数据和 B 的 9 kb 基准数据。`data/published/panel_c.csv` 提供 B、C 的 24 个参数水平和四种方法的测量。多个参数水平复用同一个基准条件。
+- 本地真实案例图输出到 `benchmark_figures/real_data_benchmark.png`。它展示真实物种树、基因位点和四种方法的测量。
 
-没有给 `--label` 时自动使用运行时间作为目录名。同名 CSV 不会被覆盖；更换代码或重新测量时使用新 label。每套实验完成后只保存一个最终 CSV，工具原始输出、日志、临时 FASTA 和 BLAST 数据库在运行结束或失败后自动清除。不保留中间检查点；中断后需要重新运行。
+重绘公布的模拟图只需要 Python 绘图依赖，无需 SWOffinder、BLAST 或工具原始输出。
 
-完整模拟实验包含 51 份输入、300 次方法测量；真实实验固定 1 份完整输入，默认 3 次重复 × 4 种方法 = 12 次测量。`--limit 1` 可先跑第一份输入，但它不一定很小。四种方法依次运行，不并行争用资源。
+```bash
+.venv/bin/python -m Project13_alignment_benchmark plot --suite simulation
+```
+
+`--image` 可指定其他输出位置。测量时建议用 `--label` 区分结果版本。同名结果 CSV 会受覆盖保护。每次测量的临时 FASTA、外部工具输出和索引文件会随临时任务目录清理。
 
 ### Python 接口
 
@@ -427,52 +434,50 @@ Project13_alignment_benchmark/tools/
 `--swoffinder` 指向包含 `bin/` 的仓库根目录；`--blast-bin` 指向包含 `blastn` 和 `makeblastdb` 的目录；`--java` 是 Java 可执行文件。对照历史结果时应保持工具版本一致。各方法使用单搜索线程；SW 每批 guide 启动一个新 JVM，BLAST 使用固定 `blastn-short` 配置，不做参数敏感性实验。
 
 
-### 输入与结果在哪里
-
-以下路径均相对于 `Project13_alignment_benchmark/`：
-
-| 内容 | 位置 |
-|---|---|
-| 固定模拟输入 | `data/simulation/` |
-| 固定真实输入及来源 | `data/real/` |
-| 最终模拟数据 | `results/<label>/simulation.csv` |
-| 最终真实数据 | `results/<label>/real.csv` |
-
-`run` 只输出相应套件的一个 CSV；`plot` 才生成图片。模拟 CSV 每行是一个参数水平下某种方法的汇总数据，完整实验共 84 行，包含中位数和观察范围。真实 CSV 每行是一次方法测量，默认共 12 行，包含时间、内存、召回率、两类位点的恢复数量和完整命中集合一致性校验。真实 CSV 的第一行还保存物种树及基因信息，供绘图读取。
-
-两种图都只需要对应的 CSV 和绘图代码，无需工具原始输出或原始输入文件。模拟图仍按原协议先对同一种子内重复取中位数，再跨种子汇总；真实图保留每次测量的点并在绘图时计算中位数。
-
-现有 baseline 已转换为这两个 CSV，原测量数值不变。此前保存的历史结果目录暂时保留，新运行不会再生成这些中间文件。重新绘制 baseline 图：
-
-```bash
-.venv/bin/python -m Project13_alignment_benchmark plot --suite simulation
-.venv/bin/python -m Project13_alignment_benchmark plot --suite real
-```
-
 ### 模拟实验设计
 
-基准：8 物种，每物种目标基因和 2 个背景基因；目标跨度 9 kb、CDS 1.5 kb、9 外显子；24 条 guide。保留完整内含子和外显子，CDS 读框受保护，不模拟完整真实基因组的所有性质。
+基准参考库含 8 个物种，每个物种包含 1 个目标基因和 2 个背景基因。原始基准的目标基因跨度是 9 kb，查询批次为 24 条。图中各点按种子 13、29、47 汇总，对同一种子的测量先取中位数，再跨种子取中位数。竖线是三个种子中位数的最小值和最大值。
 
-| 参数 | 水平 |
+| C 图变量 | 参数水平与控制方式 |
 |---|---|
-| 基因跨度 | 3 / 9 / 21 kb；背景基因跨度按 0.8 / 1.2 倍同比变化 |
-| 物种数 | 8 / 16 / 32 |
-| 每物种背景基因数 | 2 / 5 / 10 |
-| Guide 数 | 12 / 24 / 48 |
-| 分化枝长倍率 | 0.5 / 1 / 2 |
-| 受保护祖先 CDS 比例 | 25% / 50% / 75% |
-| 总编辑上限 | 1 / 2 / 3 |
+| 基因跨度 | 3、9、21 kb。背景基因长度随目标跨度同比调整 |
+| 物种数 | 8、16、32 |
+| 数据库大小 | 固定物种数，每物种放入 2、5、10 个背景基因 |
+| PAM 频率 | 实测 69、103、144 个位点/kb。保持目标序列、查询及参考长度固定，通过改变模拟背景的 GC 调节频率 |
+| 系统发育分化 | 分支长度为基准的 0.5、1、2 倍 |
+| 序列保守度 | 受保护的祖先 CDS 比例为 25%、50%、75%，使用独立的受保护区布局 |
+| 允许错配数 | 同一份 DNA 和查询，允许 1、2、3 个替换，关闭 gap |
+| 非目标命中数 | 同一份 DNA，三批各 8 条查询。按穷举确认的非目标命中数分组，中位数为 29、49、87 |
 
-种子 13、29、47。Guide 从目标物种目标基因的单个编码外显子内选取，20 nt 与 NGG 必须完整位于同一外显子；按固定哈希排序，不按算法表现挑选。参考搜索仍包含内含子。各方法使用同一批 guide 和参考 DNA。
+新补充的 PAM 频率、错配数和非目标命中数实验，都用 3 kb 目标基因跨度。GC 调整也会改变背景序列组成。非目标命中数实验用不同候选组成等长查询批次。每条查询在其他基因或目标范围外物种中匹配到的每个 PAM 位点各计一次。
 
-编辑上限组严格复用 DNA、注释和 guide；分化/保护组重新演化并按同一规则抽样 guide。保护比例是低突变率区域的长度比例，不是保证的序列一致率；它有独立的区块布局，没有与其他六组完全相同的基准输入。前四组、后三组的基准点历史上独立测量，保留各自重复协议，不合并冒充新独立种子。
+PAM 位点召回率为找回的穷举位点数除以穷举位点总数。位点由查询 ID、参考记录、链方向和 PAM 坐标共同定义。穷举与索引使用同一个验证器，运行器核对完整命中记录。SWOffinder 和 BLAST 的结果按相同搜索规则归一化。用时及峰值进程树 RSS 按方法实测。
 
-生成新输入是独立操作，不在每次测量前自动执行。保留当前冻结数据作优化前后比较；若要重新生成，写到一个新目录：
+### 重新测量并合并模拟图
+
+原始数据在 `data/simulation/`。准备补充实验时会从冻结的 3 kb 输入重新核对分组依据。补充输入和新测量留在本机，公布的 CSV 仍可复现当前图片。
 
 ```bash
-.venv/bin/python -m Project13_alignment_benchmark prepare --suite simulation --data /tmp/new_benchmark_data
-.venv/bin/python -m Project13_alignment_benchmark run --suite simulation --data /tmp/new_benchmark_data --label regenerated
+# 重跑原始规模和参数实验
+.venv/bin/python -m Project13_alignment_benchmark run --suite simulation --label updated_base
+
+# 生成并测量补充实验
+.venv/bin/python -m Project13_alignment_benchmark.guidance_sweeps
+.venv/bin/python -m Project13_alignment_benchmark run --suite simulation \
+  --data Project13_alignment_benchmark/data/guidance --label updated_sweeps
+
+# 合并实测结果并输出新版总图
+.venv/bin/python -m Project13_alignment_benchmark.guidance_results \
+  --base Project13_alignment_benchmark/results/updated_base/simulation.csv \
+  --supplement Project13_alignment_benchmark/results/updated_sweeps/simulation.csv
+.venv/bin/python -m Project13_alignment_benchmark plot --suite simulation \
+  --results Project13_alignment_benchmark/results/updated_base/simulation.csv \
+  --panel-c Project13_alignment_benchmark/results/guidance_aligned/panel_c.csv
 ```
+
+### 真实案例绘图
+
+运行 `plot --suite real --results Project13_alignment_benchmark/results/<label>/real.csv` 可以重绘对应的真实案例。一次真实测量对应 CSV 中的一行，默认 12 行。文件含测量值、位点恢复类别及绘图所用的物种树与基因信息。
 
 ### 真实数据
 
