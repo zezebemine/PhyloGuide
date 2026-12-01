@@ -1,106 +1,32 @@
-# Project 13 数据生成、搜索、评分与 Alignment Benchmark
+# Project 13
 
-## Introduction
+**跨物种 gRNA 搜索与排名**
 
-给定目标物种、目标基因和参考 DNA，Project 13 搜索并排序候选 gRNA。它回答两个问题：**一条候选能覆盖哪些目标物种？它还会在其他基因或物种的哪些位置匹配？**
+给定参考 DNA、目标物种与基因，找出候选 gRNA 在哪些位置匹配，再根据目标覆盖和非目标匹配风险对候选排序。
 
-### 真实案例：同时覆盖黑猩猩和倭黑猩猩的 HBB
+[快速开始](#1-直接运行) · [算法流程](#算法流程) · [真实案例](#真实案例) · [Benchmark 与复现](#7-alignment-benchmark)
 
-我们从 Ensembl 116 选取了六种类人猿的 **HBB、HBD 和 HPRT1**，共 **18 个基因区域**。目标是黑猩猩和倭黑猩猩的 **HBB**，在图 A、B 中以橙色标出。四种搜索方法使用从这两个 HBB 区域选出的同一批 **48 条候选**，在全部 18 个区域中查找匹配。
+## 真实案例
 
-![真实数据案例。A 为六种类人猿的物种树，B 为参考基因区域，C、D、E 分别比较用时、峰值内存和位点召回率。](benchmark_figures/real_data_benchmark.png)
+**在黑猩猩和倭黑猩猩中寻找共同覆盖 HBB 的候选。** 从这两个物种的 HBB 选出 48 条候选，在 Ensembl 116 提供的六种类人猿的 HBB、HBD 和 HPRT1 中查找匹配，共搜索 18 个基因区域。
 
-1. **找候选。** 从目标物种的 HBB 区域提取与 NGG PAM 相邻的 20 nt 候选序列。
-2. **搜索参考库。** 对参考序列的 PAM 位点建索引，先用短片段缩小搜索范围，再验证完整比对。每条候选的匹配结果保留物种、基因、坐标和比对信息。比如，某条候选在倭黑猩猩的 HBB 匹配，也在人的 HBB 匹配，这两个位置都会记录下来。
-3. **评分和排名。** 根据搜索结果，优先考虑能覆盖目标物种、同时在其他物种和基因中匹配风险较低的候选。
+| 查询规模 | 位点召回率 | 整批运行时间中位数 |
+| :--- | :--- | :--- |
+| **48** 条候选 · **18** 个基因区域 | **100%** · 找回穷举确认的 **788** 个 PAM 位点 | **1.38 s** 项目索引 · **56.10 s** 穷举 · **40.5×** 加速 |
 
-图 C–E 衡量的是搜索阶段。在这个真实案例中，项目索引在三次运行中都找回了穷举确认的 **788 个 PAM 位点**，完整匹配结果与穷举一致。整批查询的运行时间中位数从穷举的 **56.10 秒**降到 **1.38 秒**，约快 **40.5 倍**。排序由下游评分模块完成。 [查看 SVG 矢量图](benchmark_figures/real_data_benchmark.svg) · [查看实验设置和复现步骤](#7-alignment-benchmark)
+![六种类人猿的物种树和参考基因区域，以及四种搜索方法的总用时、峰值内存和 PAM 位点召回率](benchmark_figures/real_data_benchmark.png)
 
-项目提供 `generating`、`searching`、`scoring` 和 `benchmark` 四个模块。`run_project.py` 连接数据生成、搜索与评分。Benchmark 可独立运行，用于比较搜索时间、内存和位点召回率。
+A、B 中的橙色标出目标物种及其 HBB。C–E 比较整批搜索的用时、峰值内存和位点召回率。项目索引与穷举在三次运行中的完整匹配结果均一致。 [SVG 矢量图](benchmark_figures/real_data_benchmark.svg) · [实验设置与复现](#7-alignment-benchmark)
 
-## 项目结构
+## 算法流程
 
-下面展示当前主要源码、固定输入及本地输出的位置：
+| 步骤 | 做什么 | 模块 |
+| :--- | :--- | :--- |
+| 1. 准备数据 | 生成模拟参考序列、物种树和目标范围，也可以直接使用已有输入。 | [数据生成](Project13_generating/README.md) |
+| 2. 提取候选并搜索 | 从目标区域提取 NGG 邻近的 20 nt 候选。对参考库的 PAM 位点建索引，用短片段缩小范围，再验证完整比对，保留物种、基因、坐标及比对信息。 | [搜索](Project13_searching/README.md) |
+| 3. 评分与排名 | 汇总目标覆盖与非目标匹配风险，输出候选排名。 | [评分规则](#4-评分规则) |
 
-```text
-bmi3_ica_project13/
-├── README.md                         # 项目说明、依赖与运行方式
-├── run_project.py                    # 连接 generating → searching → scoring
-├── Project13_generating/             # 数据生成
-│   ├── generator.py                  # DatasetGenerator 入口
-│   ├── cli.py                        # 生成器命令行
-│   ├── config.py                     # 参数和预设
-│   ├── evolve.py、scenarios.py        # 演化和模拟场景
-│   ├── tree.py、regions.py、sites.py  # 物种树、区域和位点
-│   ├── refscan/                      # 可选参考扫描与自检
-│   └── README.md                     # 生成端详细说明
-├── Project13_searching/              # 候选生成、索引与搜索
-│   ├── candidate_searcher.py         # CandidateSearcher 入口
-│   ├── candidate_builder.py          # PAM、候选和索引构建
-│   ├── aligner.py                    # 编辑距离与 bulge 比对
-│   ├── search_output.py              # 整理搜索结果
-│   └── README.md                     # 搜索端详细说明
-├── Project13_scoring/                # CFD、物种统计与 guide 排名
-│   ├── guide_scorer.py               # GuideScorer 入口
-│   ├── pipeline.py                   # 评分流程与同 PAM 选优
-│   ├── cfd.py、bulge.py              # 单条比对方案评分
-│   ├── classification.py、numeric.py # CTSI、F 与排名计算
-│   ├── models.py、validation.py      # 数据模型与字段处理
-│   ├── io.py、cli.py                 # 文件与命令行入口
-│   └── data/                        # 评分系数及来源
-├── Project13_alignment_benchmark/              # 独立 alignment benchmark
-│   ├── __init__.py、__main__.py      # Python 接口与命令行入口
-│   ├── benchmark_runner.py           # 实验调度、内存监测与结果保存
-│   ├── config.py                     # 路径、重复次数与超时
-│   ├── worker.py                     # 在新进程中执行单种方法
-│   ├── simulation.py                 # 模拟输入和七组参数实验
-│   ├── realdata.py                   # 真实输入与位点分类统计
-│   ├── utils.py                      # 文件读写、哈希和统计汇总
-│   ├── adapters/                     # 第三方调用与结果标准化
-│   │   ├── blast.py
-│   │   ├── swoffinder.py
-│   │   └── normalize.py
-│   ├── plots/                        # 从最终 CSV 绘图
-│   │   ├── simulation.py
-│   │   └── realdata.py
-│   ├── data/                         # 冻结输入与数据来源
-│   │   ├── simulation/
-│   │   ├── real/
-│   │   └── published/              # 公布的绘图 CSV
-│   ├── results/<label>/              # 本地实验结果，不提交 Git
-│   │   ├── simulation.csv            # 模拟实验的唯一结果文件
-│   │   └── real.csv                  # 真实实验的唯一结果文件
-│   └── tools/                        # 本地 SWOffinder、BLAST，不提交 Git
-├── benchmark_figures/                # 公布的 benchmark 图
-│   ├── benchmark.png                 # 模拟实验图
-│   └── real_data_benchmark.png / .svg # 真实案例图
-├── tests/                           # 原有生成器及流程测试
-├── 版本更新说明_v1.7.0.md
-└── 版本更新说明_v1.8.0.md
-```
-
-树中合写的文件名表示同目录下的独立文件，省略了部分辅助文件和 `__init__.py`。`results/<label>/` 展示新运行的输出格式；现有 `baseline/` 还保留早期历史目录。`.venv/`、`__pycache__/` 和 `*.egg-info/` 是本地环境、缓存或安装生成信息，已加入 Git 忽略规则。
-
-Benchmark 每套实验只保存一个最终 CSV，绘图另行执行。CSV 位于 `Project13_alignment_benchmark/results/<label>/`，图片默认位于根目录 `benchmark_figures/`；第三方工具安装、实验设计及命令见[第 7 节](#7-alignment-benchmark)。
-
-```text
-DatasetGenerator                          Project13_generating/
-生成外显子 FASTA、参考信息、树、物种分组与参数
-    │
-    │ 文件交接；run_project.py 转成 genes + task
-    │
-    ▼
-CandidateSearcher                         Project13_searching/
-候选 gRNA → PAM 搜索 → 所有允许的 alignment
-    │
-    │ 普通字典 bundle / bundle.json
-    ▼
-GuideScorer                               Project13_scoring/
-每条 alignment 查表算 CFD
-    → 同一 gRNA / 物种 / PAM 取最高可计算 CFD
-    → 按物种汇总并计算 C、T、S、I
-    → 计算 F → 排名 → 输出
-```
+`run_project.py` 串联这三步。Benchmark 可独立运行，用于对比搜索阶段的用时、峰值内存和 PAM 位点召回率。 [模拟实验总图](benchmark_figures/benchmark.png)
 
 ## 1. 直接运行
 
@@ -110,7 +36,9 @@ Python 3.10 以上。生成、搜索和评分的主流程无第三方运行依�
 python run_project.py --generate v0 --seed 13 --scope wanted --output-dir output
 ```
 
-已有生成数据时，从搜索开始：
+### 使用已有数据
+
+已有生成数据时，从搜索开始。
 
 ```powershell
 python run_project.py --dataset output/dataset --scope wanted_near --output-dir output_near
@@ -124,7 +52,7 @@ python run_project.py --genes path/to/genes.json --task path/to/task.json --outp
 
 `genes.json` 是参考序列记录列表，完整字段说明见 [搜索端说明](Project13_searching/README.md)。`task.json` 指定 wanted / unwanted 物种，以及每个物种的目标基因 ID。
 
-输出：
+### 输出文件
 
 ```text
 output/
@@ -139,7 +67,7 @@ output/
     └── scoring_run.json      参数、位点数和缺系数情况
 ```
 
-对已有搜索结果单独评分：
+### 对已有搜索结果单独评分
 
 ```powershell
 python -m Project13_scoring.cli --search-dir output/bundle.json --target-definition output/task.json --output-dir scoring_only
@@ -263,6 +191,72 @@ F=\frac{C\times T}{(1+S/s_0)(1+I/i_0)},\qquad s_0=i_0=1
 Mismatch/PAM 数据和单 bulge 数据来源见 `Project13_scoring/data/cfd/` 的两个 manifest。固定 guide 的位置转移、bulge 与 mismatch/PAM 相乘，以及 CTSI/F 均属于项目建模；F 不是经过实验校准的编辑概率。
 
 ## 6. 主要文件
+
+<details>
+<summary>展开完整仓库目录</summary>
+
+```text
+bmi3_ica_project13/
+├── README.md                         # 项目说明、依赖与运行方式
+├── run_project.py                    # 连接 generating → searching → scoring
+├── Project13_generating/             # 数据生成
+│   ├── generator.py                  # DatasetGenerator 入口
+│   ├── cli.py                        # 生成器命令行
+│   ├── config.py                     # 参数和预设
+│   ├── evolve.py、scenarios.py        # 演化和模拟场景
+│   ├── tree.py、regions.py、sites.py  # 物种树、区域和位点
+│   ├── refscan/                      # 可选参考扫描与自检
+│   └── README.md                     # 生成端详细说明
+├── Project13_searching/              # 候选生成、索引与搜索
+│   ├── candidate_searcher.py         # CandidateSearcher 入口
+│   ├── candidate_builder.py          # PAM、候选和索引构建
+│   ├── aligner.py                    # 编辑距离与 bulge 比对
+│   ├── search_output.py              # 整理搜索结果
+│   └── README.md                     # 搜索端详细说明
+├── Project13_scoring/                # CFD、物种统计与 guide 排名
+│   ├── guide_scorer.py               # GuideScorer 入口
+│   ├── pipeline.py                   # 评分流程与同 PAM 选优
+│   ├── cfd.py、bulge.py              # 单条比对方案评分
+│   ├── classification.py、numeric.py # CTSI、F 与排名计算
+│   ├── models.py、validation.py      # 数据模型与字段处理
+│   ├── io.py、cli.py                 # 文件与命令行入口
+│   └── data/                        # 评分系数及来源
+├── Project13_alignment_benchmark/              # 独立 alignment benchmark
+│   ├── __init__.py、__main__.py      # Python 接口与命令行入口
+│   ├── benchmark_runner.py           # 实验调度、内存监测与结果保存
+│   ├── config.py                     # 路径、重复次数与超时
+│   ├── worker.py                     # 在新进程中执行单种方法
+│   ├── simulation.py                 # 模拟输入和七组参数实验
+│   ├── realdata.py                   # 真实输入与位点分类统计
+│   ├── utils.py                      # 文件读写、哈希和统计汇总
+│   ├── adapters/                     # 第三方调用与结果标准化
+│   │   ├── blast.py
+│   │   ├── swoffinder.py
+│   │   └── normalize.py
+│   ├── plots/                        # 从最终 CSV 绘图
+│   │   ├── simulation.py
+│   │   └── realdata.py
+│   ├── data/                         # 冻结输入与数据来源
+│   │   ├── simulation/
+│   │   ├── real/
+│   │   └── published/              # 公布的绘图 CSV
+│   ├── results/<label>/              # 本地实验结果，不提交 Git
+│   │   ├── simulation.csv            # 模拟实验的唯一结果文件
+│   │   └── real.csv                  # 真实实验的唯一结果文件
+│   └── tools/                        # 本地 SWOffinder、BLAST，不提交 Git
+├── benchmark_figures/                # 公布的 benchmark 图
+│   ├── benchmark.png                 # 模拟实验图
+│   └── real_data_benchmark.png / .svg # 真实案例图
+├── tests/                           # 原有生成器及流程测试
+├── 版本更新说明_v1.7.0.md
+└── 版本更新说明_v1.8.0.md
+```
+
+树中合写的文件名表示同目录下的独立文件，省略了部分辅助文件和 `__init__.py`。`results/<label>/` 展示新运行的输出格式；现有 `baseline/` 还保留早期历史目录。`.venv/`、`__pycache__/` 和 `*.egg-info/` 是本地环境、缓存或安装生成信息，已加入 Git 忽略规则。
+
+Benchmark 每套实验只保存一个最终 CSV，绘图另行执行。CSV 位于 `Project13_alignment_benchmark/results/<label>/`，图片默认位于根目录 `benchmark_figures/`；第三方工具安装、实验设计及命令见[第 7 节](#7-alignment-benchmark)。
+
+</details>
 
 | 文件 | 职责 |
 |---|---|
