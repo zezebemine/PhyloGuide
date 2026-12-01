@@ -34,10 +34,16 @@ def portrait(species):
     gibbon = species == "nomascus_leucogenys"
     gorilla = species == "gorilla_gorilla"
     bonobo = species == "pan_paniscus"
-    for x in (3.6, 18.4):
-        oval(x, 10.5, 6.0 if chimp else 3.5, 6.3 if chimp else 4.5, face if human else fur)
-        if chimp:
-            oval(x, 10.5, 3.5, 4.0, face)
+    if orangutan or gorilla:
+        # The wider head covers ears at the default positions.
+        for x in (2.6, 19.4):
+            oval(x, 10.5, 4.0, 4.4, fur)
+            oval(x, 10.5, 2.2, 2.8, face)
+    else:
+        for x in (3.6, 18.4):
+            oval(x, 10.5, 6.0 if chimp else 3.5, 6.3 if chimp else 4.5, face if human else fur)
+            if chimp:
+                oval(x, 10.5, 3.5, 4.0, face)
     if human:
         oval(11, 11.0, 15.4, 18.3, face)
         curve([(3.8, 15.1), (2.7, 20.1), (8.4, 22.3), (12.6, 21.2),
