@@ -1,8 +1,8 @@
 # Project 13 数据生成、搜索、评分与 Alignment Benchmark
 
-项目包含四个模块：**generating 生成序列和元数据；searching 搜索所有允许的比对方案；scoring 计算 CFD、CTSI 和 F 并排名；benchmark 使用固定输入评估搜索算法的时间、内存和完整性。**
+项目包含四个模块：**generating 生成序列和元数据；searching 搜索所有允许的比对方案；scoring 计算 CFD、CTSI 和 F 并排名；benchmark 使用固定输入评估搜索算法的时间、内存和完整性。** `project13_ui` 在外部提供统一 Python API 和命令行入口。
 
-前三个模块组成设计流程，由 `run_project.py` 连接；benchmark 通过独立入口运行，比较穷举搜索、当前搜索算法、SWOffinder 和 BLAST，不运行评分或排名评估。
+前三个模块组成设计流程，由外部 `project13_ui` 连接；benchmark 通过独立入口运行，比较穷举搜索、当前搜索算法、SWOffinder 和 BLAST，不运行评分或排名评估。
 
 ## 项目结构
 
@@ -11,7 +11,10 @@
 ```text
 bmi3_ica_project13/
 ├── README.md                         # 项目说明、依赖与运行方式
-├── run_project.py                    # 连接 generating → searching → scoring
+├── project13_ui/                     # 统一 Python API 和命令行入口
+├── examples/                         # CLI 和 Python 用法示例
+│   ├── project13_cli_example.ps1
+│   └── project13_python_example.ipynb
 ├── Project13_generating/             # 数据生成
 │   ├── generator.py                  # DatasetGenerator 入口
 │   ├── cli.py                        # 生成器命令行
@@ -72,7 +75,7 @@ Benchmark 每套实验只保存一个最终 CSV，绘图另行执行。CSV 位�
 DatasetGenerator                          Project13_generating/
 生成外显子 FASTA、参考信息、树、物种分组与参数
     │
-    │ 文件交接；run_project.py 转成 genes + task
+    │ 文件交接；project13_ui 转成 genes + task
     │
     ▼
 CandidateSearcher                         Project13_searching/
@@ -92,19 +95,21 @@ GuideScorer                               Project13_scoring/
 Python 3.10 以上。生成、搜索和评分的主流程无第三方运行依赖；benchmark 的 Python 依赖和第三方工具见第 7 节。在仓库根目录执行完整流程：
 
 ```powershell
-python run_project.py --generate v0 --seed 13 --scope wanted --output-dir output
+python -m project13_ui generate --preset v0 --seed 13 --out generated_data
+python -m project13_ui run --dataset generated_data --scope wanted --out output
 ```
 
 已有生成数据时，从搜索开始：
 
 ```powershell
-python run_project.py --dataset output/dataset --scope wanted_near --output-dir output_near
+python -m project13_ui run --dataset generated_data --scope wanted_near --out output_near
 ```
 
 也可使用自备的搜索输入，将下列路径替换为实际文件：
 
 ```powershell
-python run_project.py --genes path/to/genes.json --task path/to/task.json --output-dir output
+python -m project13_ui search --fasta path/to/sequences.fasta --refs path/to/refs.tsv --task path/to/task.json --out search_output
+python -m project13_ui score --search-dir search_output --task path/to/task.json --out scoring_output
 ```
 
 `genes.json` 是参考序列记录列表，完整字段说明见 [搜索端说明](Project13_searching/README.md)。`task.json` 指定 wanted / unwanted 物种，以及每个物种的目标基因 ID。
@@ -153,7 +158,7 @@ DatasetGenerator(preset="v0", seed=13).run("generated_data/v0")
 ```python
 from Project13_searching import CandidateSearcher
 from Project13_scoring import GuideScorer
-from run_project import load_generated_inputs
+from project13_ui.pipeline import load_generated_inputs
 
 genes, task = load_generated_inputs("generated_data/v0", scope="wanted")
 
@@ -173,13 +178,13 @@ result.species_scores   # 物种内汇总
 result.guides           # 按 F 排列的结果
 ```
 
-生成、搜索、评分三个模块均不导入另外两个模块。最外层 `run_project.py` 负责连接三个公开入口；benchmark 单独调用生成和搜索相关功能。目录名就是 Python 导入名，旧的 `project13.scoring` 路径已取消。
+生成、搜索、评分三个模块均不导入另外两个模块。最外层 `project13_ui` 负责连接三个公开入口；benchmark 单独调用生成和搜索相关功能。目录名就是 Python 导入名，旧的 `project13.scoring` 路径已取消。
 
 数据交接和生成器的其他功能见 [生成端说明](Project13_generating/README.md)。
 
 ## 3. 交接什么
 
-生成端输出 `sequences.fasta`、`refs.tsv`、`config.json` 等文件。根目录的 `load_generated_inputs()` 读取这些文件：每条外显子作为一个独立参考片段，覆盖片段的区间标为 exon/CDS；不会拼接外显子而制造人工接头。原始外显子序号和 CDS 累计偏移仍保留在 `refs.tsv`。
+生成端输出 `sequences.fasta`、`refs.tsv`、`config.json` 等文件。`project13_ui.pipeline.load_generated_inputs()` 读取这些文件：每条外显子作为一个独立参考片段，覆盖片段的区间标为 exon/CDS；不会拼接外显子而制造人工接头。原始外显子序号和 CDS 累计偏移仍保留在 `refs.tsv`。
 
 `--scope` 决定 wanted 物种；其余物种组成 unwanted。`wanted_near` 会把 wanted 与 near 都纳入目标范围；`single` 只选一个目标物种。两组所有物种的目标基因均使用配置中的 `target_gene`。原始 FASTA 和生成器参数不变。
 
@@ -254,7 +259,10 @@ Mismatch/PAM 数据和单 bulge 数据来源见 `Project13_scoring/data/cfd/` �
 | `Project13_generating/generator.py` | 生成器的类入口，调用原有生成算法 |
 | `Project13_generating/config.py`、`evolve.py`、`scenarios.py` | 原包的参数、演化与受控相似拷贝生成 |
 | `Project13_generating/refscan/` | 可选的参考扫描、规则标签和自检；搜索/评分不依赖它 |
-| `run_project.py` | 读取生成文件，连接三个模块 |
+| `project13_ui/api.py` | 对外提供 `generate`、`search`、`score`、`run` Python 方法 |
+| `project13_ui/cli.py` | 统一命令行包装层 |
+| `examples/project13_cli_example.ps1` | CLI 使用示例 |
+| `examples/project13_python_example.ipynb` | Python API 使用示例 notebook |
 | `Project13_searching/aligner.py` | 枚举全部允许的比对方案，生成错配、gap 和展示序列 |
 | `Project13_searching/search_output.py` | 整理交给评分的统一数据 |
 | `Project13_scoring/cfd.py`、`bulge.py` | 读系数表并计算单条方案的 CFD |

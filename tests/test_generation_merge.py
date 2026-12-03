@@ -5,7 +5,8 @@ import tempfile
 import unittest
 
 from Project13_generating import DatasetGenerator
-from run_project import load_generated_inputs, run_project
+from project13_ui import run
+from project13_ui.pipeline import load_generated_inputs
 
 
 class GenerationMergeTests(unittest.TestCase):
@@ -46,7 +47,7 @@ class GenerationMergeTests(unittest.TestCase):
     def test_generated_data_runs_through_search_and_scoring(self):
         genes, definition = load_generated_inputs(self.dataset)
         output = self.root / "run"
-        result = run_project(genes, definition, output)
+        result = run(self.dataset, output_dir=output)
         bundle = json.loads((output / "bundle.json").read_text(encoding="utf-8"))
         self.assertEqual(len(result.guides), len(bundle["guides"]))
         self.assertGreater(len(result.guides), 0)

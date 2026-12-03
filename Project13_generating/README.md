@@ -34,16 +34,17 @@ info = DatasetGenerator("v0", seed=13).run("generated_data/v0")
 ## 接到搜索和评分
 
 ```powershell
-python run_project.py --dataset generated_data/v0 --scope wanted --output-dir output
+python -m project13_ui run --dataset generated_data/v0 --scope wanted --out output
 ```
 
 也可以一次完成三部分：
 
 ```powershell
-python run_project.py --generate v0 --seed 13 --scope wanted --output-dir output
+python -m project13_ui generate --preset v0 --seed 13 --out generated_data/v0
+python -m project13_ui run --dataset generated_data/v0 --scope wanted --out output
 ```
 
-转换只发生在仓库根目录的 `load_generated_inputs()`：
+转换只发生在 `project13_ui.pipeline.load_generated_inputs()`：
 
 1. FASTA 外显子记录转换为搜索需要的 `genes` 字典列表，各片段不拼接。
 2. 参考片段本身是编码外显子，因此 `[0, sequence_length)` 作为 exon/CDS。
