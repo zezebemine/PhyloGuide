@@ -1,0 +1,58 @@
+{
+  "experiment": "CRISPOR retrospective off-target detection, experiment 1 only",
+  "article": {
+    "title": "Evaluation of off-target and on-target scoring algorithms and integration into the guide RNA selection tool CRISPOR",
+    "doi": "10.1186/s13059-016-1012-2"
+  },
+  "cfd_coefficients": {
+    "doi": "10.1038/nbt.3437",
+    "location": "Project13_scoring/data/cfd/manifest.json"
+  },
+  "source": {
+    "doi": "10.1186/s13059-016-1012-2",
+    "url": "https://raw.githubusercontent.com/microsoft/Elevation/88b45e2e2cdbf9970684a290f5bf3edb1b29a53e/CRISPR/data/offtarget/Haeussler/fig2-crisporData_withReadFraction.tab",
+    "github_blob_sha": "c0f8f319e1bc842cdf7979fdcb28f6ef9583eb21",
+    "label": "Source wasValidated and readFraction; source cfdScore is used only for numerical parity checks",
+    "scope": "Retrospective source candidate universe; no claim of new independent testing or replication of all paper filters",
+    "retrieved_date": "2026-11-29",
+    "bytes": 1742408,
+    "sha256": "8c5415e7e5dc444227091c3475c2d8d17bb9356705ef4c2338c8cc5fd30d991d"
+  },
+  "projection": {
+    "row_order": "Original source order, all 26052 rows; no filtering or deduplication",
+    "guide_id": "First comma-separated sequence in otSeq, 20 nt spacer plus original 3 nt PAM",
+    "target_seq": "Second comma-separated sequence in otSeq, oriented 20 nt protospacer plus 3 nt PAM",
+    "detected": "Original wasValidated label (1 detected, 0 not detected)",
+    "published_cfd": "Original cfdScore, retained only for numerical parity checks",
+    "cfd": "Recomputed with production Project13_scoring; stored for plotting and ignored as input during run",
+    "mismatches": "Substitution count of the known gap-free 20 nt pair; recomputed during run",
+    "omitted": "readFraction is unused by the detection experiment; no duplicate raw download is bundled"
+  },
+  "published_run": {
+    "production_revision": "d78831765d81d804f97067803c5c2a62a066b085",
+    "bootstrap_repeats": 1000,
+    "bootstrap_seed": 13,
+    "resampling_unit": "Whole 20 nt spacer, preserving its sites and paired predictions",
+    "rows": 26052,
+    "detected": 154,
+    "assay_templates": 27,
+    "unique_spacers": 26,
+    "max_published_cfd_difference": 5.000444502911705e-13,
+    "numpy_version": "2.3.5"
+  },
+  "published_files": {
+    "detection.csv": {
+      "bytes": 2230016,
+      "sha256": "99bf9be684839ac54af2ac3fbd349adf6886c89cfad0a566f9578f433e23e139"
+    },
+    "metrics.csv": {
+      "bytes": 1867,
+      "sha256": "b3cc6c4217f818a4c711dd29b9adc9428d4bd468303cd1dca2084826de7a1542"
+    }
+  },
+  "limits": [
+    "Retrospective source candidate universe; not a new independent wet-lab test or a reproduction of all article filters.",
+    "No new genome search, no bulges, no model fitting, no CTSI/F validation.",
+    "Non-detected source labels do not prove universal biological inactivity."
+  ]
+}

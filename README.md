@@ -4,7 +4,7 @@
 
 给定参考 DNA、目标物种与基因，找出候选 gRNA 在哪些位置匹配，再根据目标覆盖和非目标匹配风险对候选排序。
 
-[快速开始](#1-直接运行) · [算法流程](#算法流程) · [真实案例](#真实案例) · [Benchmark 与复现](#7-alignment-benchmark)
+[快速开始](#1-直接运行) · [算法流程](#算法流程) · [真实案例](#真实案例) · [Alignment benchmark](#7-alignment-benchmark) · [Scoring benchmark](#8-scoring-benchmark)
 
 ## 真实案例
 
@@ -254,9 +254,17 @@ bmi3_ica_project13/
 │   │   ├── simulation.csv            # 模拟实验的唯一结果文件
 │   │   └── real.csv                  # 真实实验的唯一结果文件
 │   └── tools/                        # 本地 SWOffinder、BLAST，不提交 Git
+├── Project13_scoring_benchmark/      # 评分实验一：真实脱靶检测
+│   ├── __main__.py                   # run / plot 命令行入口
+│   ├── benchmark.py、metrics.py      # 调用生产 CFD、AUROC/AP 和组 bootstrap
+│   ├── plot.py                       # 从位点 CSV 重绘 ROC/PR
+│   ├── data/published/               # 必要序列、实验标签、评分与指标
+│   ├── data/sources.json             # 原始来源、字段映射和 SHA256
+│   └── results/<label>/              # 本地复算结果，不提交 Git
 ├── benchmark_figures/                # 公布的 benchmark 图
 │   ├── benchmark.png                 # 模拟实验图
-│   └── real_data_benchmark.png / .svg # 真实案例图
+│   ├── real_data_benchmark.png / .svg # 真实案例图
+│   └── scoring_benchmark1.png / .svg  # CFD 脱靶检测 ROC/PR
 ├── tests/                           # 原有生成器及流程测试
 ├── 版本更新说明_v1.7.0.md
 └── 版本更新说明_v1.8.0.md
@@ -264,7 +272,7 @@ bmi3_ica_project13/
 
 树中合写的文件名表示同目录下的独立文件，省略了部分辅助文件和 `__init__.py`。`results/<label>/` 展示新运行的输出格式；现有 `baseline/` 还保留早期历史目录。`.venv/`、`__pycache__/` 和 `*.egg-info/` 是本地环境、缓存或安装生成信息，已加入 Git 忽略规则。
 
-Benchmark 每套实验只保存一个最终 CSV，绘图另行执行。CSV 位于 `Project13_alignment_benchmark/results/<label>/`，图片默认位于根目录 `benchmark_figures/`；第三方工具安装、实验设计及命令见[第 7 节](#7-alignment-benchmark)。
+Alignment benchmark 每套实验只保存一个最终 CSV，绘图另行执行。CSV 位于 `Project13_alignment_benchmark/results/<label>/`，图片默认位于根目录 `benchmark_figures/`；第三方工具安装、实验设计及命令见[第 7 节](#7-alignment-benchmark)。评分实验一的文件与运行方式见[第 8 节](#8-scoring-benchmark)。
 
 </details>
 
@@ -539,3 +547,64 @@ Ensembl release 116 的六种类人猿：黑猩猩、倭黑猩猩、人、大猩
 亲缘关系的论文依据：Perelman P, Johnson WE, Roos C, et al. (2011). **A Molecular Phylogeny of Living Primates.** *PLoS Genetics*, 7(3): e1001342. [doi:10.1371/journal.pgen.1001342](https://doi.org/10.1371/journal.pgen.1001342)。参见 Figure 2 和 Results 的 Hominoidea 小节：人类与 Pan 为姐妹支，Gorilla 位于该支之外，Pongo 为 Homininae 的姐妹支；Pan 的两个研究物种组成一支。本文用于支持拓扑，图的直接数据源仍是 Ensembl，不能把数据库原树误称为该论文的原树。
 
 图仅展示物种亲缘拓扑；绘制的水平线长度不表示遗传距离或分歧时间。物种树也不意味着 HBB/HBD/HPRT1 的各个基因树或每一个局部片段都具有完全相同的历史。
+
+## 8. Scoring benchmark
+
+本节只包含**实验一：CFD 能否把检测到的脱靶排在前面？** 使用 CRISPOR 作者提供的 26,052 对 guide–target 记录，其中 154 条检测阳性，包含 27 个 assay 模板、26 条不同的 20 nt spacer。直接对已给定配对做无 gap 的逐位比较，调用当前 `Project13_scoring` 计算 CFD；不重新搜索基因组，不拟合新模型。实验二、三及探索性结果不在本模块中。
+
+![CFD 与错配数基线在三种候选范围下的 ROC 和 precision–recall 曲线](benchmark_figures/scoring_benchmark1.png)
+
+[SVG 矢量图](benchmark_figures/scoring_benchmark1.svg)。上排为 ROC，下排为 precision–recall；三列分别为全部作者候选、仅 NGG、NGG 且替换数 ≤3。灰色虚线分别表示随机排序的 ROC 和对应候选集的阳性比例。
+
+| 候选范围 | 候选 / 检测阳性 | CFD AUROC | 错配数 AUROC | CFD AP | 错配数 AP |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| 全部作者候选，NGG/NAG/NGA | 26,052 / 154 | 0.916 | 0.833 | 0.118 | 0.107 |
+| 仅 NGG | 8,550 / 136 | 0.840 | 0.816 | 0.130 | 0.190 |
+| NGG 且替换数 ≤3 | 886 / 96 | 0.776 | 0.653 | 0.317 | 0.263 |
+
+AUROC 和 AP 越高，表示对这些检测标签的排序越好。AP 采用非插值定义，不等于某一个阈值的 precision 或百分比准确率。基线分数为**负错配数**，因此更少错配排在前面；相同分数作为并列处理。保存的指标同时包含两种方法及其配对差值的 95% 区间：按完整 20 nt spacer 组重采样 1,000 次，seed=13，不把同一 guide 的各个位点当成独立重复。
+
+### 最小公开文件
+
+下列 `data/`、`results/` 路径均相对于 `Project13_scoring_benchmark/`。只保存一份必要的序列和实验标签，避免再放一份重复的原始下载。重新运行所需的输入全部在公布的 CSV 中，运行时无需联网。
+
+| 文件 | 用途 |
+| :--- | :--- |
+| `data/published/detection.csv` | 26,052 行，保留 `guide_id`、`target_seq`、`detected`、`published_cfd`、`cfd`、`mismatches`。`guide_id` 为原作者 20 nt spacer + 3 nt PAM；`target_seq` 同样为 20+3 nt。重新运行时根据序列重算 CFD 和错配数，不把已保存的分数当答案 |
+| `data/published/metrics.csv` | 三种范围 × 两种指标 × 两种方法及其差值，共 18 行；保留区间、样本数、阳性数和 spacer 组数 |
+| `data/sources.json` | 原始下载链接、固定作者仓库版本、原始文件及公开 CSV 的 SHA256、字段映射、既有计算版本与设置 |
+| `benchmark.py`、`metrics.py`、`plot.py`、`__main__.py` | 重新评分、计算统计量和重绘结果的必要代码 |
+| `../benchmark_figures/scoring_benchmark1.png`、`.svg` | 可直接查看的结果图 |
+
+`published_cfd` 只用于与作者数值对照，不参与预测或排序。当前实现与作者公布数值的最大绝对差约为 **5×10⁻¹³**，这是计算一致性检查；AUROC/AP 则评价与实验检测标签的关系。
+
+### 安装、复算与重绘
+
+使用已有项目 Python 环境即可。新增环境需要 NumPy；绘图另需 Matplotlib，与 alignment benchmark 的依赖重合，不需要 Excel、SciPy 或第三方搜索工具。所有命令从项目根目录执行：
+
+```bash
+python -m pip install "numpy>=2,<3" "matplotlib>=3.9,<4"
+
+# 用已公布的位点 CSV 重绘，不重新评分或进行 bootstrap
+python -m Project13_scoring_benchmark plot
+
+# 用当前生产 CFD 重新评分并计算置信区间，输出到本地 results/rerun/
+python -m Project13_scoring_benchmark run --label rerun
+
+# 根据新运行的位点表绘图，不覆盖公布图
+python -m Project13_scoring_benchmark plot --results Project13_scoring_benchmark/results/rerun/detection.csv --image Project13_scoring_benchmark/results/rerun/detection.png
+
+# 如需 SVG，使用同样的命令并把 --image 后缀改为 .svg
+python -m unittest discover -s tests -p test_scoring_benchmark.py -v
+```
+
+`run` 默认 `--bootstrap 1000 --seed 13`，保存 `detection.csv`、`metrics.csv` 和记录输入/生产源码哈希的 `audit.json`。`--data` 可指定相同格式的其他输入表。再次使用同一个 `--label` 会覆盖该本地结果目录中的同名文件；新实验应使用新 label。生成的 `results/` 与缓存不提交 Git。
+
+### 结论边界与来源
+
+CFD 在全部候选和 NGG 且替换数 ≤3 的子集中提供一定的检测排序证据，效果随候选范围变化。仅 NGG 时 CFD 的 AP **低于**错配数基线，因此不能声称所有指标都优于简单基线。全部候选阳性率仅 0.59%，高 AUROC 与低 AP 可以同时出现；跨候选范围比较 AP 时还受到阳性比例变化影响。
+
+这是既有实验数据的回顾性检验，不是新的湿实验，也不声称与 CFD 建模数据完全独立或严格复现原论文全部筛选条件。未检测到不等于任何条件下都不会切割。它不验证 bulge 扩展、切割强弱、完整 CTSI/F 排名或 `s0/i0` 的生物学最优值。代码和说明有 AI 协助，公布数字来自实际计算。
+
+- Haeussler et al. (2016), *Evaluation of off-target and on-target scoring algorithms and integration into the guide RNA selection tool CRISPOR*. [doi:10.1186/s13059-016-1012-2](https://doi.org/10.1186/s13059-016-1012-2)。原始候选表来自固定版本的 [Microsoft/Elevation 作者仓库](https://github.com/microsoft/Elevation/blob/88b45e2e2cdbf9970684a290f5bf3edb1b29a53e/CRISPR/data/offtarget/Haeussler/fig2-crisporData_withReadFraction.tab)。
+- Doench et al. (2016), *Optimized sgRNA design to maximize activity and minimize off-target effects of CRISPR-Cas9*. [doi:10.1038/nbt.3437](https://doi.org/10.1038/nbt.3437)。项目使用的 CFD 错配/PAM 系数及其来源已在 `Project13_scoring/data/cfd/manifest.json` 中保存，此处不重复复制系数表。
