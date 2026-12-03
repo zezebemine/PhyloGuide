@@ -4,7 +4,10 @@ import csv
 from pathlib import Path
 
 from .aligner import find_candidate_matches
-from .candidate_builder import build_index_and_candidates, get_context_extension
+from .candidate_builder import (
+    build_pam_20nt_index_and_candidates,
+    get_context_extension,
+)
 from .search_output import flatten_hits, format_reference, format_search_meta
 
 
@@ -92,7 +95,7 @@ def iter_fasta_references(fasta_path, references_path):
 
 
 class CandidateSearcher:
-    """Build a PAM index, search candidates, and format the results."""
+    """Build the 20-nt PAM index, search candidates, and format results."""
 
     def __init__(
         self,
@@ -118,14 +121,23 @@ class CandidateSearcher:
             "max_total_bulge_nt": max_total_bulge_nt,
         }
         self.use_seed_filter = use_seed_filter
-        self.index = None
+        self.pam_20nt_index = None
         self.candidates = None
         self.references = None
         self.raw_results = None
         self.results = None
 
+    @property
+    def index(self):
+        """Compatibility alias for the 20-nt PAM index."""
+        return self.pam_20nt_index
+
+    @index.setter
+    def index(self, value):
+        self.pam_20nt_index = value
+
     def build(self, genes, wanted_species, target_genes_by_species):
-        """Build the PAM index while consuming one reference at a time."""
+        """Build the 20-nt PAM index while consuming one reference at a time."""
         references = []
 
         def iter_references():
@@ -133,19 +145,19 @@ class CandidateSearcher:
                 references.append(format_reference(gene, number))
                 yield gene
 
-        self.index = None
+        self.pam_20nt_index = None
         self.candidates = None
         self.references = None
         self.raw_results = None
         self.results = None
-        self.index, self.candidates = build_index_and_candidates(
+        self.pam_20nt_index, self.candidates = build_pam_20nt_index_and_candidates(
             iter_references(),
             wanted_species,
             target_genes_by_species,
             **self.search_parameters,
         )
         self.references = references
-        return self.index, self.candidates
+        return self.pam_20nt_index, self.candidates
 
     def build_from_files(
         self,
@@ -154,17 +166,17 @@ class CandidateSearcher:
         wanted_species,
         target_genes_by_species,
     ):
-        """Stream FASTA records into the PAM index."""
+        """Stream FASTA records into the 20-nt PAM index."""
         genes = iter_fasta_references(fasta_path, references_path)
         return self.build(genes, wanted_species, target_genes_by_species)
 
     def search(self):
         """Search all built candidates and return a scoring-oriented bundle."""
-        if self.index is None or self.candidates is None:
+        if self.pam_20nt_index is None or self.candidates is None:
             raise RuntimeError("build() must be called before search().")
 
         self.raw_results = find_candidate_matches(
-            self.index,
+            self.pam_20nt_index,
             self.candidates,
             **self.search_parameters,
             use_seed_filter=self.use_seed_filter,
@@ -182,7 +194,7 @@ class CandidateSearcher:
         return self.results
 
     def run(self, genes, wanted_species, target_genes_by_species):
-        """Build the index and immediately search all generated candidates."""
+        """Build the 20-nt PAM index and immediately search all generated candidates."""
         self.build(
             genes=genes,
             wanted_species=wanted_species,
@@ -197,7 +209,7 @@ class CandidateSearcher:
         wanted_species,
         target_genes_by_species,
     ):
-        """Stream input files, build the index, and search candidates."""
+        """Stream input files, build the 20-nt PAM index, and search candidates."""
         self.build_from_files(
             fasta_path=fasta_path,
             references_path=references_path,

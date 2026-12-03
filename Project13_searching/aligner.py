@@ -3,14 +3,14 @@
 from .candidate_builder import annotate_region, get_context_extension
 
 
-def iter_site_locations(index):
+def iter_site_locations(pam_20nt_index):
     """Yield ``(sequence_key, occurrence_number)`` for every indexed site."""
-    for sequence_key, occurrences in index.items():
+    for sequence_key, occurrences in pam_20nt_index.items():
         for number in range(len(occurrences)):
             yield sequence_key, number
 
 
-def get_seed_regions(max_edit_distance):
+def get_short_segment_regions(max_edit_distance):
     """Split a 20 nt guide into k + 1 regions for an edit limit of k."""
     if max_edit_distance >= 20:
         return []
@@ -18,12 +18,12 @@ def get_seed_regions(max_edit_distance):
     return [(number * 20 // part_count, (number + 1) * 20 // part_count) for number in range(part_count)]
 
 
-def build_seed_index(index, regions, rna_limit, dna_limit):
-    """Map positioned seed strings to locations in the main sequence index."""
-    seed_index = {}
-    for location in iter_site_locations(index):
+def build_short_segment_index(pam_20nt_index, regions, rna_limit, dna_limit):
+    """Build the short segment index with locations in the 20-nt PAM index."""
+    short_segment_index = {}
+    for location in iter_site_locations(pam_20nt_index):
         sequence_key, number = location
-        context = index[sequence_key][number]["context_sequence"]
+        context = pam_20nt_index[sequence_key][number]["context_sequence"]
         for part_number, (guide_start, guide_end) in enumerate(regions):
             length = guide_end - guide_start
             baseline = len(context) - 20 + guide_start
@@ -31,16 +31,16 @@ def build_seed_index(index, regions, rna_limit, dna_limit):
             last = min(len(context) - length, baseline + rna_limit)
             for start in range(first, last + 1):
                 key = (part_number, context[start : start + length])
-                seed_index.setdefault(key, set()).add(location)
-    return seed_index
+                short_segment_index.setdefault(key, set()).add(location)
+    return short_segment_index
 
 
-def find_seed_candidates(guide_seq, regions, seed_index):
-    """Yield each indexed site found through one or more guide seeds once."""
+def find_short_segment_candidates(guide_seq, regions, short_segment_index):
+    """Yield each site found through the short segment index once."""
     previous_groups = []
     for part_number, (start, end) in enumerate(regions):
         key = (part_number, guide_seq[start:end])
-        group = seed_index.get(key, ())
+        group = short_segment_index.get(key, ())
         for location in sorted(group):
             if not any(location in previous_group for previous_group in previous_groups):
                 yield location
@@ -218,7 +218,7 @@ def annotate_target_region(reference, start, end, pam_start, pam_end):
 
 
 def find_candidate_matches(
-    index,
+    pam_20nt_index,
     candidates,
     *,
     max_edit_distance=3,
@@ -227,7 +227,7 @@ def find_candidate_matches(
     max_total_bulge_nt=1,
     use_seed_filter=True,
 ):
-    """Search every candidate against the current string-keyed PAM index."""
+    """Search every candidate against the string-keyed 20-nt PAM index."""
     extension = get_context_extension(
         max_edit_distance,
         max_rna_bulge_nt,
@@ -245,10 +245,12 @@ def find_candidate_matches(
     }
     # candidates = list(candidates)
     rna_limit = min(max_rna_bulge_nt, max_total_bulge_nt, max_edit_distance)
-    regions = get_seed_regions(max_edit_distance)
-    seed_index = {}
+    regions = get_short_segment_regions(max_edit_distance)
+    short_segment_index = {}
     if use_seed_filter and regions and max_edit_distance > 0:
-        seed_index = build_seed_index(index, regions, rna_limit, extension)
+        short_segment_index = build_short_segment_index(
+            pam_20nt_index, regions, rna_limit, extension
+        )
 
     hits = []
     for candidate in candidates:
@@ -259,14 +261,15 @@ def find_candidate_matches(
             )
 
         if max_edit_distance == 0:
-            locations = ((guide, number) for number in range(len(index.get(guide, ()))))
+            occurrences = pam_20nt_index.get(guide, ())
+            locations = ((guide, number) for number in range(len(occurrences)))
         elif use_seed_filter and regions:
-            locations = find_seed_candidates(guide, regions, seed_index)
+            locations = find_short_segment_candidates(guide, regions, short_segment_index)
         else:
-            locations = iter_site_locations(index)
+            locations = iter_site_locations(pam_20nt_index)
 
         for sequence_key, number in locations:
-            site = index[sequence_key][number]
+            site = pam_20nt_index[sequence_key][number]
             reference = site["reference_info"]
             reference_id = reference["reference_id"]
             context = site["context_sequence"]

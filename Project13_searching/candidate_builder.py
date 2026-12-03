@@ -336,7 +336,7 @@ def _prepare_target_scope(wanted_species, target_genes_by_species):
     return wanted, target_genes
 
 
-def build_index_and_candidates(
+def build_pam_20nt_index_and_candidates(
     genes,
     wanted_species,
     target_genes_by_species,
@@ -346,7 +346,7 @@ def build_index_and_candidates(
     max_total_bulge_nt=1,
 ):
     """
-    Build the complete PAM index and unique target-guide candidates together.
+    Build the 20-nt PAM index and unique target-guide candidates together.
 
     example input:
         genes = [
@@ -384,7 +384,7 @@ def build_index_and_candidates(
     )
     wanted, target_genes = _prepare_target_scope(wanted_species, target_genes_by_species)
 
-    index = {}
+    pam_20nt_index = {}
     candidate_sequences = set()
     for reference in iter_prepared_references(genes):
         species = reference["species"]
@@ -411,7 +411,7 @@ def build_index_and_candidates(
             site["gene"] = gene
             site["reference_id"] = reference["reference_id"]
             site["reference_info"] = reference_info
-            index.setdefault(sequence_key, []).append(site)
+            pam_20nt_index.setdefault(sequence_key, []).append(site)
 
             if species in wanted and gene in target_genes[species]:
                 candidate_sequences.add(sequence_key)
@@ -423,4 +423,4 @@ def build_index_and_candidates(
         }
         for number, seq in enumerate(sorted(candidate_sequences), 1)
     ]
-    return index, candidates
+    return pam_20nt_index, candidates

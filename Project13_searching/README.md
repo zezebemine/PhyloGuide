@@ -47,7 +47,7 @@ results = searcher.run_from_files(
 )
 ```
 
-文件模式每次只准备并扫描一条 FASTA record。PAM index、candidate 集合和轻量
+文件模式每次只准备并扫描一条 FASTA record。20-nt PAM index、candidate 集合和轻量
 reference metadata 仍保存在内存中。
 
 ## 1. 搜索参数
@@ -58,7 +58,7 @@ reference metadata 仍保存在内存中。
 | `max_rna_bulge_nt` | `1` | 非负整数 | guide 一侧允许的未配对碱基数上限 |
 | `max_dna_bulge_nt` | `1` | 非负整数 | target DNA 一侧允许的未配对碱基数上限 |
 | `max_total_bulge_nt` | `1` | 非负整数 | 两类 bulge 的合计上限 |
-| `use_seed_filter` | `True` | `bool` | 是否先使用 seed index 筛选候选位点 |
+| `use_seed_filter` | `True` | `bool` | 是否先使用 short segment index 筛选候选位点 |
 
 默认情况下允许：
 
@@ -248,10 +248,12 @@ index, candidates = searcher.build(...)
 
 此外：
 
-- `searcher.index`：主 PAM 索引；
+- `searcher.pam_20nt_index` 是 **20-nt PAM index**，以完整的 20 nt 为键。`searcher.index` 仍可作为兼容别名。
 - `searcher.candidates`：生成的候选；
 - `searcher.raw_results`：格式化前按 PAM 位点组织的内部结果；
 - `searcher.results`：最终返回结果。
+
+**short segment index** 在近似搜索时按需构建。它以片段编号和短序列为键，返回位点在 20-nt PAM index 中的位置。
 
 ### 4.1 `guides`
 
