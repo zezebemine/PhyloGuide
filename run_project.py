@@ -62,6 +62,8 @@ def main():
     parser.add_argument("--seed", type=int, default=13)
     parser.add_argument("--scope", default="wanted", help="Dataset scope: wanted / wanted_near / single")
     parser.add_argument("--search-config", help="Optional CandidateSearcher settings as JSON")
+    parser.add_argument("--s0", type=float, default=1, help="S penalty scale (positive, default: 1)")
+    parser.add_argument("--i0", type=float, default=1, help="I penalty scale (positive, default: 1)")
     parser.add_argument("--output-dir", required=True)
     args = parser.parse_args()
     if args.genes:
@@ -75,7 +77,8 @@ def main():
             task = read_json(args.task)
     result = run_project(
         genes, task, args.output_dir,
-        read_json(args.search_config) if args.search_config else None)
+        search_config=read_json(args.search_config) if args.search_config else None,
+        scoring_config={"s0": args.s0, "i0": args.i0})
     print(f"{result.run['status']}: {len(result.guides)} guides; {args.output_dir}")
 
 

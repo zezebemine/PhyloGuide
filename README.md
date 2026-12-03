@@ -52,6 +52,16 @@ python run_project.py --genes path/to/genes.json --task path/to/task.json --outp
 
 `genes.json` 是参考序列记录列表，完整字段说明见 [搜索端说明](Project13_searching/README.md)。`task.json` 指定 wanted / unwanted 物种，以及每个物种的目标基因 ID。
 
+### 运行时设置评分参数
+
+运行时可直接指定评分参数，无需配置文件：
+
+```powershell
+python run_project.py --genes path/to/genes.json --task path/to/task.json --s0 2 --i0 0.5 --output-dir output
+```
+
+`--s0` 和 `--i0` 均默认为 `1`，应使用正数，也可搭配 `--generate` 或 `--dataset`。两者对本次所有候选统一生效，只改变 F 和排名，不改变 CFD 或 CTSI；数值越大，对相应 S 或 I 风险的惩罚越弱。实际使用值会写入 `scoring/scoring_run.json` 和 `scoring/ranked_guides.tsv`。
+
 ### 输出文件
 
 ```text
