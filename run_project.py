@@ -4,30 +4,24 @@ import json
 from pathlib import Path
 
 from Project13_generating import DatasetGenerator
-from Project13_generating.io import read_fasta, read_table
+from Project13_generating.io import read_table
 from Project13_searching import CandidateSearcher
+from Project13_searching.candidate_searcher import iter_fasta_references
 from Project13_scoring import GuideScorer
 from Project13_scoring.io import read_json
 
 
-def load_generated_inputs(dataset_dir, scope="wanted"):
+def load_generated_inputs(dataset_dir, scope="wanted", stream=False):
     """Convert exon FASTA records and a selected species scope into search inputs."""
     root = Path(dataset_dir)
     config = read_json(root / "config.json")
-    refs = {row["reference_id"]: row for row in read_table(root / "refs.tsv")}
-    genes = []
-    for exon in read_fasta(root / "sequences.fasta"):
-        ref_id = f"{exon.taxon}_{exon.gene}_e{exon.index}"
-        genes.append({
-            "reference_id": ref_id, "species": exon.taxon, "gene": exon.gene,
-            "orthogroup_id": exon.gene, "sequence": exon.sequence,
-            "assembly_or_source": refs[ref_id]["assembly_or_source"],
-            "coordinate_system": "reference_fragment", "annotation_complete": True,
-            "transcripts": [{"transcript_id": ref_id, "strand": "+",
-                             "exons": [(0, len(exon.sequence))],
-                             "cds": [(0, len(exon.sequence))]}],
-        })
-    taxa = sorted({gene["species"] for gene in genes})
+    reference_rows = read_table(root / "refs.tsv")
+    genes = iter_fasta_references(
+        root / "sequences.fasta", root / "refs.tsv"
+    )
+    if not stream:
+        genes = list(genes)
+    taxa = sorted({row["species_id"] for row in reference_rows})
     wanted = config["scopes"][scope]
     task = {
         "wanted_species": wanted,
@@ -38,15 +32,30 @@ def load_generated_inputs(dataset_dir, scope="wanted"):
     return genes, task
 
 
+def record_genes(genes, path):
+    """Write a JSON array while yielding each reference to the searcher."""
+    with Path(path).open("w", encoding="utf-8") as handle:
+        handle.write("[\n")
+        for number, gene in enumerate(genes):
+            if number:
+                handle.write(",\n")
+            json.dump(gene, handle, ensure_ascii=False, indent=2)
+            yield gene
+        handle.write("\n]\n")
+
+
 def run_project(genes, task, output_dir, search_config=None, scoring_config=None):
     root = Path(output_dir)
     root.mkdir(parents=True, exist_ok=True)
-    for name, value in (("genes", genes), ("task", task)):
-        (root / f"{name}.json").write_text(
-            json.dumps(value, ensure_ascii=False, indent=2), encoding="utf-8")
+    (root / "task.json").write_text(
+        json.dumps(task, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     searcher = CandidateSearcher(**(search_config or {}))
     bundle = searcher.run(
-        genes, task["wanted_species"], task["target_gene_ids_by_species"])
+        record_genes(genes, root / "genes.json"),
+        task["wanted_species"],
+        task["target_gene_ids_by_species"],
+    )
     (root / "bundle.json").write_text(
         json.dumps(bundle, ensure_ascii=False, indent=2), encoding="utf-8")
     return GuideScorer(scoring_config).run(bundle, task, output_dir=root / "scoring")
@@ -72,7 +81,7 @@ def main():
         dataset = Path(args.dataset) if args.dataset else Path(args.output_dir) / "dataset"
         if args.generate:
             DatasetGenerator(args.generate, args.seed).run(dataset)
-        genes, task = load_generated_inputs(dataset, args.scope)
+        genes, task = load_generated_inputs(dataset, args.scope, stream=True)
         if args.task:
             task = read_json(args.task)
     result = run_project(

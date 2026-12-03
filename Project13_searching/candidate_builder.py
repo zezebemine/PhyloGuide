@@ -303,23 +303,23 @@ def find_pam_sites(
         cc_position = sequence.find("CC", cc_position + 1)
 
 
-def prepare_references(genes):
-    """Copy reference records and prepare their transcript annotations once."""
-    references = {}
+def iter_prepared_references(genes):
+    """Prepare and yield one reference at a time."""
+    seen_ids = set()
     for number, gene in enumerate(genes, 1):
         reference_id = gene.get("reference_id", f"ref_{number}")
         if not isinstance(reference_id, str) or not reference_id.strip():
             raise ValueError("reference_id should be a non-empty string.")
-        if reference_id in references:
+        if reference_id in seen_ids:
             raise ValueError("reference_id should be unique.")
+        seen_ids.add(reference_id)
 
         reference = dict(gene)
         reference["reference_id"] = reference_id
         reference["prepared_transcripts"] = prepare_transcript_annotations(
             gene.get("transcripts"), len(gene["sequence"])
         )
-        references[reference_id] = reference
-    return references
+        yield reference
 
 
 def _prepare_target_scope(wanted_species, target_genes_by_species):
@@ -386,9 +386,7 @@ def build_index_and_candidates(
 
     index = {}
     candidate_sequences = set()
-    references = prepare_references(genes)
-
-    for reference in references.values():
+    for reference in iter_prepared_references(genes):
         species = reference["species"]
         gene = reference["gene"]
         reference_info = {
