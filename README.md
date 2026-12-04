@@ -24,7 +24,7 @@ PhyloGuide identifies and ranks candidate SpCas9 guide RNAs (gRNAs) targeting a 
 
 ![Real-data six-hominoid benchmark comparing PhyloGuide indexed search, independent exhaustive enumeration, SWOffinder, and BLAST+](benchmark_figures/real_data_benchmark.png)
 
-*Panels A–B show the hominoid phylogeny and 18 searched loci (target Pan HBB highlighted in orange). Panels C–E compare total batch runtime, peak process-tree RSS, and PAM-site recall across three fresh-process repeats ([SVG](benchmark_figures/real_data_benchmark.svg), [full protocol](Project13_benchmark_alignment/README.md)).*
+*Panels A–B show the hominoid phylogeny and 18 searched loci (target Pan HBB highlighted in orange). Panels C–E compare total batch runtime, peak process-tree RSS, and PAM-site recall across three fresh-process repeats ([SVG](benchmark_figures/real_data_benchmark.svg), [benchmark reproduction](#benchmarks)).*
 
 ---
 
@@ -34,8 +34,8 @@ PhyloGuide connects three decoupled modules under a unified CLI and Python API (
 
 | Stage | Module | Role |
 | :--- | :--- | :--- |
-| 1. Data Generation | [`Project13_generating`](Project13_generating/README.md) | Simulates exon/intron gene families along a balanced phylogenetic tree with controlled conservation, in-frame exonic indels, and PAM-distal off-target copies; also imports custom FASTA/tree datasets. |
-| 2. Indexed Alignment | [`Project13_searching`](Project13_searching/README.md) | Scans both strands for canonical `NGG` PAM motifs into a **20-nt PAM index**, filters candidates via a pigeonhole **short-segment index**, and enumerates all valid mismatch and RNA/DNA bulge alignments via bounded depth-first search. |
+| 1. Data Generation | [`Project13_generating`](Project13_generating/) | Simulates exon/intron gene families along a balanced phylogenetic tree with controlled conservation, in-frame exonic indels, and PAM-distal off-target copies; also imports custom FASTA/tree datasets. |
+| 2. Indexed Alignment | [`Project13_searching`](Project13_searching/) | Scans both strands for canonical `NGG` PAM motifs into a **20-nt PAM index**, filters candidates via a pigeonhole **short-segment index**, and enumerates all valid mismatch and RNA/DNA bulge alignments via bounded depth-first search. |
 | 3. Scope Scoring & Visualization | `Project13_scoring` + `PhyloGuide/coverage.py` | Scores alignments with site-level CFD (Doench et al., 2016) including single-bulge lookup, retains the highest score per physical PAM site, ranks guides via a composite phylogenetic specificity score (`C`, `T`, `S`, `I`, and `F`), and exports an offline interactive species-tree coverage viewer. |
 
 The three core modules do not import one another and require **only the Python 3.10+ standard library**.
@@ -171,7 +171,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-benchmark.txt
 ```
 
-- **Alignment Benchmark** ([full documentation](Project13_benchmark_alignment/README.md) · [simulation figure](benchmark_figures/benchmark.png)):
+- **Alignment Benchmark** ([simulation figure](benchmark_figures/benchmark.png)):
   - Recovers **100%** of exhaustive PAM sites across all 24 simulated parameter levels (0.14–3.4 s) and all 788 sites / 5,264 alignments in the six-hominoid real dataset (**1.37 s** vs **127.22 s** independent exhaustive; **92.8×** speedup), compared with 82.5% recall for SWOffinder and 53.6% for BLAST+.
   - Reproduce or replot:
     ```bash
@@ -180,7 +180,7 @@ python3 -m venv .venv
     .venv/bin/python -m Project13_benchmark_alignment run --suite real --label my_run
     ```
 
-- **Scoring Benchmark** ([full documentation](Project13_benchmark_scoring/README.md) · [ROC/PR figure](benchmark_figures/scoring_benchmark1.png)):
+- **Scoring Benchmark** ([ROC/PR figure](benchmark_figures/scoring_benchmark1.png)):
   - **Experimental CRISPOR off-target detection** (26,052 pairs, 154 positives): CFD achieved **AUROC 0.916** vs **0.833** for mismatch counting (and **0.776** vs **0.653** on `NGG` sites with $\le 3$ substitutions).
   - **Controlled synthetic CTSI/$F$ ordering** (96 guides across 8 scenarios × 12 levels): satisfied **528 / 528** predefined within-scenario ranking relations under default $s_0 = i_0 = 1$.
   - Reproduce or replot:
@@ -200,8 +200,6 @@ Run the unit test suite from the repository root:
 python -B -m unittest discover -s tests -v
 ```
 
-See [`Project13_generating/README.md`](Project13_generating/README.md) for the optional pre-generation steps used by legacy generator reference-scan tests.
-
 ---
 
 ## Repository Structure
@@ -209,11 +207,11 @@ See [`Project13_generating/README.md`](Project13_generating/README.md) for the o
 ```text
 PhyloGuide/
 ├── PhyloGuide/                       # Unified CLI, Python API & coverage tree viewer
-├── Project13_generating/             # Evolutionary synthetic dataset generator (+ README)
-├── Project13_searching/              # 20-nt PAM index, short-segment filter & DFS aligner (+ README)
+├── Project13_generating/             # Evolutionary synthetic dataset generator
+├── Project13_searching/              # 20-nt PAM index, short-segment filter & DFS aligner
 ├── Project13_scoring/                # Site-level CFD, bulge lookup & CTSI/F ranking
-├── Project13_benchmark_alignment/    # Simulated & hominoid alignment benchmarks (+ README)
-├── Project13_benchmark_scoring/      # CRISPOR & synthetic CTSI/F scoring benchmarks (+ README)
+├── Project13_benchmark_alignment/    # Simulated & hominoid alignment benchmarks
+├── Project13_benchmark_scoring/      # CRISPOR & synthetic CTSI/F scoring benchmarks
 ├── benchmark_figures/                # Published PNG/SVG benchmark figures
 ├── demo/                             # CLI script and Jupyter notebook demos
 ├── tests/                            # Unit and integration tests

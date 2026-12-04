@@ -1,33 +1,3 @@
-"""Import a real multi-species dataset into the same layout as the simulator.
-
-Expected source directory:
-
-    sequences.fasta   # exon records, header: reference_id;taxon;gene;exon;cds_start
-    tree.nwk          # rooted tree over the taxa
-    groups.tsv        # taxon <tab> group  (wanted / near / far)
-    scopes.json       # {"wanted": [...], "wanted_near": [...], "single": [...]} (optional)
-    target.txt        # gene name (one line), optional if --target is given
-
-The importer copies the sequences and tree, writes `refs.tsv`, `config.json`,
-`meta.json` and `rules.json`, and leaves the truth table to be derived later
-(`label`) or skipped entirely - a real dataset has no authoritative labels.
-
-中文说明：把真实的多物种数据导入成与模拟数据**完全相同的文件布局**。
-
-源目录应包含：
-
-    sequences.fasta   每条记录一个外显子，头写成 `reference_id;taxon;gene;exon;cds_start`
-    tree.nwk          覆盖这些物种的有根树
-    groups.tsv        两列：物种 <制表符> 分组（wanted / near / far），表头可有可无
-    scopes.json       {"wanted": [...], "wanted_near": [...], "single": [...]}（可选，缺省时按分组推）
-    target.txt        目标基因名（一行；用 --target 指定时可以没有）
-
-导入器会复制序列与树，写出 refs.tsv / config.json / meta.json / rules.json，
-**不写任何真值**：真实数据没有权威标签，`label` 后来算出来的只是一张"参考表"。
-
-注意：真实模式下不要求 scope 是树上的 clade（真实数据的"范围"只是物种集合），
-所以 sim check 在 real 模式下只做结构、refs 与命中自洽检查。
-"""
 
 from __future__ import annotations
 
@@ -36,22 +6,16 @@ from pathlib import Path
 
 from .tree import compute_depths, leaf_names, parse_newick
 
-# 坐标约定（写进 refs.tsv 的 coordinate_system 列，便于别人核对）
 COORDINATE_SYSTEM = ("0-based half-open CDS interval; plus strand starts at cds_coord; "
                      "minus strand 20 nt starts three bases after cds_coord")
 
 
 def _read_exons(path: Path) -> list[dict]:
-    """只读 FASTA 头里的注释，统计每条记录属于哪个物种/基因/外显子、有多长。
-
-    序列本身不需要解析内容（导入时整份复制），这里只要元信息。
-    """
     exons = []
     header = None
     chunks: list[str] = []
 
     def flush() -> None:
-        """把上一条记录的头部信息与本条序列长度收进列表。"""
         if header is None:
             return
         fields = dict(part.split("=", 1) for part in header.split(";"))
@@ -75,13 +39,6 @@ def _read_exons(path: Path) -> list[dict]:
 
 
 def import_real(source: Path, destination: Path, target_gene: str) -> dict:
-    """把 source 下的真实数据导入 destination，返回规模摘要。
-
-    依次做：必需文件检查 → 读 FASTA 注释 → 读分组（表头可选、物种必须存在）
-    → 读树并双向核对物种集合 → 读/推 scopes（物种必须存在）→ 检查目标基因存在
-    → 复制文件、写 refs.tsv / config.json / meta.json / rules.json。
-    任何一项不满足都直接报错，绝不生成一份"看起来能用"的半成品。
-    """
     for required in ("sequences.fasta", "tree.nwk", "groups.tsv"):
         if not (source / required).exists():
             raise FileNotFoundError(f"{required} is missing from {source}")
@@ -92,7 +49,6 @@ def import_real(source: Path, destination: Path, target_gene: str) -> dict:
     taxa_set = set(taxa)
     genes = sorted({row["gene"] for row in exons})
 
-    # ---- 读分组：表头可有可无，物种必须在 FASTA 里出现 ----
     groups: dict[str, list[str]] = {"wanted": [], "near": [], "far": []}
     for number, line in enumerate((source / "groups.tsv").read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip():
@@ -102,14 +58,13 @@ def import_real(source: Path, destination: Path, target_gene: str) -> dict:
             raise ValueError(f"groups.tsv line {number}: expected 2 columns, got {line!r}")
         taxon, group = parts[0].strip(), parts[1].strip()
         if number == 1 and taxon.lower() in {"taxon", "species", "species_id"}:
-            continue                                    # 第一行是表头就跳过
+            continue
         if taxon not in taxa_set:
             raise ValueError(f"groups.tsv line {number}: unknown taxon {taxon!r}")
         groups.setdefault(group, []).append(taxon)
     if not groups["wanted"]:
         raise ValueError("groups.tsv has no wanted taxa")
 
-    # ---- 读树，并双向核对：树不能缺 FASTA 里的物种，也不能多出 FASTA 没有的物种 ----
     root = parse_newick((source / "tree.nwk").read_text(encoding="utf-8"))
     compute_depths(root)
     tree_taxa = leaf_names(root)
@@ -120,7 +75,6 @@ def import_real(source: Path, destination: Path, target_gene: str) -> dict:
     if extra:
         raise ValueError(f"tree.nwk has taxa absent from the FASTA: {sorted(extra)}")
 
-    # ---- 读 scopes；没有给就按分组推一份默认范围 ----
     scopes_path = source / "scopes.json"
     if scopes_path.exists():
         scopes = json.loads(scopes_path.read_text(encoding="utf-8"))
@@ -138,7 +92,6 @@ def import_real(source: Path, destination: Path, target_gene: str) -> dict:
     if target_gene not in genes:
         raise ValueError(f"target gene {target_gene!r} not found in the FASTA (genes: {genes})")
 
-    # ---- 开始写文件：序列与树整份复制，保证字节不变 ----
     destination.mkdir(parents=True, exist_ok=True)
     (destination / "sequences.fasta").write_bytes((source / "sequences.fasta").read_bytes())
     (destination / "tree.nwk").write_text((source / "tree.nwk").read_text(encoding="utf-8").strip() + "\n",
@@ -146,7 +99,6 @@ def import_real(source: Path, destination: Path, target_gene: str) -> dict:
     (destination / "groups.tsv").write_text((source / "groups.tsv").read_text(encoding="utf-8"),
                                             encoding="utf-8", newline="\n")
 
-    # ---- refs.tsv：每条外显子一行，字段与模拟数据完全一致 ----
     refs = []
     for row in sorted(exons, key=lambda r: (r["gene"], r["taxon"], r["exon"])):
         refs.append({
@@ -167,7 +119,6 @@ def import_real(source: Path, destination: Path, target_gene: str) -> dict:
                 "reference_id", "species_id", "gene_id", "exon_rank", "cds_start",
                 "sequence_length", "assembly_or_source", "coordinate_system")) + "\n")
 
-    # ---- config.json：mode 标成 real，生成参数留空（真实数据不是我们造的）----
     config = {
         "seed": 0,
         "mode": "real",
@@ -184,7 +135,6 @@ def import_real(source: Path, destination: Path, target_gene: str) -> dict:
     }
     (destination / "config.json").write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8", newline="\n")
 
-    # ---- meta.json：明确写下"没有真值"，避免后人把参考表当答案 ----
     meta = {
         "mode": "real",
         "source": str(source),
@@ -198,7 +148,6 @@ def import_real(source: Path, destination: Path, target_gene: str) -> dict:
     }
     (destination / "meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8", newline="\n")
 
-    # ---- rules.json：与模拟数据同一套默认规则，保证流程可直接复用 ----
     (destination / "rules.json").write_text(json.dumps({
         "rule": "mismatch", "proximal_prefix": 12, "d_levels": [0, 1, 2],
         "coverage": "all_scope_exact",

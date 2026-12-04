@@ -1,7 +1,3 @@
-"""TSV / FASTA helpers shared by the generator and the reference scan.
-
-中文说明：生成器与穷举扫描共用的文件读写工具（TSV / FASTA）。
-"""
 
 from __future__ import annotations
 

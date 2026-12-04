@@ -1,11 +1,3 @@
-"""Self check for a generated dataset: structure, labels, regions, indels.
-
-It only reads the dataset (no model objects), so it can run on any dataset that
-follows the file contract.
-
-中文说明：对生成的数据集做自检：树/代数、clade、读框与终止密码子、标签可复算、
-区域方向、posmap、indel 密度、taxa/sites 口径等。只读文件，不依赖生成侧对象。
-"""
 
 from __future__ import annotations
 
@@ -22,11 +14,6 @@ from .stats import Z_BAR, two_proportion_z
 
 
 def _check_real(data: Path, config_json: dict, meta: dict) -> int:
-    """Structural checks for an imported real dataset (no model assumptions).
-
-    中文说明：真实数据的结构自检：只查文件/引用/命中自洽，不套用模拟数据的模型假设
-    （真实数据没有权威标签，也不要求 scope 是树上的 clade）。
-    """
     problems: list[str] = []
     exons = read_fasta(data / "sequences.fasta")
     if not exons:
@@ -73,7 +60,6 @@ def check_dataset(data) -> int:
     config_json = json.loads((data / "config.json").read_text(encoding="utf-8"))
     target_gene = config_json["target_gene"]
 
-    # rules.json 是标签的唯一依据，必须与扫描口径、本版判定规则对得上
     rules_path = data / "rules.json"
     if not rules_path.exists():
         problems.append("rules.json is missing")
@@ -104,8 +90,6 @@ def check_dataset(data) -> int:
         problems.append(str(exc))
     # "contemporary species" is defined structurally: every tip must be the same
     # number of generations below the root, not merely the same total branch length
-    # 中文说明："现存物种同代"按结构定义：每个末端到根的分代数相同，
-    # 而不只是总枝长相同（枝长和相等不能当作同代的判据）。
     try:
         heights = check_same_generations(root)
         generations = sorted(set(heights.values()))
@@ -141,7 +125,6 @@ def check_dataset(data) -> int:
         problems.append(f"FASTA taxa {sorted(seen_taxa)} != species {sorted(all_taxa)}")
 
     # refs.tsv must describe exactly the FASTA records
-    # 中文说明：refs.tsv 必须与 FASTA 记录逐条对应（不多、不少、字段一致）。
     refs_path = data / "refs.tsv"
     if not refs_path.exists():
         problems.append("refs.tsv is missing")
@@ -178,7 +161,6 @@ def check_dataset(data) -> int:
                 break
 
     # scenarios: the payload must be where it says it is, and it must bite
-    # 中文说明：受控情形：payload 必须真的在它声称的位置，而且必须真的影响判定。
     scenario_path = data / "scenarios.json"
     if scenario_path.exists():
         scenarios = json.loads(scenario_path.read_text(encoding="utf-8")).get("items", [])
@@ -235,7 +217,6 @@ def check_dataset(data) -> int:
                     break
 
     # region class -> label: the three block classes must behave as designed
-    # 中文说明：区域类别 → 标签：三类区块必须表现出设计的行为（这是统计证据，不是完整性检查）。
     meta = json.loads((data / "meta.json").read_text(encoding="utf-8"))
     exons_meta = meta.get("exons", {}).get(target_gene, {})
     blocks_meta = meta.get("blocks", {}).get(target_gene, {})
@@ -274,7 +255,6 @@ def check_dataset(data) -> int:
 
     # region stats are computed per scope: a block conserved in wanted_near is
     # only meaningful for the wanted_near scope.
-    # 中文说明：区域统计按 scope 分开算；在 wanted_near 里保守的区块，只对 wanted_near 这个 scope 有意义。
     region_stats: dict[tuple[str, str], dict[str, int]] = _collections.defaultdict(
         lambda: {"n": 0, "positive": 0, "out_of_scope": 0, "partial": 0}
     )
@@ -309,8 +289,6 @@ def check_dataset(data) -> int:
     # ordering assertions with a one-sided two-proportion z test, evaluated in the
     # scope the block belongs to.  A self check should only *assert* a direction
     # when the sample is big enough to see it; otherwise it reports and skips.
-    # 中文说明：方向断言用单侧两比例 z 检验，并且只在区块所属的 scope 里评估；
-    # 样本足够大才断言方向，否则只报告或跳过（skiptest）。
     from .stats import Z_BAR, two_proportion_z
 
     block_scopes: dict[str, str] = {}
@@ -346,12 +324,10 @@ def check_dataset(data) -> int:
                 )
 
     # posmap sanity, recorded at generation time
-    # 中文说明：posmap 健全性（生成时记录的坐标映射问题数）。
     if meta.get("posmap_problems"):
         problems.append(f"posmap validation reported {meta['posmap_problems']} problems")
 
     # indel density per block class must be lower in conserved blocks
-    # 中文说明：indel 密度：保守区块必须低于中性区（纯化选择的近似）。
     block_bp: dict[str, int] = {}
     total_bp = 0
     for gene in config_json["genes"]:
@@ -381,15 +357,12 @@ def check_dataset(data) -> int:
         problems.append("indel density in clade_conserved is more than twice the neutral density")
     # indels are rejected inside conserved blocks on purpose (see evolve._touches_conserved):
     # one 3 bp event would shift every downstream 20-mer and silence the block
-    # 中文说明：保守区块内故意拒绝 indel（见 evolve._touches_conserved）；
-    # 一次 3 bp 事件就会让下游所有 20-mer 错位，区块立刻失去判别力。
     for kind in ("clade_conserved", "shared_outside"):
         if indel_counts.get(kind, 0):
             problems.append(f"{indel_counts[kind]} indel(s) landed inside a {kind} block; "
                             "conserved blocks must stay indel-free")
 
     # the two out-of-scope counts must be consistent
-    # 中文说明：taxa 与 sites 两套 scope 外计数必须互相自洽（taxa ≤ sites 且都为零才判正样本）。
     for scope_name in config_json["scopes"]:
         for row in read_table(data / scope_name / "truth.tsv"):
             for level in ("0", "1", "2"):
