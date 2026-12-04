@@ -1,0 +1,15 @@
+parameter	value	cutoff_abs_rank_change	large_guides	large_design_profiles	direct_large	competition_only_large	max_gain	max_loss
+s0	0.1	10	50	50	21	29	14	24
+s0	0.2	10	32	32	21	11	11	18
+s0	0.5	10	1	1	1	0	6	10
+s0	1	10	0	0	0	0	0	0
+s0	2	10	1	1	1	0	10	6
+s0	5	10	21	21	13	8	19	11
+s0	10	10	38	38	13	25	27	12
+i0	0.1	10	50	50	22	28	15	24
+i0	0.2	10	31	31	22	9	12	18
+i0	0.5	10	1	1	1	0	6	10
+i0	1	10	0	0	0	0	0	0
+i0	2	10	2	2	2	0	10	6
+i0	5	10	30	30	16	14	20	12
+i0	10	10	38	38	16	22	25	15

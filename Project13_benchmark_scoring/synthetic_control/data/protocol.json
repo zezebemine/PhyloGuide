@@ -1,0 +1,66 @@
+{
+  "version": "2026-12-04_clear_order_12levels_v2",
+  "seed": 20261204,
+  "candidate_count": 96,
+  "families": {
+    "target_precision": "Fewer wanted species with a 1-mismatch target; same one target per species, no risk",
+    "target_supplement": "Exact primary targets fixed; fewer wanted species whose additional target has one mismatch",
+    "wanted_coverage": "More wanted species with one exact target; no risk and no copy compensation",
+    "S_count": "Fewer equal-type unwanted TARGET sites; target benefit and I fixed",
+    "I_count": "Fewer equal-type OTHER sites in all species; target benefit and S fixed",
+    "S_similarity": "More nested mismatches at unwanted TARGET risk sites; wanted targets and I fixed",
+    "I_similarity": "More nested mismatches at OTHER risk sites; wanted targets and S fixed",
+    "joint_dominance": "More exact wanted coverage AND no more S/I risk; all changes point in the same direction"
+  },
+  "levels_per_chain": 12,
+  "comparison_groups": 8,
+  "wanted_species_count": 12,
+  "unwanted_species_count": 4,
+  "reference_fragments": 4044,
+  "oracle_sites": 4044,
+  "expected_answer": "Ordinal order only within each comparison_group; no reference score or order across groups",
+  "comparisons_per_chain": 66,
+  "total_expected_pairs": 528,
+  "similarity_path_steps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+  ],
+  "similarity_design": "Remove nested mismatches in rounds across species; final stop removes the remaining mismatches. Same path is scaled to 16 OTHER-bearing species.",
+  "mismatch_design": "Nested A>T at guide positions18,19,20; guide bases AAA; NGG gap-free",
+  "interpretation": "Conditional sequence-design expectations, not universal wet-lab ordering by mismatch count",
+  "primary_metric": "Strict pairwise order agreement; score ties reported separately as unresolved",
+  "secondary_metrics": [
+    "Kendall tau-b within each 12-guide chain",
+    "Exact full-chain agreement"
+  ],
+  "default": {
+    "s0": 1,
+    "i0": 1
+  },
+  "sweep_values": [
+    0.1,
+    0.2,
+    0.5,
+    1,
+    2,
+    5,
+    10
+  ],
+  "search": {
+    "max_edit_distance": 3,
+    "max_total_bulge_nt": 0
+  },
+  "limitation_input": "limitation_input.json; excluded from all primary expected-order metrics",
+  "scope": "Supplied synthetic fragments only; 12 wanted and 4 unwanted; one guide per level, no biological replicates, no bulges or whole-genome accuracy",
+  "no_cross_group_total_order": true
+}

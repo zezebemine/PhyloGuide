@@ -1,0 +1,97 @@
+guide_id	guide_seq	family	level	comparison_group	condition
+g001	GAATAGGCGCAGTTAGCAAA	target_precision	0	target_precision	0/12 W targets have 1 mismatch
+g002	AGTAGTTCGATTTCGCGAAA	target_precision	1	target_precision	1/12 W targets have 1 mismatch
+g003	TAATAACCCTAGTAGTAAAA	target_precision	2	target_precision	2/12 W targets have 1 mismatch
+g004	TAGATTGGGCTTGGACAAAA	target_precision	3	target_precision	3/12 W targets have 1 mismatch
+g005	ACGCATAACCCTGTTAGAAA	target_precision	4	target_precision	4/12 W targets have 1 mismatch
+g006	GCCCCGGCTAGTGTCATAAA	target_precision	5	target_precision	5/12 W targets have 1 mismatch
+g007	TTTGAGATCCTATTACGAAA	target_precision	6	target_precision	6/12 W targets have 1 mismatch
+g008	AAACGGAGGGATTCCGTAAA	target_precision	7	target_precision	7/12 W targets have 1 mismatch
+g009	GCTTGCAACGTCGCGACAAA	target_precision	8	target_precision	8/12 W targets have 1 mismatch
+g010	CGCGTGGAAAGAAGAGCAAA	target_precision	9	target_precision	9/12 W targets have 1 mismatch
+g011	GCCGTGTGTTATTACAGAAA	target_precision	10	target_precision	10/12 W targets have 1 mismatch
+g012	TGCGACCCATTGATGGAAAA	target_precision	11	target_precision	11/12 W targets have 1 mismatch
+g013	ACCAACTCCTTAGCTATAAA	target_supplement	0	target_supplement	0/12 extra targets have 1 mismatch
+g014	TGGCCGAAGAGCAATGAAAA	target_supplement	1	target_supplement	1/12 extra targets have 1 mismatch
+g015	CGCAAGGGTAAGGCCGAAAA	target_supplement	2	target_supplement	2/12 extra targets have 1 mismatch
+g016	GCTGGAACGCTACAGCCAAA	target_supplement	3	target_supplement	3/12 extra targets have 1 mismatch
+g017	GACCCCGTGATTCGCTCAAA	target_supplement	4	target_supplement	4/12 extra targets have 1 mismatch
+g018	TCTACGTCAGGCTTCGAAAA	target_supplement	5	target_supplement	5/12 extra targets have 1 mismatch
+g019	TTAGACTGCTCTGTGCTAAA	target_supplement	6	target_supplement	6/12 extra targets have 1 mismatch
+g020	AAAGACGGTTTTTCAGAAAA	target_supplement	7	target_supplement	7/12 extra targets have 1 mismatch
+g021	TTCACTTTACGGTATTTAAA	target_supplement	8	target_supplement	8/12 extra targets have 1 mismatch
+g022	CATTCCTAGGTCGTATGAAA	target_supplement	9	target_supplement	9/12 extra targets have 1 mismatch
+g023	GTATCTATCGATCGGAGAAA	target_supplement	10	target_supplement	10/12 extra targets have 1 mismatch
+g024	CAATGTGACCTCCCTATAAA	target_supplement	11	target_supplement	11/12 extra targets have 1 mismatch
+g025	CAGGCACGGGCGGAGATAAA	wanted_coverage	0	wanted_coverage	12/12 W species covered
+g026	CTATCGCTGTGGCGGCAAAA	wanted_coverage	1	wanted_coverage	11/12 W species covered
+g027	TCCTATTTAGTTAGTGGAAA	wanted_coverage	2	wanted_coverage	10/12 W species covered
+g028	CGACTTGATGACTAATCAAA	wanted_coverage	3	wanted_coverage	9/12 W species covered
+g029	CTGGGTAACTTAGACCAAAA	wanted_coverage	4	wanted_coverage	8/12 W species covered
+g030	CAGTCCTGAGGATAGCAAAA	wanted_coverage	5	wanted_coverage	7/12 W species covered
+g031	TAGATATCATCGACCGGAAA	wanted_coverage	6	wanted_coverage	6/12 W species covered
+g032	CATGCGGCCAGGGTTCCAAA	wanted_coverage	7	wanted_coverage	5/12 W species covered
+g033	CTGGGCTTGACTTCTGAAAA	wanted_coverage	8	wanted_coverage	4/12 W species covered
+g034	GCGTCATGCTGAATTTAAAA	wanted_coverage	9	wanted_coverage	3/12 W species covered
+g035	AGCTTCGCGTGGCTGACAAA	wanted_coverage	10	wanted_coverage	2/12 W species covered
+g036	TAACGACTACCGCTGCCAAA	wanted_coverage	11	wanted_coverage	1/12 W species covered
+g037	TTATTATCAGGCGCCTTAAA	S_count	0	S_count	0 risk sites per U species
+g038	TGCTTCAGTTATCTCTTAAA	S_count	1	S_count	1 risk sites per U species
+g039	GCATACATGACCGTTTGAAA	S_count	2	S_count	2 risk sites per U species
+g040	AAAAAGGTCCCATACATAAA	S_count	3	S_count	3 risk sites per U species
+g041	ATGCTAATAAGTGGTACAAA	S_count	4	S_count	4 risk sites per U species
+g042	GGAATTTTCCGATGCGGAAA	S_count	5	S_count	5 risk sites per U species
+g043	AAAATTACCGCCCTCGCAAA	S_count	6	S_count	6 risk sites per U species
+g044	ATTTGGAATTTTTAGGTAAA	S_count	7	S_count	7 risk sites per U species
+g045	TGACGATGATAGACTAAAAA	S_count	8	S_count	8 risk sites per U species
+g046	TTATCATGAATGTGAGTAAA	S_count	9	S_count	9 risk sites per U species
+g047	TCTGATTATACCCGAAAAAA	S_count	10	S_count	10 risk sites per U species
+g048	TTACCGGGCGCTATAACAAA	S_count	11	S_count	11 risk sites per U species
+g049	TCGTTGATGGTTCTTACAAA	I_count	0	I_count	0 OTHER sites per species
+g050	ATAAGTATAATGACCACAAA	I_count	1	I_count	1 OTHER sites per species
+g051	GTGTTCCAGGCAGGTTCAAA	I_count	2	I_count	2 OTHER sites per species
+g052	TTTCTATTGAAAGGGCGAAA	I_count	3	I_count	3 OTHER sites per species
+g053	GACTCGTTGACGTATGGAAA	I_count	4	I_count	4 OTHER sites per species
+g054	GTCATGATCTCACCGAAAAA	I_count	5	I_count	5 OTHER sites per species
+g055	GGTGACGTTATAACCGCAAA	I_count	6	I_count	6 OTHER sites per species
+g056	TACGGTTGGCAGGGTTGAAA	I_count	7	I_count	7 OTHER sites per species
+g057	GGCAAAAAGAGGATACCAAA	I_count	8	I_count	8 OTHER sites per species
+g058	AATGTCTACCTTAGGTCAAA	I_count	9	I_count	9 OTHER sites per species
+g059	CCCAATCAACGCGTCTTAAA	I_count	10	I_count	10 OTHER sites per species
+g060	CGAAGTCCCTCACGGGTAAA	I_count	11	I_count	11 OTHER sites per species
+g061	AAGCCATACCAGGAAAAAAA	S_similarity	0	S_similarity	4x3mm
+g062	ATGTATCACCAATGCCTAAA	S_similarity	1	S_similarity	3x3mm / 1x2mm
+g063	CCCCGACGCGAAAAATTAAA	S_similarity	2	S_similarity	2x3mm / 2x2mm
+g064	AGCGGCTCCGACCCACCAAA	S_similarity	3	S_similarity	1x3mm / 3x2mm
+g065	CGGTAGGCAATGATCTGAAA	S_similarity	4	S_similarity	4x2mm
+g066	TGTTTGGGAACAGGTTGAAA	S_similarity	5	S_similarity	3x2mm / 1x1mm
+g067	GAACGATCACTAGCTGGAAA	S_similarity	6	S_similarity	2x2mm / 2x1mm
+g068	AATGCGGAACTCTGTCGAAA	S_similarity	7	S_similarity	1x2mm / 3x1mm
+g069	GCCCAGATTTAGAGGATAAA	S_similarity	8	S_similarity	4x1mm
+g070	CGATTGTAGGATACCACAAA	S_similarity	9	S_similarity	3x1mm / 1x0mm
+g071	CGTCTCTCCCATCGCGAAAA	S_similarity	10	S_similarity	2x1mm / 2x0mm
+g072	CGAAAGAAATTGGTGATAAA	S_similarity	11	S_similarity	4x0mm
+g073	ACTAGGCAGTCTGTACAAAA	I_similarity	0	I_similarity	16x3mm
+g074	AGGCGCGAGCTCTTGTAAAA	I_similarity	1	I_similarity	12x3mm / 4x2mm
+g075	CTCCACAACAGAGCAGTAAA	I_similarity	2	I_similarity	8x3mm / 8x2mm
+g076	GCCAGCCCATCCAAGTTAAA	I_similarity	3	I_similarity	4x3mm / 12x2mm
+g077	CTGTGAAAGCGGCAATAAAA	I_similarity	4	I_similarity	16x2mm
+g078	ATGCCTTGTCTCCATGGAAA	I_similarity	5	I_similarity	12x2mm / 4x1mm
+g079	ATAGCTTTGCCACGACTAAA	I_similarity	6	I_similarity	8x2mm / 8x1mm
+g080	TCCCAGACGTTCGCATGAAA	I_similarity	7	I_similarity	4x2mm / 12x1mm
+g081	ACGTTTAGTTACCCGGCAAA	I_similarity	8	I_similarity	16x1mm
+g082	GGCATTCGGCCCAGTATAAA	I_similarity	9	I_similarity	12x1mm / 4x0mm
+g083	TATCCATGTTCACCATTAAA	I_similarity	10	I_similarity	8x1mm / 8x0mm
+g084	CCTATCGTTGCATGGTCAAA	I_similarity	11	I_similarity	16x0mm
+g085	TTAGGTGAGGGCCTCAGAAA	joint_dominance	0	joint_dominance	12 W covered; 0 S/U; 0 I/species
+g086	TTAAGATAGTGTAAGCAAAA	joint_dominance	1	joint_dominance	11 W covered; 1 S/U; 1 I/species
+g087	GGTCTGCATAAGTGTCAAAA	joint_dominance	2	joint_dominance	10 W covered; 2 S/U; 2 I/species
+g088	GGTTCATCACCCGGAAGAAA	joint_dominance	3	joint_dominance	9 W covered; 3 S/U; 3 I/species
+g089	GGGATCGGGGGGGCGCTAAA	joint_dominance	4	joint_dominance	8 W covered; 4 S/U; 4 I/species
+g090	CCAGTTGGTAGTATTGAAAA	joint_dominance	5	joint_dominance	7 W covered; 5 S/U; 5 I/species
+g091	GATGCAAATCATACCATAAA	joint_dominance	6	joint_dominance	6 W covered; 6 S/U; 6 I/species
+g092	CGGTGGCTCTATGTGCGAAA	joint_dominance	7	joint_dominance	5 W covered; 7 S/U; 7 I/species
+g093	TCGGCAGCCTTTTACCCAAA	joint_dominance	8	joint_dominance	4 W covered; 8 S/U; 8 I/species
+g094	GTATTACCCCTGCACCGAAA	joint_dominance	9	joint_dominance	3 W covered; 9 S/U; 9 I/species
+g095	TGCAGAAATAAACGAAGAAA	joint_dominance	10	joint_dominance	2 W covered; 10 S/U; 10 I/species
+g096	ATTTAACAGAGACTTTGAAA	joint_dominance	11	joint_dominance	1 W covered; 11 S/U; 11 I/species

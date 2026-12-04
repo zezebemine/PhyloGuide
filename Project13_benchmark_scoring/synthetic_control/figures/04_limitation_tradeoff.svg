@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="980.39952pt" height="440.39952pt" viewBox="0 0 980.39952 440.39952" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-04T20:23:08.866702</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 440.39952
+L 980.39952 440.39952
+L 980.39952 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #197a65" x="12.857696" y="82.809889" transform="rotate(-0 12.857696 82.809889)">g01: Full coverage; one exact target / wanted species; no risk</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #197a65" x="18.515392" y="118.501995" transform="rotate(-0 18.515392 118.501995)">Wanted:  ●  ●  ●  ●  </text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start" x="18.515392" y="150.62489" transform="rotate(-0 18.515392 150.62489)">Unwanted TARGET risk: none</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start" x="18.515392" y="179.178575" transform="rotate(-0 18.515392 179.178575)">C=1, T=1, S=0.000000, I=0</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #b76542" x="12.857696" y="218.439892" transform="rotate(-0 12.857696 218.439892)">g44: Full coverage; THREE exact targets / species; S risk</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #b76542" x="18.515392" y="254.131998" transform="rotate(-0 18.515392 254.131998)">Wanted:  ●●●   ●●●   ●●●   ●●●   </text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start" x="18.515392" y="286.254893" transform="rotate(-0 18.515392 286.254893)">Unwanted TARGET risk: one 1-mismatch site in each U species</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start" x="18.515392" y="314.808578" transform="rotate(-0 18.515392 314.808578)">C=1, T=3, S=0.381301, I=0</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_2">
+    <path d="M 619.593515 386.19279
+L 973.19952 386.19279
+L 973.19952 29.27173
+L 619.593515 29.27173
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 635.666515 386.19279
+L 756.214017 386.19279
+L 756.214017 248.915459
+L 635.666515 248.915459
+z
+" clip-path="url(#p053c368fbd)" style="fill: #197a65"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 836.579018 386.19279
+L 957.12652 386.19279
+L 957.12652 88.044888
+L 836.579018 88.044888
+z
+" clip-path="url(#p053c368fbd)" style="fill: #b76542"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m1408b3367e" d="M 0 0
+L 0 3.5
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m1408b3367e" x="695.940266" y="386.19279" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="695.940266" y="400.791227" transform="rotate(-0 695.940266 400.791227)">g01: clean</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m1408b3367e" x="896.852769" y="386.19279" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="896.852769" y="400.791227" transform="rotate(-0 896.852769 400.791227)">g44: extra targets + risk</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_3">
+      <path d="M 619.593515 386.19279
+L 973.19952 386.19279
+" clip-path="url(#p053c368fbd)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <defs>
+       <path id="m9ece67a254" d="M 0 0
+L -3.5 0
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m9ece67a254" x="619.593515" y="386.19279" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="612.593515" y="389.991618" transform="rotate(-0 612.593515 389.991618)">0.0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_5">
+      <path d="M 619.593515 317.554125
+L 973.19952 317.554125
+" clip-path="url(#p053c368fbd)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m9ece67a254" x="619.593515" y="317.554125" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="612.593515" y="321.352953" transform="rotate(-0 612.593515 321.352953)">0.5</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_7">
+      <path d="M 619.593515 248.915459
+L 973.19952 248.915459
+" clip-path="url(#p053c368fbd)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m9ece67a254" x="619.593515" y="248.915459" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="612.593515" y="252.714287" transform="rotate(-0 612.593515 252.714287)">1.0</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_9">
+      <path d="M 619.593515 180.276794
+L 973.19952 180.276794
+" clip-path="url(#p053c368fbd)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m9ece67a254" x="619.593515" y="180.276794" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="612.593515" y="184.075622" transform="rotate(-0 612.593515 184.075622)">1.5</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_11">
+      <path d="M 619.593515 111.638128
+L 973.19952 111.638128
+" clip-path="url(#p053c368fbd)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m9ece67a254" x="619.593515" y="111.638128" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="612.593515" y="115.436957" transform="rotate(-0 612.593515 115.436957)">2.0</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_13">
+      <path d="M 619.593515 42.999463
+L 973.19952 42.999463
+" clip-path="url(#p053c368fbd)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m9ece67a254" x="619.593515" y="42.999463" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="612.593515" y="46.798291" transform="rotate(-0 612.593515 46.798291)">2.5</text>
+     </g>
+    </g>
+    <g id="text_17">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="590.288046" y="207.73226" transform="rotate(-90 590.288046 207.73226)">Production F at s0=i0=1</text>
+    </g>
+   </g>
+   <g id="patch_5">
+    <path d="M 619.593515 386.19279
+L 619.593515 29.27173
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 619.593515 386.19279
+L 973.19952 386.19279
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle" x="695.940266" y="240.678819" transform="rotate(-0 695.940266 240.678819)">F=1.000000</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle" x="896.852769" y="79.808248" transform="rotate(-0 896.852769 79.808248)">F=2.171866</text>
+   </g>
+  </g>
+  <g id="text_20">
+   <text style="font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle" x="490.19976" y="19.4275" transform="rotate(-0 490.19976 19.4275)">Limitation | Target-copy gain can outweigh cross-species risk</text>
+  </g>
+  <g id="text_21">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(188.411479 417.793465)">Excluded from order-agreement metrics: benefit and risk both increase, so no unambiguous reference order is assigned.</text>
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(336.861479 429.7962)">If zero risk is a hard requirement, F alone does not enforce it.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p053c368fbd">
+   <rect x="619.593515" y="29.27173" width="353.606005" height="356.92106"/>
+  </clipPath>
+ </defs>
+</svg>

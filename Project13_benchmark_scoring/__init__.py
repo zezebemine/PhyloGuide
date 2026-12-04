@@ -1,4 +1,4 @@
-"""Experiment 1: retrospective CFD detection benchmark on CRISPOR pairs."""
+"""CFD detection evidence and controlled CTSI/F ranking benchmarks."""
 from pathlib import Path
 
 PACKAGE_ROOT = Path(__file__).resolve().parent

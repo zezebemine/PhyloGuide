@@ -259,12 +259,13 @@ bmi3_ica_project13/
 │   │   ├── simulation.csv            # 模拟实验的唯一结果文件
 │   │   └── real.csv                  # 真实实验的唯一结果文件
 │   └── tools/                        # 本地 SWOffinder、BLAST，不提交 Git
-├── Project13_benchmark_scoring/      # 评分实验一：真实脱靶检测
-│   ├── __main__.py                   # run / plot 命令行入口
+├── Project13_benchmark_scoring/      # 评分实验一与实验三
+│   ├── __main__.py                   # 实验一及实验三的运行/绘图入口
 │   ├── benchmark.py、metrics.py      # 调用生产 CFD、AUROC/AP 和组 bootstrap
 │   ├── plot.py                       # 从位点 CSV 重绘 ROC/PR
 │   ├── data/published/               # 必要序列、实验标签、评分与指标
 │   ├── data/sources.json             # 原始来源、字段映射和 SHA256
+│   ├── synthetic_control/            # 实验三：八情境×十二级、参数分析与图
 │   └── results/<label>/              # 本地复算结果，不提交 Git
 ├── benchmark_figures/                # 公布的 benchmark 图
 │   ├── benchmark.png                 # 模拟实验图
@@ -277,7 +278,7 @@ bmi3_ica_project13/
 
 树中合写的文件名表示同目录下的独立文件，省略了部分辅助文件和 `__init__.py`。`results/<label>/` 展示新运行的输出格式；现有 `baseline/` 还保留早期历史目录。`.venv/`、`__pycache__/` 和 `*.egg-info/` 是本地环境、缓存或安装生成信息，已加入 Git 忽略规则。
 
-Alignment benchmark 每套实验只保存一个最终 CSV，绘图另行执行。CSV 位于 `Project13_benchmark_alignment/results/<label>/`，图片默认位于根目录 `benchmark_figures/`；第三方工具安装、实验设计及命令见[第 7 节](#7-alignment-benchmark)。评分实验一的文件与运行方式见[第 8 节](#8-scoring-benchmark)。
+Alignment benchmark 每套实验只保存一个最终 CSV，绘图另行执行。CSV 位于 `Project13_benchmark_alignment/results/<label>/`，图片默认位于根目录 `benchmark_figures/`；第三方工具安装、实验设计及命令见[第 7 节](#7-alignment-benchmark)。评分实验一、三的文件与运行方式见[第 8 节](#8-scoring-benchmark)。
 
 </details>
 
@@ -556,7 +557,9 @@ Ensembl release 116 的六种类人猿：黑猩猩、倭黑猩猩、人、大猩
 
 ## 8. Scoring benchmark
 
-本节只包含**实验一：CFD 能否把检测到的脱靶排在前面？** 使用 CRISPOR 作者提供的 26,052 对 guide–target 记录，其中 154 条检测阳性，包含 27 个 assay 模板、26 条不同的 20 nt spacer。直接对已给定配对做无 gap 的逐位比较，调用当前 `Project13_scoring` 计算 CFD；不重新搜索基因组，不拟合新模型。实验二、三及探索性结果不在本模块中。
+本模块发布实验一的真实脱靶检测检验，以及[实验三的受控 CTSI/F 排名检验](Project13_benchmark_scoring/synthetic_control/README.md)。
+
+**实验一：CFD 能否把检测到的脱靶排在前面？** 使用 CRISPOR 作者提供的 26,052 对 guide–target 记录，其中 154 条检测阳性，包含 27 个 assay 模板、26 条不同的 20 nt spacer。直接对已给定配对做无 gap 的逐位比较，调用当前 `Project13_scoring` 计算 CFD；不重新搜索基因组，不拟合新模型。
 
 ![CFD 与错配数基线在三种候选范围下的 ROC 和 precision–recall 曲线](benchmark_figures/scoring_benchmark1.png)
 
@@ -586,7 +589,7 @@ AUROC 和 AP 越高，表示对这些检测标签的排序越好。AP 采用非�
 
 ### 安装、复算与重绘
 
-使用已有项目 Python 环境即可。新增环境需要 NumPy；绘图另需 Matplotlib，与 alignment benchmark 的依赖重合，不需要 Excel、SciPy 或第三方搜索工具。所有命令从项目根目录执行：
+实验一使用已有项目 Python 环境即可。新增环境需要 NumPy；绘图另需 Matplotlib，与 alignment benchmark 的依赖重合，不需要 Excel、SciPy 或第三方搜索工具。所有命令从项目根目录执行：
 
 ```bash
 python -m pip install "numpy>=2,<3" "matplotlib>=3.9,<4"
@@ -614,3 +617,27 @@ CFD 在全部候选和 NGG 且替换数 ≤3 的子集中提供一定的检测�
 
 - Haeussler et al. (2016), *Evaluation of off-target and on-target scoring algorithms and integration into the guide RNA selection tool CRISPOR*. [doi:10.1186/s13059-016-1012-2](https://doi.org/10.1186/s13059-016-1012-2)。原始候选表来自固定版本的 [Microsoft/Elevation 作者仓库](https://github.com/microsoft/Elevation/blob/88b45e2e2cdbf9970684a290f5bf3edb1b29a53e/CRISPR/data/offtarget/Haeussler/fig2-crisporData_withReadFraction.tab)。
 - Doench et al. (2016), *Optimized sgRNA design to maximize activity and minimize off-target effects of CRISPR-Cas9*. [doi:10.1038/nbt.3437](https://doi.org/10.1038/nbt.3437)。项目使用的 CFD 错配/PAM 系数及其来源已在 `Project13_scoring/data/cfd/manifest.json` 中保存，此处不重复复制系数表。
+
+### 实验三：CTSI / F 十二级顺序与参数敏感性
+
+使用12个wanted、4个unwanted物种，构造八类情境，每类12个不同条件等级，共96条guide。预期顺序在评分前按覆盖数、位点数和同位置/类型的嵌套错配变化确定，不读取CFD或F，也不构造另一套综合参考分数。不同情境之间没有预设标准总排名。
+
+实际调用当前搜索和评分模块，4,044个位点与独立双链NGG枚举一致。默认`s0=i0=1`时，528/528对组内严格关系符合，八条十二级比较链全部符合，无并列或反向；分别扫描`s0`或`i0`为0.1、0.2、0.5、1、2、5、10时，组内顺序均保留，全列表排名则随风险惩罚变化。
+
+![八类情境的十二级预期顺序与F](Project13_benchmark_scoring/synthetic_control/figures/02_expected_order_results.png)
+
+[设计与复现](Project13_benchmark_scoring/synthetic_control/README.md) · [完整结果、参数变化与limitation](Project13_benchmark_scoring/synthetic_control/RESULTS.md) · [SVG矢量图](Project13_benchmark_scoring/synthetic_control/figures/02_expected_order_results.svg)
+
+```bash
+python -m pip install "numpy>=2,<3" "scipy>=1.14,<2" "matplotlib>=3.9,<4"
+
+# 从固定seed重建数据，真实搜索和评分，分析、绘图并运行12项测试
+python -B -X utf8 -m Project13_benchmark_scoring run-synthetic
+
+# 直接用公布的小表重绘六张图
+python -B -X utf8 -m Project13_benchmark_scoring plot-synthetic
+```
+
+实验三代码、必要条件/结果小表及PNG/SVG位于`Project13_benchmark_scoring/synthetic_control/`。完整参考序列、搜索bundle等大中间文件按固定seed生成并忽略，不上传历史备份或压缩包。默认使用当前仓库的生产模块，不需要另外下载原独立benchmark包。
+
+这是人工受控条件下的方向一致性和实现检查，528对关系并不独立，不能解释为湿实验准确率或最优惩罚参数的验证。相似度情境固定嵌套错配位置/类型，不能推广为任意位点仅凭错配数量就有确定切割顺序。收益与风险同时增加的补偿例子单独作为limitation，不计入528对关系。实验一的原有数据与结果保持独立。

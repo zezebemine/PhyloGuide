@@ -1,0 +1,22 @@
+{
+  "expected_answer": "Ordinal pairwise relations within each predeclared 12-guide chain; no numeric utility",
+  "expected_order_sha256": "8532df6a165acd5f98073e226acc5bd61e45f0aea3b19b7478836ced5569ab3d",
+  "expected_pairs_sha256": "dd886be2ef808f1b7420c8f82fe7725dedb19d2830222fae83e534bc512cd9ec",
+  "candidate_count": 96,
+  "comparison_groups": 8,
+  "expected_pairs": 528,
+  "no_cross_group_total_order": true,
+  "limitation_excluded": true,
+  "limitation_search": {
+    "oracle_sites": 20,
+    "search_sites": 20,
+    "missing_sites": 0,
+    "extra_sites": 0
+  },
+  "limitation_input_sha256": "6617c760c7b8313b54fbbcc4d3fcd0ee9cb582775c87c3cdeaf269de33bef5da",
+  "wet_lab_validation": false,
+  "production_defaults": {
+    "s0": 1,
+    "i0": 1
+  }
+}

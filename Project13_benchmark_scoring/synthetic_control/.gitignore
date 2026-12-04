@@ -1,0 +1,9 @@
+# Large reproducible inputs and intermediate outputs stay local.
+/data/search_input.json
+/data/references.fasta
+/data/oracle_sites.tsv
+/data/planted_sites.tsv
+/results/search_bundle.json
+/results/limitation_search_bundle.json
+/results/pair_comparisons.tsv
+/figures/*.pdf

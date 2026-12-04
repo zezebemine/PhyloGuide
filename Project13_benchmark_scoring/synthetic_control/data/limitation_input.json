@@ -1,0 +1,237 @@
+{
+  "guides": [
+    {
+      "guide_id": "g01",
+      "guide_seq": "ATAATATACTTTGATTGTCG"
+    },
+    {
+      "guide_id": "g44",
+      "guide_seq": "CGATGTGGGAAAACCTTGTT"
+    }
+  ],
+  "genes": [
+    {
+      "reference_id": "ref_0001",
+      "species": "W1",
+      "gene": "TARGET",
+      "sequence": "ATATATATAATATACTTTGATTGTCGAGGTATATA",
+      "transcripts": [],
+      "annotation_complete": false,
+      "assembly_or_source": "synthetic_seed_20261201"
+    },
+    {
+      "reference_id": "ref_0002",
+      "species": "W2",
+      "gene": "TARGET",
+      "sequence": "ATATATATAATATACTTTGATTGTCGAGGTATATA",
+      "transcripts": [],
+      "annotation_complete": false,
+      "assembly_or_source": "synthetic_seed_20261201"
+    },
+    {
+      "reference_id": "ref_0003",
+      "species": "W3",
+      "gene": "TARGET",
+      "sequence": "ATATATATAATATACTTTGATTGTCGAGGTATATA",
+      "transcripts": [],
+      "annotation_complete": false,
+      "assembly_or_source": "synthetic_seed_20261201"
+    },
+    {
+      "reference_id": "ref_0004",
+      "species": "W4",
+      "gene": "TARGET",
+      "sequence": "ATATATATAATATACTTTGATTGTCGAGGTATATA",
+      "transcripts": [],
+      "annotation_complete": false,
+      "assembly_or_source": "synthetic_seed_20261201"
+    },
+    {
+      "reference_id": "ref_0557",
+      "species": "W1",
+      "gene": "TARGET",
+      "sequence": "ATATATCGATGTGGGAAAACCTTGTTAGGTATATA",
+      "transcripts": [],
+      "annotation_complete": false,
+      "assembly_or_source": "synthetic_seed_20261201"
+    },
+    {
+      "reference_id": "ref_0558",
+      "species": "W1",
+      "gene": "TARGET",
+      "sequence": "ATATATCGATGTGGGAAAACCTTGTTAGGTATATA",
+      "transcripts": [],
+      "annotation_complete": false,
+      "assembly_or_source": "synthetic_seed_20261201"
+    },
+    {
+      "reference_id": "ref_0559",
+      "species": "W1",
+      "gene": "TARGET",
+      "sequence": "ATATATCGATGTGGGAAAACCTTGTTAGGTATATA",
+      "transcripts": [],
+      "annotation_complete": false,
+      "assembly_or_source": "synthetic_seed_20261201"
+    },
+    {
+      "reference_id": "ref_0560",
+      "species": "W2",
+      "gene": "TARGET",
+      "sequence": "ATATATCGATGTGGGAAAACCTTGTTAGGTATATA",
+      "transcripts": [],
+      "annotation_complete": false,
+      "assembly_or_source": "synthetic_seed_20261201"
+    },
+    {
+      "reference_id": "ref_0561",
+      "species": "W2",
+      "gene": "TARGET",
+      "sequence": "ATATATCGATGTGGGAAAACCTTGTTAGGTATATA",
+      "transcripts": [],
+      "annotation_complete": false,
+      "assembly_or_source": "synthetic_seed_20261201"
+    },
+    {
+      "reference_id": "ref_0562",
+      "species": "W2",
+      "gene": "TARGET",
+      "sequence": "ATATATCGATGTGGGAAAACCTTGTTAGGTATATA",
+      "transcripts": [],
+      "annotation_complete": false,
+      "assembly_or_source": "synthetic_seed_20261201"
+    },
+    {
+      "reference_id": "ref_0563",
+      "species": "W3",
+      "gene": "TARGET",
+      "sequence": "ATATATCGATGTGGGAAAACCTTGTTAGGTATATA",
+      "transcripts": [],
+      "annotation_complete": false,
+      "assembly_or_source": "synthetic_seed_20261201"
+    },
+    {
+      "reference_id": "ref_0564",
+      "species": "W3",
+      "gene": "TARGET",
+      "sequence": "ATATATCGATGTGGGAAAACCTTGTTAGGTATATA",
+      "transcripts": [],
+      "annotation_complete": false,
+      "assembly_or_source": "synthetic_seed_20261201"
+    },
+    {
+      "reference_id": "ref_0565",
+      "species": "W3",
+      "gene": "TARGET",
+      "sequence": "ATATATCGATGTGGGAAAACCTTGTTAGGTATATA",
+      "transcripts": [],
+      "annotation_complete": false,
+      "assembly_or_source": "synthetic_seed_20261201"
+    },
+    {
+      "reference_id": "ref_0566",
+      "species": "W4",
+      "gene": "TARGET",
+      "sequence": "ATATATCGATGTGGGAAAACCTTGTTAGGTATATA",
+      "transcripts": [],
+      "annotation_complete": false,
+      "assembly_or_source": "synthetic_seed_20261201"
+    },
+    {
+      "reference_id": "ref_0567",
+      "species": "W4",
+      "gene": "TARGET",
+      "sequence": "ATATATCGATGTGGGAAAACCTTGTTAGGTATATA",
+      "transcripts": [],
+      "annotation_complete": false,
+      "assembly_or_source": "synthetic_seed_20261201"
+    },
+    {
+      "reference_id": "ref_0568",
+      "species": "W4",
+      "gene": "TARGET",
+      "sequence": "ATATATCGATGTGGGAAAACCTTGTTAGGTATATA",
+      "transcripts": [],
+      "annotation_complete": false,
+      "assembly_or_source": "synthetic_seed_20261201"
+    },
+    {
+      "reference_id": "ref_0569",
+      "species": "U1",
+      "gene": "TARGET",
+      "sequence": "ATATATCGATGTGGGAATACCTTGTTAGGTATATA",
+      "transcripts": [],
+      "annotation_complete": false,
+      "assembly_or_source": "synthetic_seed_20261201"
+    },
+    {
+      "reference_id": "ref_0570",
+      "species": "U2",
+      "gene": "TARGET",
+      "sequence": "ATATATCGATGTGGCAAAACCTTGTTAGGTATATA",
+      "transcripts": [],
+      "annotation_complete": false,
+      "assembly_or_source": "synthetic_seed_20261201"
+    },
+    {
+      "reference_id": "ref_0571",
+      "species": "U3",
+      "gene": "TARGET",
+      "sequence": "ATATATCGATGTGGGAAAACCTTGTCAGGTATATA",
+      "transcripts": [],
+      "annotation_complete": false,
+      "assembly_or_source": "synthetic_seed_20261201"
+    },
+    {
+      "reference_id": "ref_0572",
+      "species": "U4",
+      "gene": "TARGET",
+      "sequence": "ATATATCGATGTGGGAAAACCTTGTAAGGTATATA",
+      "transcripts": [],
+      "annotation_complete": false,
+      "assembly_or_source": "synthetic_seed_20261201"
+    }
+  ],
+  "task": {
+    "wanted_species": [
+      "W1",
+      "W2",
+      "W3",
+      "W4"
+    ],
+    "unwanted_species": [
+      "U1",
+      "U2",
+      "U3",
+      "U4"
+    ],
+    "target_gene_ids_by_species": {
+      "W1": [
+        "TARGET"
+      ],
+      "W2": [
+        "TARGET"
+      ],
+      "W3": [
+        "TARGET"
+      ],
+      "W4": [
+        "TARGET"
+      ],
+      "U1": [
+        "TARGET"
+      ],
+      "U2": [
+        "TARGET"
+      ],
+      "U3": [
+        "TARGET"
+      ],
+      "U4": [
+        "TARGET"
+      ]
+    },
+    "target_region_policy": "any_supplied_target_region",
+    "minimum_exact_coverage": 0
+  },
+  "description": "Illustrative target-copy versus cross-species-risk tradeoff from the user screenshot; no oracle order assigned"
+}

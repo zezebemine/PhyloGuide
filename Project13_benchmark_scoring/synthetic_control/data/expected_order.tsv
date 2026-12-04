@@ -1,0 +1,97 @@
+guide_id	comparison_group	family	expected_rank	condition	reason
+g001	target_precision	target_precision	1	0/12 W targets have 1 mismatch	Fewer wanted species with a 1-mismatch target; same one target per species, no risk
+g002	target_precision	target_precision	2	1/12 W targets have 1 mismatch	Fewer wanted species with a 1-mismatch target; same one target per species, no risk
+g003	target_precision	target_precision	3	2/12 W targets have 1 mismatch	Fewer wanted species with a 1-mismatch target; same one target per species, no risk
+g004	target_precision	target_precision	4	3/12 W targets have 1 mismatch	Fewer wanted species with a 1-mismatch target; same one target per species, no risk
+g005	target_precision	target_precision	5	4/12 W targets have 1 mismatch	Fewer wanted species with a 1-mismatch target; same one target per species, no risk
+g006	target_precision	target_precision	6	5/12 W targets have 1 mismatch	Fewer wanted species with a 1-mismatch target; same one target per species, no risk
+g007	target_precision	target_precision	7	6/12 W targets have 1 mismatch	Fewer wanted species with a 1-mismatch target; same one target per species, no risk
+g008	target_precision	target_precision	8	7/12 W targets have 1 mismatch	Fewer wanted species with a 1-mismatch target; same one target per species, no risk
+g009	target_precision	target_precision	9	8/12 W targets have 1 mismatch	Fewer wanted species with a 1-mismatch target; same one target per species, no risk
+g010	target_precision	target_precision	10	9/12 W targets have 1 mismatch	Fewer wanted species with a 1-mismatch target; same one target per species, no risk
+g011	target_precision	target_precision	11	10/12 W targets have 1 mismatch	Fewer wanted species with a 1-mismatch target; same one target per species, no risk
+g012	target_precision	target_precision	12	11/12 W targets have 1 mismatch	Fewer wanted species with a 1-mismatch target; same one target per species, no risk
+g013	target_supplement	target_supplement	1	0/12 extra targets have 1 mismatch	Exact primary targets fixed; fewer wanted species whose additional target has one mismatch
+g014	target_supplement	target_supplement	2	1/12 extra targets have 1 mismatch	Exact primary targets fixed; fewer wanted species whose additional target has one mismatch
+g015	target_supplement	target_supplement	3	2/12 extra targets have 1 mismatch	Exact primary targets fixed; fewer wanted species whose additional target has one mismatch
+g016	target_supplement	target_supplement	4	3/12 extra targets have 1 mismatch	Exact primary targets fixed; fewer wanted species whose additional target has one mismatch
+g017	target_supplement	target_supplement	5	4/12 extra targets have 1 mismatch	Exact primary targets fixed; fewer wanted species whose additional target has one mismatch
+g018	target_supplement	target_supplement	6	5/12 extra targets have 1 mismatch	Exact primary targets fixed; fewer wanted species whose additional target has one mismatch
+g019	target_supplement	target_supplement	7	6/12 extra targets have 1 mismatch	Exact primary targets fixed; fewer wanted species whose additional target has one mismatch
+g020	target_supplement	target_supplement	8	7/12 extra targets have 1 mismatch	Exact primary targets fixed; fewer wanted species whose additional target has one mismatch
+g021	target_supplement	target_supplement	9	8/12 extra targets have 1 mismatch	Exact primary targets fixed; fewer wanted species whose additional target has one mismatch
+g022	target_supplement	target_supplement	10	9/12 extra targets have 1 mismatch	Exact primary targets fixed; fewer wanted species whose additional target has one mismatch
+g023	target_supplement	target_supplement	11	10/12 extra targets have 1 mismatch	Exact primary targets fixed; fewer wanted species whose additional target has one mismatch
+g024	target_supplement	target_supplement	12	11/12 extra targets have 1 mismatch	Exact primary targets fixed; fewer wanted species whose additional target has one mismatch
+g025	wanted_coverage	wanted_coverage	1	12/12 W species covered	More wanted species with one exact target; no risk and no copy compensation
+g026	wanted_coverage	wanted_coverage	2	11/12 W species covered	More wanted species with one exact target; no risk and no copy compensation
+g027	wanted_coverage	wanted_coverage	3	10/12 W species covered	More wanted species with one exact target; no risk and no copy compensation
+g028	wanted_coverage	wanted_coverage	4	9/12 W species covered	More wanted species with one exact target; no risk and no copy compensation
+g029	wanted_coverage	wanted_coverage	5	8/12 W species covered	More wanted species with one exact target; no risk and no copy compensation
+g030	wanted_coverage	wanted_coverage	6	7/12 W species covered	More wanted species with one exact target; no risk and no copy compensation
+g031	wanted_coverage	wanted_coverage	7	6/12 W species covered	More wanted species with one exact target; no risk and no copy compensation
+g032	wanted_coverage	wanted_coverage	8	5/12 W species covered	More wanted species with one exact target; no risk and no copy compensation
+g033	wanted_coverage	wanted_coverage	9	4/12 W species covered	More wanted species with one exact target; no risk and no copy compensation
+g034	wanted_coverage	wanted_coverage	10	3/12 W species covered	More wanted species with one exact target; no risk and no copy compensation
+g035	wanted_coverage	wanted_coverage	11	2/12 W species covered	More wanted species with one exact target; no risk and no copy compensation
+g036	wanted_coverage	wanted_coverage	12	1/12 W species covered	More wanted species with one exact target; no risk and no copy compensation
+g037	S_count	S_count	1	0 risk sites per U species	Fewer equal-type unwanted TARGET sites; target benefit and I fixed
+g038	S_count	S_count	2	1 risk sites per U species	Fewer equal-type unwanted TARGET sites; target benefit and I fixed
+g039	S_count	S_count	3	2 risk sites per U species	Fewer equal-type unwanted TARGET sites; target benefit and I fixed
+g040	S_count	S_count	4	3 risk sites per U species	Fewer equal-type unwanted TARGET sites; target benefit and I fixed
+g041	S_count	S_count	5	4 risk sites per U species	Fewer equal-type unwanted TARGET sites; target benefit and I fixed
+g042	S_count	S_count	6	5 risk sites per U species	Fewer equal-type unwanted TARGET sites; target benefit and I fixed
+g043	S_count	S_count	7	6 risk sites per U species	Fewer equal-type unwanted TARGET sites; target benefit and I fixed
+g044	S_count	S_count	8	7 risk sites per U species	Fewer equal-type unwanted TARGET sites; target benefit and I fixed
+g045	S_count	S_count	9	8 risk sites per U species	Fewer equal-type unwanted TARGET sites; target benefit and I fixed
+g046	S_count	S_count	10	9 risk sites per U species	Fewer equal-type unwanted TARGET sites; target benefit and I fixed
+g047	S_count	S_count	11	10 risk sites per U species	Fewer equal-type unwanted TARGET sites; target benefit and I fixed
+g048	S_count	S_count	12	11 risk sites per U species	Fewer equal-type unwanted TARGET sites; target benefit and I fixed
+g049	I_count	I_count	1	0 OTHER sites per species	Fewer equal-type OTHER sites in all species; target benefit and S fixed
+g050	I_count	I_count	2	1 OTHER sites per species	Fewer equal-type OTHER sites in all species; target benefit and S fixed
+g051	I_count	I_count	3	2 OTHER sites per species	Fewer equal-type OTHER sites in all species; target benefit and S fixed
+g052	I_count	I_count	4	3 OTHER sites per species	Fewer equal-type OTHER sites in all species; target benefit and S fixed
+g053	I_count	I_count	5	4 OTHER sites per species	Fewer equal-type OTHER sites in all species; target benefit and S fixed
+g054	I_count	I_count	6	5 OTHER sites per species	Fewer equal-type OTHER sites in all species; target benefit and S fixed
+g055	I_count	I_count	7	6 OTHER sites per species	Fewer equal-type OTHER sites in all species; target benefit and S fixed
+g056	I_count	I_count	8	7 OTHER sites per species	Fewer equal-type OTHER sites in all species; target benefit and S fixed
+g057	I_count	I_count	9	8 OTHER sites per species	Fewer equal-type OTHER sites in all species; target benefit and S fixed
+g058	I_count	I_count	10	9 OTHER sites per species	Fewer equal-type OTHER sites in all species; target benefit and S fixed
+g059	I_count	I_count	11	10 OTHER sites per species	Fewer equal-type OTHER sites in all species; target benefit and S fixed
+g060	I_count	I_count	12	11 OTHER sites per species	Fewer equal-type OTHER sites in all species; target benefit and S fixed
+g061	S_similarity	S_similarity	1	4x3mm	More nested mismatches at unwanted TARGET risk sites; wanted targets and I fixed
+g062	S_similarity	S_similarity	2	3x3mm / 1x2mm	More nested mismatches at unwanted TARGET risk sites; wanted targets and I fixed
+g063	S_similarity	S_similarity	3	2x3mm / 2x2mm	More nested mismatches at unwanted TARGET risk sites; wanted targets and I fixed
+g064	S_similarity	S_similarity	4	1x3mm / 3x2mm	More nested mismatches at unwanted TARGET risk sites; wanted targets and I fixed
+g065	S_similarity	S_similarity	5	4x2mm	More nested mismatches at unwanted TARGET risk sites; wanted targets and I fixed
+g066	S_similarity	S_similarity	6	3x2mm / 1x1mm	More nested mismatches at unwanted TARGET risk sites; wanted targets and I fixed
+g067	S_similarity	S_similarity	7	2x2mm / 2x1mm	More nested mismatches at unwanted TARGET risk sites; wanted targets and I fixed
+g068	S_similarity	S_similarity	8	1x2mm / 3x1mm	More nested mismatches at unwanted TARGET risk sites; wanted targets and I fixed
+g069	S_similarity	S_similarity	9	4x1mm	More nested mismatches at unwanted TARGET risk sites; wanted targets and I fixed
+g070	S_similarity	S_similarity	10	3x1mm / 1x0mm	More nested mismatches at unwanted TARGET risk sites; wanted targets and I fixed
+g071	S_similarity	S_similarity	11	2x1mm / 2x0mm	More nested mismatches at unwanted TARGET risk sites; wanted targets and I fixed
+g072	S_similarity	S_similarity	12	4x0mm	More nested mismatches at unwanted TARGET risk sites; wanted targets and I fixed
+g073	I_similarity	I_similarity	1	16x3mm	More nested mismatches at OTHER risk sites; wanted targets and S fixed
+g074	I_similarity	I_similarity	2	12x3mm / 4x2mm	More nested mismatches at OTHER risk sites; wanted targets and S fixed
+g075	I_similarity	I_similarity	3	8x3mm / 8x2mm	More nested mismatches at OTHER risk sites; wanted targets and S fixed
+g076	I_similarity	I_similarity	4	4x3mm / 12x2mm	More nested mismatches at OTHER risk sites; wanted targets and S fixed
+g077	I_similarity	I_similarity	5	16x2mm	More nested mismatches at OTHER risk sites; wanted targets and S fixed
+g078	I_similarity	I_similarity	6	12x2mm / 4x1mm	More nested mismatches at OTHER risk sites; wanted targets and S fixed
+g079	I_similarity	I_similarity	7	8x2mm / 8x1mm	More nested mismatches at OTHER risk sites; wanted targets and S fixed
+g080	I_similarity	I_similarity	8	4x2mm / 12x1mm	More nested mismatches at OTHER risk sites; wanted targets and S fixed
+g081	I_similarity	I_similarity	9	16x1mm	More nested mismatches at OTHER risk sites; wanted targets and S fixed
+g082	I_similarity	I_similarity	10	12x1mm / 4x0mm	More nested mismatches at OTHER risk sites; wanted targets and S fixed
+g083	I_similarity	I_similarity	11	8x1mm / 8x0mm	More nested mismatches at OTHER risk sites; wanted targets and S fixed
+g084	I_similarity	I_similarity	12	16x0mm	More nested mismatches at OTHER risk sites; wanted targets and S fixed
+g085	joint_dominance	joint_dominance	1	12 W covered; 0 S/U; 0 I/species	More exact wanted coverage AND no more S/I risk; all changes point in the same direction
+g086	joint_dominance	joint_dominance	2	11 W covered; 1 S/U; 1 I/species	More exact wanted coverage AND no more S/I risk; all changes point in the same direction
+g087	joint_dominance	joint_dominance	3	10 W covered; 2 S/U; 2 I/species	More exact wanted coverage AND no more S/I risk; all changes point in the same direction
+g088	joint_dominance	joint_dominance	4	9 W covered; 3 S/U; 3 I/species	More exact wanted coverage AND no more S/I risk; all changes point in the same direction
+g089	joint_dominance	joint_dominance	5	8 W covered; 4 S/U; 4 I/species	More exact wanted coverage AND no more S/I risk; all changes point in the same direction
+g090	joint_dominance	joint_dominance	6	7 W covered; 5 S/U; 5 I/species	More exact wanted coverage AND no more S/I risk; all changes point in the same direction
+g091	joint_dominance	joint_dominance	7	6 W covered; 6 S/U; 6 I/species	More exact wanted coverage AND no more S/I risk; all changes point in the same direction
+g092	joint_dominance	joint_dominance	8	5 W covered; 7 S/U; 7 I/species	More exact wanted coverage AND no more S/I risk; all changes point in the same direction
+g093	joint_dominance	joint_dominance	9	4 W covered; 8 S/U; 8 I/species	More exact wanted coverage AND no more S/I risk; all changes point in the same direction
+g094	joint_dominance	joint_dominance	10	3 W covered; 9 S/U; 9 I/species	More exact wanted coverage AND no more S/I risk; all changes point in the same direction
+g095	joint_dominance	joint_dominance	11	2 W covered; 10 S/U; 10 I/species	More exact wanted coverage AND no more S/I risk; all changes point in the same direction
+g096	joint_dominance	joint_dominance	12	1 W covered; 11 S/U; 11 I/species	More exact wanted coverage AND no more S/I risk; all changes point in the same direction

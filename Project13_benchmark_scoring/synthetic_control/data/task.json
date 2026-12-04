@@ -1,0 +1,74 @@
+{
+  "wanted_species": [
+    "W1",
+    "W2",
+    "W3",
+    "W4",
+    "W5",
+    "W6",
+    "W7",
+    "W8",
+    "W9",
+    "W10",
+    "W11",
+    "W12"
+  ],
+  "unwanted_species": [
+    "U1",
+    "U2",
+    "U3",
+    "U4"
+  ],
+  "target_gene_ids_by_species": {
+    "W1": [
+      "TARGET"
+    ],
+    "W2": [
+      "TARGET"
+    ],
+    "W3": [
+      "TARGET"
+    ],
+    "W4": [
+      "TARGET"
+    ],
+    "W5": [
+      "TARGET"
+    ],
+    "W6": [
+      "TARGET"
+    ],
+    "W7": [
+      "TARGET"
+    ],
+    "W8": [
+      "TARGET"
+    ],
+    "W9": [
+      "TARGET"
+    ],
+    "W10": [
+      "TARGET"
+    ],
+    "W11": [
+      "TARGET"
+    ],
+    "W12": [
+      "TARGET"
+    ],
+    "U1": [
+      "TARGET"
+    ],
+    "U2": [
+      "TARGET"
+    ],
+    "U3": [
+      "TARGET"
+    ],
+    "U4": [
+      "TARGET"
+    ]
+  },
+  "target_region_policy": "any_supplied_target_region",
+  "minimum_exact_coverage": 0
+}
