@@ -24,6 +24,15 @@ def read_sites(path):
     return rows
 
 
+def read_inputs(path):
+    with Path(path).open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    for row in rows:
+        row["detected"] = int(row["detected"])
+        row["published_cfd"] = float(row["published_cfd"])
+    return rows
+
+
 def write_csv(path, rows):
     with path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
@@ -76,8 +85,7 @@ def evaluate_detection(rows, repeats=1000, seed=13):
 
 def run_benchmark(data, output, repeats=1000, seed=13):
     output.mkdir(parents=True, exist_ok=True)
-    rows, tables = read_sites(data), load_cfd_tables()
-    # Ignore the saved CFD/mismatch columns when recomputing with current code.
+    rows, tables = read_inputs(data), load_cfd_tables()
     for row in rows:
         row["cfd"], row["mismatches"] = pair_score(row["guide_id"][:20], row["target_seq"], tables)
     write_csv(output / "detection.csv", rows)

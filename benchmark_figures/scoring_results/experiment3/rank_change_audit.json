@@ -1,9 +1,9 @@
 {
   "frozen_source_sha256": {
-    "data/candidates.tsv": "4bad343ef8a6356a52d91b502915925de6552bccff5c09714d66a7ff2d568325",
-    "results/baseline.tsv": "804910434095371218a6f16a4b6097be9d7fcf34d04978370ac1b93bb95425af",
-    "results/global_scores.tsv": "5baf8d616ed7e7a1ff2ece5f4a577180d06be3e304c67077454a1983e165f0f5",
-    "results/site_cfd.tsv": "5cdc214c4ab3bb7e496a3569ec9ad6302e46ce1635cb6a3b0f2917e195a09180"
+    "Project13_benchmark_scoring/synthetic_control/data/candidates.tsv": "4bad343ef8a6356a52d91b502915925de6552bccff5c09714d66a7ff2d568325",
+    "benchmark_figures/scoring_results/experiment3/baseline.tsv": "804910434095371218a6f16a4b6097be9d7fcf34d04978370ac1b93bb95425af",
+    "benchmark_figures/scoring_results/experiment3/global_scores.tsv": "5baf8d616ed7e7a1ff2ece5f4a577180d06be3e304c67077454a1983e165f0f5",
+    "benchmark_figures/scoring_results/experiment3/site_cfd.tsv": "5cdc214c4ab3bb7e496a3569ec9ad6302e46ce1635cb6a3b0f2917e195a09180"
   },
   "global_sweeps_only": true,
   "no_single_guide_perturbations": true,

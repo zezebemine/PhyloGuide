@@ -1,0 +1,17 @@
+{
+  "input_sha256": "e16f10e77b937b5d329fc035f8970be7e14ff643e9bb6b34d365259ea3b137bd",
+  "source_sha256": {
+    "Project13_scoring/cfd.py": "fa4212bdf530e3f2aae70da87929f7d9d22f666b2d7496ca4d65d6fe5735dbef",
+    "Project13_searching/aligner.py": "b176a8afc9ac6af8999b8879ce92dd88c88f889b787e50b2012e11f2fdcaa09e",
+    "Project13_scoring/data/cfd/mismatch_factors.tsv": "9708105d12a1dc85c9de20a046a47022bfa4071a6ee67e274355678a37597a30",
+    "Project13_scoring/data/cfd/pam_factors.tsv": "1c646fd1f14a539ba236e29021536e68500b00974a5eac8e31a81dcd257c9806"
+  },
+  "rows": 26052,
+  "detected": 154,
+  "assay_templates": 27,
+  "unique_spacers": 26,
+  "max_published_cfd_difference": 5.000444502911705e-13,
+  "bootstrap_repeats": 1000,
+  "bootstrap_seed": 13,
+  "numpy_version": "2.3.5"
+}

@@ -3,6 +3,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+from .common import FIGURES, RESULTS
+
 
 def run_synthetic(plot_only=False):
     here = Path(__file__).resolve().parent
@@ -22,4 +24,4 @@ def run_synthetic(plot_only=False):
             sys.executable, "-B", "-X", "utf8", "-m", "unittest", "discover",
             "-s", str(here), "-p", "test_*.py", "-v",
         ], check=True)
-    return here / "figures" if plot_only else here / "RESULTS.md"
+    return FIGURES / "scoring_benchmark3.png" if plot_only else RESULTS / "RESULTS.md"

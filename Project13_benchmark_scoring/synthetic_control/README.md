@@ -2,7 +2,7 @@
 
 当前版本：2026-12-04，seed=20261204。使用12个wanted物种W1–W12、4个unwanted物种U1–U4。八类情境各12个不同条件等级，每级一条guide，共96条；每类形成一条十二候选比较链，共8条链。
 
-每条链产生12×11÷2=66对预期关系，八类合计528对。答案只有组内先后顺序，不计算另一个综合参考分数；不同情境之间没有预设标准总排名。结果及六张图见[RESULTS.md](RESULTS.md)。
+每条链产生12×11÷2=66对预期关系，八类合计528对。答案只有组内先后顺序，不计算另一个综合参考分数；不同情境之间没有预设标准总排名。结果见[实验三报告](../../benchmark_figures/scoring_results/experiment3/RESULTS.md)，指定的三类结果合并为[一张总图](../../benchmark_figures/scoring_benchmark3.png)。
 
 ## 1. 八类情境如何形成十二级
 
@@ -81,7 +81,7 @@ C要求合法PAM、零错配、零bulge的目标覆盖。T/S/I物种内先对不
 
 除检查528对关系是否保持外，还记录每条guide相对默认设置的F、倍数和竞争名次变化。以端点0.1、10下绝对变化≥10名作为展示阈值，完整保留达到阈值的全部候选，并区分自身F改变和自身F不变、仅竞争引起的变化。阈值不表示统计显著性。
 
-代表案例和具体竞争者按新数据重新计算，见RESULTS第4节及rank_change相关表。它们反映模型的风险偏好，不能解释为真实切割或安全性改变，也不能据此挑选湿实验最优参数。
+代表案例和具体竞争者按新数据重新计算，见实验三报告第4节及rank_change相关表。它们反映模型的风险偏好，不能解释为真实切割或安全性改变，也不能据此挑选湿实验最优参数。
 
 ## 6. 独立 limitation 与证据边界
 
@@ -97,13 +97,13 @@ C要求合法PAM、零错配、零bulge的目标覆盖。T/S/I物种内先对不
 python -m pip install -r requirements-benchmark.txt
 python -B -X utf8 -m Project13_benchmark_scoring run-synthetic
 
-# 只用已公布的小表重绘六张图，不运行搜索或评分
+# 只用已公布的小表重绘合成总图，不运行搜索或评分
 python -B -X utf8 -m Project13_benchmark_scoring plot-synthetic
 ```
 
-默认使用当前仓库的`Project13_searching`和`Project13_scoring`；可用`PROJECT13_ROOT`指定另一生产代码目录。原始独立包的算法和参数不变，仅适配仓库路径和入口；本模块不修改生产模型或实验一。运行记录中的`production_commit`和源码哈希对应实际运行时的检出版本。
+默认使用当前仓库的`Project13_searching`和`Project13_scoring`；可用`PROJECT13_ROOT`指定另一生产代码目录。生产算法、参数和比较规则不变；输出目录及合成绘图布局已统一。运行记录中的`production_commit`和源码哈希对应实际运行时的检出版本。
 
-也可以逐步执行，例如`python Project13_benchmark_scoring/synthetic_control/benchmark.py`；首次运行须先执行`generate_data.py`。以下路径均相对于本目录。
+也可以逐步执行，例如`python Project13_benchmark_scoring/synthetic_control/benchmark.py`；首次运行须先执行`generate_data.py`。代码和输入路径相对于本目录；所有结果均写到仓库根目录的 `benchmark_figures/scoring_results/experiment3/`。
 
 | 文件 | 用途 |
 |---|---|
@@ -111,15 +111,15 @@ python -B -X utf8 -m Project13_benchmark_scoring plot-synthetic
 | benchmark.py | 实际搜索、生产CFD/CTSI/F与全列表参数扫描 |
 | evaluate_order.py | 严格关系、并列/反向、整链与独立limitation |
 | analyze_rank_changes.py | 全部大幅变化、位点清单、逐对竞争关系 |
-| plot_results.py / write_report.py | 从当前结果重绘六图并更新RESULTS |
+| plot_results.py / write_report.py | 从当前结果绘制合成总图并更新外部结果报告 |
 | test_benchmark.py | 12项科学一致性与归一化检查 |
 | data/protocol.json / candidates.tsv | 新设计、seed、96条候选及逐级条件 |
 | data/expected_order.tsv / expected_pairs.tsv | 八条十二级答案与528对关系 |
 | data/references.fasta / oracle_sites.tsv | 4,044个参考片段和独立枚举命中 |
-| results/baseline.tsv / within_group_ranks.tsv | 全列表CTSI/F、名次与组内比较 |
-| results/global_scores.tsv / order_metrics.tsv | 参数扫描分数与各设置符合情况 |
-| results/rank_change*.tsv / large_rank_changes.tsv | 名次变化的位点与竞争者解释 |
-| results/audit.json / order_audit.json | 输入、生产源码和答案哈希 |
-| figures/01–06 | 公开PNG/SVG；运行绘图时也会生成本地PDF |
+| benchmark_figures/scoring_results/experiment3/baseline.tsv / within_group_ranks.tsv | 全列表CTSI/F、名次与组内比较 |
+| benchmark_figures/scoring_results/experiment3/global_scores.tsv / order_metrics.tsv | 参数扫描分数与各设置符合情况 |
+| benchmark_figures/scoring_results/experiment3/rank_change*.tsv / large_rank_changes.tsv | 名次变化的位点与竞争者解释 |
+| benchmark_figures/scoring_results/experiment3/audit.json / order_audit.json | 输入、生产源码和答案哈希 |
+| benchmark_figures/scoring_benchmark3.png/.svg | 一张合成总图：A 预期顺序与F，B 参数敏感性，C 排名变化原因 |
 
-Git中只保留代码、固定seed和条件、limitation输入、分析所需小表及PNG/SVG。完整搜索输入、FASTA、独立枚举、搜索bundle和逐对比较明细由`run-synthetic`重建，按本目录的`.gitignore`排除；不上传历史备份、压缩包或旧四级结果。`plot-synthetic`可直接使用公布的小表，不依赖这些大文件。
+本目录只保留代码、固定seed和条件、limitation输入；分析结果小表、报告和PNG/SVG统一放到 `benchmark_figures/`。完整搜索输入、FASTA、独立枚举、搜索bundle和逐对比较明细由`run-synthetic`重建，按输入目录及 `benchmark_figures/scoring_results/.gitignore` 排除；不上传历史备份、压缩包或旧四级结果。`plot-synthetic`可直接使用公布的小表，不依赖这些大文件。

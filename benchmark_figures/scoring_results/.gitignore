@@ -1,0 +1,6 @@
+# Named local reruns and large reconstructable intermediate files are not published.
+/experiment1/*/
+/experiment2/*/
+/experiment3/search_bundle.json
+/experiment3/limitation_search_bundle.json
+/experiment3/pair_comparisons.tsv

@@ -7,7 +7,7 @@ import subprocess
 import numpy as np
 from scipy.stats import spearmanr
 
-from common import HERE, ROOT, VALUES, read_json, read_tsv, write_json, write_tsv
+from common import HERE, ROOT, RESULTS, VALUES, read_json, read_tsv, write_json, write_tsv
 from Project13_searching import CandidateSearcher
 from Project13_scoring import GuideScorer
 from Project13_scoring.numeric import rank_numeric
@@ -36,7 +36,7 @@ def verify_search(bundle, oracle):
 
 
 def main():
-    data, results = HERE / "data", HERE / "results"
+    data, results = HERE / "data", RESULTS
     source_files = sorted(path for path in data.iterdir() if path.is_file())
     input_hashes = {path.name: file_hash(path) for path in source_files}
     fixed = read_json(data / "search_input.json")

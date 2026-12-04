@@ -1,0 +1,9 @@
+subset,method,metric,value,ci_low,ci_high,n,guides,evaluable_guides
+no_alternative_alignment,CFD,macro_within_guide_spearman,0.09868347338935568,-0.3413165266106443,0.5220385154061619,46,11,5
+no_alternative_alignment,CFD,pooled_normalized_spearman,0.4059821153253161,,,46,11,
+no_alternative_alignment,Mismatch_count,macro_within_guide_spearman,0.15275326095494876,-0.43007202884290197,0.5762700797449617,46,11,5
+no_alternative_alignment,Mismatch_count,pooled_normalized_spearman,0.43724801053814416,,,46,11,
+all_gap_free_representations,CFD,macro_within_guide_spearman,0.08957811194653302,-0.2794695071010861,0.4586257309941521,56,12,6
+all_gap_free_representations,CFD,pooled_normalized_spearman,0.26807928913192075,,,56,12,
+all_gap_free_representations,Mismatch_count,macro_within_guide_spearman,0.1344745712953691,-0.3395622121581593,0.5652152484321323,56,12,6
+all_gap_free_representations,Mismatch_count,pooled_normalized_spearman,0.3981027448769635,,,56,12,

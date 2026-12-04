@@ -1,12 +1,14 @@
 """Detection metrics, source parity and published evidence for scoring experiment 1."""
 import csv
+from pathlib import Path
+import tempfile
 import unittest
 
 import numpy as np
 
 from Project13_scoring.cfd import load_cfd_tables
-from Project13_benchmark_scoring import PUBLISHED
-from Project13_benchmark_scoring.benchmark import pair_score, read_sites, subsets
+from Project13_benchmark_scoring import DETECTION_RESULTS, PUBLISHED
+from Project13_benchmark_scoring.benchmark import pair_score, read_inputs, read_sites, subsets
 from Project13_benchmark_scoring.metrics import cluster_interval, detection_metrics
 
 
@@ -44,7 +46,9 @@ class ScoringBenchmarkTests(unittest.TestCase):
         self.assertEqual(len(draws), 80)
 
     def test_published_sites_and_metrics_match_current_cfd(self):
-        rows, tables = read_sites(PUBLISHED / "detection.csv"), load_cfd_tables()
+        rows, tables = read_sites(DETECTION_RESULTS / "detection.csv"), load_cfd_tables()
+        inputs = read_inputs(PUBLISHED / "detection.csv")
+        self.assertEqual(inputs, [{key: r[key] for key in inputs[0]} for r in rows])
         self.assertEqual(len(rows), 26052)
         self.assertEqual(sum(r["detected"] for r in rows), 154)
         self.assertEqual(len({r["guide_id"] for r in rows}), 27)
@@ -54,7 +58,7 @@ class ScoringBenchmarkTests(unittest.TestCase):
             self.assertAlmostEqual(cfd, row["cfd"], places=12)
             self.assertAlmostEqual(cfd, row["published_cfd"], places=10)
             self.assertEqual(mismatches, row["mismatches"])
-        with (PUBLISHED / "metrics.csv").open(encoding="utf-8", newline="") as handle:
+        with (DETECTION_RESULTS / "metrics.csv").open(encoding="utf-8", newline="") as handle:
             published = list(csv.DictReader(handle))
         for subset, data in subsets(rows).items():
             for method, scores in [("CFD", [r["cfd"] for r in data]),
@@ -65,6 +69,25 @@ class ScoringBenchmarkTests(unittest.TestCase):
                                     == (subset,method,metric))
                     self.assertAlmostEqual(values[metric], float(expected["value"]), places=12)
                     self.assertEqual(len(data), int(expected["n"]))
+
+    def test_elevation_filters_and_correlations_match_published_evidence(self):
+        from Project13_benchmark_scoring.intensity import read_csv, run_intensity
+        with tempfile.TemporaryDirectory() as temp:
+            output = run_intensity(PUBLISHED / "elevation.csv", Path(temp), repeats=40)
+            sites = read_csv(output / "sites.csv")
+            off = [r for r in sites if r["control"] == r["on_target"] == "0"]
+            self.assertEqual(len(off), 56)
+            self.assertEqual(sum(r["alternative_alignment"] == "1" for r in off), 10)
+            metrics = {(r["method"], r["metric"]): r for r in read_csv(output / "metrics.csv")
+                       if r["subset"] == "no_alternative_alignment"}
+            pooled = metrics["CFD", "pooled_normalized_spearman"]
+            macro = metrics["CFD", "macro_within_guide_spearman"]
+            self.assertEqual((int(pooled["n"]), int(pooled["guides"])), (46, 11))
+            self.assertEqual(int(macro["evaluable_guides"]), 5)
+            self.assertAlmostEqual(float(pooled["value"]), 0.4059821153253161, places=12)
+            self.assertAlmostEqual(float(macro["value"]), 0.09868347338935568, places=12)
+            self.assertAlmostEqual(float(metrics["Mismatch_count", "macro_within_guide_spearman"]["value"]),
+                                   0.15275326095494873, places=12)
 
 
 if __name__ == "__main__":
