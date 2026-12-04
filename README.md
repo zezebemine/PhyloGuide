@@ -45,8 +45,8 @@ The three core modules do not import one another and require **only the Python 3
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/zezebemine/bmi3_ica_project13.git
-cd bmi3_ica_project13
+git clone https://github.com/zezebemine/PhyloGuide.git
+cd PhyloGuide
 ```
 
 No package installation is required to run the core pipeline.
@@ -205,7 +205,7 @@ See [`Project13_generating/README.md`](Project13_generating/README.md) for the o
 ## Repository Structure
 
 ```text
-bmi3_ica_project13/
+PhyloGuide/
 ├── PhyloGuide/                       # Unified CLI, Python API & coverage tree viewer
 ├── Project13_generating/             # Evolutionary synthetic dataset generator (+ README)
 ├── Project13_searching/              # 20-nt PAM index, short-segment filter & DFS aligner (+ README)
