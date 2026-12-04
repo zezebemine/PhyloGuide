@@ -36,7 +36,7 @@ PhyloGuide connects three decoupled modules under a unified CLI and Python API (
 | :--- | :--- | :--- |
 | 1. Data Generation | [`Project13_generating`](Project13_generating/) | Simulates exon/intron gene families along a balanced phylogenetic tree with controlled conservation, in-frame exonic indels, and PAM-distal off-target copies; also imports custom FASTA/tree datasets. |
 | 2. Indexed Alignment | [`Project13_searching`](Project13_searching/) | Scans both strands for canonical `NGG` PAM motifs into a **20-nt PAM index**, filters candidates via a pigeonhole **short-segment index**, and enumerates all valid mismatch and RNA/DNA bulge alignments via bounded depth-first search. |
-| 3. Scope Scoring & Visualization | `Project13_scoring` + `PhyloGuide/coverage.py` | Scores alignments with site-level CFD (Doench et al., 2016) including single-bulge lookup, retains the highest score per physical PAM site, ranks guides via a composite phylogenetic specificity score (`C`, `T`, `S`, `I`, and `F`), and exports an offline interactive species-tree coverage viewer. |
+| 3. Scope Scoring & Visualization | [`Project13_scoring`](Project13_scoring/) + [`PhyloGuide/coverage.py`](PhyloGuide/coverage.py) | Scores alignments with site-level CFD (Doench et al., 2016) including single-bulge lookup, retains the highest score per physical PAM site, ranks guides via a composite phylogenetic specificity score (`C`, `T`, `S`, `I`, and `F`), and exports an offline interactive species-tree coverage viewer. |
 
 The three core modules do not import one another and require **only the Python 3.10+ standard library**.
 
