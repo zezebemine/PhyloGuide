@@ -173,4 +173,5 @@ def main(argv=None):
             ),
         )
         print(f"{result.run['status']}: {len(result.guides)} guides; {args.out}")
+        print(f"coverage: {Path(args.out) / 'coverage' / 'coverage.html'}")
     return 0

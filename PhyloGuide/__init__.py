@@ -13,6 +13,7 @@ from .api import (
     search,
     sweep,
 )
+from .coverage import plot_coverage
 
 __all__ = [
     "generate",
@@ -21,6 +22,7 @@ __all__ = [
     "scan",
     "label",
     "check",
+    "plot_coverage",
     "golden_write",
     "golden_check",
     "search",

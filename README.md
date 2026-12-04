@@ -34,7 +34,7 @@ PhyloGuide connects three decoupled modules under a unified CLI and Python API (
 | :--- | :--- | :--- |
 | 1. Data Generation | [`Project13_generating`](Project13_generating/README.md) | Simulates exon/intron gene families along a balanced phylogenetic tree with controlled conservation, in-frame exonic indels, and PAM-distal off-target copies; also imports custom FASTA/tree datasets. |
 | 2. Indexed Alignment | [`Project13_searching`](Project13_searching/README.md) | Scans both strands for canonical `NGG` PAM motifs into a **20-nt PAM index**, filters candidates via a pigeonhole **short-segment index**, and enumerates all valid mismatch and RNA/DNA bulge alignments via bounded depth-first search. |
-| 3. Scope Scoring | `Project13_scoring` | Scores each alignment with site-level CFD (Doench et al., 2016) including single-bulge lookup, retains the best calculable score per physical PAM site, and ranks guides via a composite phylogenetic specificity score (`C`, `T`, `S`, `I`, and `F`). |
+| 3. Scope Scoring & Visualization | `Project13_scoring` + `PhyloGuide/coverage.py` | Scores alignments with site-level CFD (Doench et al., 2016) including single-bulge lookup, retains the highest score per physical PAM site, ranks guides via a composite phylogenetic specificity score (`C`, `T`, `S`, `I`, and `F`), and exports an offline interactive species-tree coverage viewer. |
 
 The three core modules do not import one another and require **only the Python 3.10+ standard library**.
 
@@ -53,14 +53,16 @@ No package installation is required to run the core pipeline.
 
 ### 2. End-to-End Run (Synthetic Dataset)
 
-Generate a reproducible synthetic benchmark (`v0`: 8 species, 3 genes, 72 exon fragments) and run searching and scoring for the `wanted` phylogenetic scope:
+Generate a reproducible synthetic benchmark (`v0`: 8 species, 3 genes, 72 exon fragments) and run searching, scoring, and tree visualization for the `wanted` phylogenetic scope:
 
 ```bash
 python -m PhyloGuide generate --preset v0 --seed 13 --out generated_data
 python -m PhyloGuide run --dataset generated_data --scope wanted --out output
 ```
 
-Adjust off-target penalty scales at runtime with `--s0` and `--i0`, or target a wider/narrower clade with `--scope`:
+Open `output/coverage/coverage.html` in any browser (offline, zero third-party dependencies) to switch across ranked candidates, inspect per-species target hits and `T`/`S`/`I` CFD sums on the phylogenetic tree topology, and export SVG tree figures.
+
+Adjust off-target penalty scales at runtime with `--s0` and `--i0`, or target a wider/narrower scope with `--scope`:
 
 ```bash
 python -m PhyloGuide run --dataset generated_data --scope wanted_near --s0 2 --i0 0.5 --out output_near
@@ -97,15 +99,21 @@ Running `python -m PhyloGuide run ... --out output` writes:
 output/
 ├── genes.json                  # Standardized reference sequence records
 ├── task.json                   # Wanted/unwanted species and target gene IDs
+├── tree.nwk                    # Phylogenetic tree used for coverage visualization
 ├── bundle.json                 # All enumerated PAM-site alignments and metadata
-└── scoring/
-    ├── scored_hits.tsv         # Per-alignment CFD scores and selected-site flags
-    ├── species_scores.tsv      # Per-guide, per-species target and off-target sums
-    ├── ranked_guides.tsv       # Final C, T, S, I, F scores, ranks, and completeness flags
-    └── scoring_run.json        # Run metadata, parameters, and partial-CFD audit
+├── scoring/
+│   ├── scored_hits.tsv         # Scoreable alignments with CFD and selected-site flags
+│   ├── skipped_hits.tsv        # Unsupported bulge alignments (excluded from aggregation)
+│   ├── species_scores.tsv      # Per-guide, per-species target and off-target sums
+│   ├── ranked_guides.tsv       # Final C, T, S, I, F scores and ranks
+│   └── scoring_run.json        # Run metadata, parameters, and partial-CFD audit
+└── coverage/
+    ├── coverage.html           # Offline interactive coverage tree viewer for all candidates
+    ├── top_guide.svg           # Static SVG tree for the Rank 1 guide
+    └── species_coverage.tsv    # Per-guide, per-species coverage and risk summary
 ```
 
-Key columns in `scoring/ranked_guides.tsv`: `guide_id`, `guide_seq`, `wanted_coverage`, `unwanted_coverage`, `C`, `T`, `S`, `I`, `s0`, `i0`, `F`, `rank`, `eligible`, `cfd_complete`, and `ranking_status`.
+Columns in `scoring/ranked_guides.tsv`: `guide_id`, `guide_seq`, `wanted_coverage`, `unwanted_coverage`, `C`, `T`, `S`, `I`, `s0`, `i0`, `F`, `rank`, `eligible`, and `eligible_rank`.
 
 ### Python API
 
@@ -198,7 +206,7 @@ See [`Project13_generating/README.md`](Project13_generating/README.md) for the o
 
 ```text
 bmi3_ica_project13/
-├── PhyloGuide/                       # Unified CLI and Python API (python -m PhyloGuide)
+├── PhyloGuide/                       # Unified CLI, Python API & coverage tree viewer
 ├── Project13_generating/             # Evolutionary synthetic dataset generator (+ README)
 ├── Project13_searching/              # 20-nt PAM index, short-segment filter & DFS aligner (+ README)
 ├── Project13_scoring/                # Site-level CFD, bulge lookup & CTSI/F ranking
@@ -215,7 +223,7 @@ bmi3_ica_project13/
 ## Scope & Limitations
 
 - **Sequence-based ranking**: Final $F$ scores balance predicted on-target support against off-target risk based on sequence properties rather than experimentally calibrated editing probabilities.
-- **Single-bulge CFD coverage**: Combined search-and-scoring runs should keep `max_total_bulge_nt` at `0` or `1`. Unsupported single-bulge positions (`RNA` p20; `DNA` p1–p2) are preserved in search output and explicitly flagged as `partial_cfd` rather than imputed.
+- **Single-bulge CFD coverage**: Combined search-and-scoring runs should keep `max_total_bulge_nt` at `0` or `1`. Unsupported single-bulge positions (`RNA` p20; `DNA` p1–p2) are skipped during CFD aggregation, exported to `scoring/skipped_hits.tsv`, and recorded via `partial_cfd` in `scoring_run.json` rather than imputed.
 - **PAM rule**: Indexing targets canonical SpCas9 `NGG` PAM sites with complete 20-nt upstream context on both strands of each input reference fragment.
 
 ---

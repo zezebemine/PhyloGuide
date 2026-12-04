@@ -48,12 +48,14 @@ python -m PhyloGuide run --dataset generated_data/v0 --scope wanted --out output
 
 1. FASTA 外显子记录转换为搜索需要的 `genes` 字典列表，各片段不拼接。
 2. 参考片段本身是编码外显子，因此 `[0, sequence_length)` 作为 exon/CDS。
-3. 从 `config.scopes` 选择 wanted 物种，其余物种组成 unwanted。
+3. 从 `config.scopes` 选择 wanted 物种，其余参考物种组成 unwanted。
 4. 为所有物种指定 `config.target_gene`，其他基因保留以计算 I。
 
 搜索坐标是**每条参考片段内的 0-based half-open 坐标**。生成器 `refs.tsv` 的 `cds_start` 是另一层累计 CDS 偏移，不直接当作搜索的局部坐标。原始外显子序号/偏移保留在数据集文件中。
 
 三个模块互不导入，生成端也不预先计算 CFD 或最终排名。
+
+运行完成后，`output/coverage/coverage.html` 可逐候选查看覆盖树图；`top_guide.svg` 和 `species_coverage.tsv` 提供静态图和对应数据。树仅用于结果展示，wanted 按原 scope 配置确定。
 
 ## 可选的参考扫描、truth 和自检
 

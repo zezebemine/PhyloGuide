@@ -18,6 +18,7 @@ from Project13_scoring import GuideScorer
 from Project13_scoring.io import load_search_bundle, read_json
 from Project13_searching import CandidateSearcher
 
+from .coverage import plot_coverage
 from .pipeline import load_generated_inputs, write_json_stream
 
 
@@ -124,6 +125,9 @@ def run(
     genes, task = load_generated_inputs(dataset_dir, scope=scope, stream=True)
     root = Path(output_dir)
     root.mkdir(parents=True, exist_ok=True)
+    (root / "tree.nwk").write_text(
+        (Path(dataset_dir) / "tree.nwk").read_text(encoding="utf-8-sig"), encoding="utf-8"
+    )
     (root / "task.json").write_text(
         json.dumps(task, ensure_ascii=False, indent=2), encoding="utf-8"
     )
@@ -136,11 +140,13 @@ def run(
     (root / "bundle.json").write_text(
         json.dumps(bundle, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    return GuideScorer(scoring_config).run(
+    result = GuideScorer(scoring_config).run(
         bundle,
         task,
         output_dir=root / "scoring",
     )
+    plot_coverage(root / "tree.nwk", result, root / "coverage")
+    return result
 
 
 def read_task(task):

@@ -92,7 +92,6 @@ def species_rows(result):
 
 def guide_rows(result):
     config = result.run["scoring_config"]
-    incomplete = set(result.run["unsupported_guide_ids"])
     return [{
         "guide_id": row.features.guide_id, "guide_seq": row.features.guide_seq,
         "wanted_coverage": row.features.exact_coverage,
@@ -101,8 +100,6 @@ def guide_rows(result):
         "s0": config["s0"], "i0": config["i0"],
         "F": row.final_score, "rank": row.final_rank,
         "eligible": row.eligible, "eligible_rank": row.eligible_rank,
-        "cfd_complete": row.features.guide_id not in incomplete,
-        "ranking_status": ("partial_cfd" if row.features.guide_id in incomplete else "complete"),
     } for row in result.guides]
 
 
@@ -115,13 +112,18 @@ SITE_FIELDS = ("guide_id", "alignment_id", "physical_site_id", "reference_id", "
 SPECIES_FIELDS = ("guide_id", "species_id", "species_scope", "exact_target_covered",
     "target_site_count", "target_sum", "scope_sum", "non_target_gene_sum", "non_target_gene_site_count")
 GUIDE_FIELDS = ("guide_id", "guide_seq", "wanted_coverage", "unwanted_coverage", "C", "T", "S", "I",
-    "s0", "i0", "F", "rank", "eligible", "eligible_rank", "cfd_complete", "ranking_status")
+    "s0", "i0", "F", "rank", "eligible", "eligible_rank")
 
 
 def write_results(result, output_dir):
     root = Path(output_dir)
     root.mkdir(parents=True, exist_ok=True)
-    write_tsv(root / "scored_hits.tsv", site_rows(result), SITE_FIELDS)
+    rows = site_rows(result)
+    write_tsv(root / "scored_hits.tsv", [row for row in rows if row["cfd"] is not None], SITE_FIELDS)
+    write_tsv(root / "skipped_hits.tsv", [
+        {name: "" if value is None else value for name, value in row.items()}
+        for row in rows if row["cfd"] is None
+    ], SITE_FIELDS)
     write_tsv(root / "species_scores.tsv", species_rows(result), SPECIES_FIELDS)
     write_tsv(root / "ranked_guides.tsv", guide_rows(result), GUIDE_FIELDS)
     (root / "scoring_run.json").write_text(
