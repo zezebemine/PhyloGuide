@@ -1,58 +1,40 @@
-# 实验三结果：十二级预期顺序与 F 是否一致
+# Experiment 3 Results
 
-更新日期：2026-12-04。当前版本使用12个wanted和4个unwanted物种，八类情境各有12个不同等级、每级一条guide，共96条。旧的“四级×三个背景”面板已备份到提交目录之外。
+## 1. Default Ranking Results
 
-## 1. 搜索和默认排序结果
-
-真实搜索与独立双链NGG枚举逐位点一致：4,044个位点，没有多报或漏报。使用生产评分模块，默认s0=i0=1。
-
-| 指标 | 当前结果 |
+| Metric | Result |
 |---|---:|
-| 预先声明的组内优劣关系 | 528对 |
-| 严格符合 | 528/528 |
-| 并列、未区分 | 0 |
-| 反向 | 0 |
-| 十二候选完整比较链符合 | 8/8 |
-| 平均组内 Kendall tau-b | 1.0 |
+| Predefined within-scenario comparisons | 528 |
+| Strict agreement | 528/528 |
+| Ties | 0 |
+| Reversed order | 0 |
+| Complete 12-level chains in agreement | 8/8 |
+| Mean within-scenario Kendall tau-b | 1.0 |
 
-**这是受控方向一致性，不是实际编辑准确率。** 每类12个条件各不相同，已不再用相同条件的三套背景重复计数。每条链仍共享设计条件，528对关系相互依赖，不是528次独立实验。
+## 2. Expected Levels
 
-## 2. 十二个等级如何定义
+[Full set of design conditions](../../../Project13_benchmark_scoring/synthetic_control/data/candidates.tsv)
 
-等级1最理想，等级12最不理想。答案由覆盖数量、位点数量和嵌套错配的条件变化预先规定，不读取CFD系数或F，不计算另一套参考总分。不同情境之间不规定生物学标准总排名。
+## 3. F Scores by Scenario
 
-[完整设计条件](../../../Project13_benchmark_scoring/synthetic_control/data/candidates.tsv)
-
-候选条件表逐项列出96条guide的条件。风险相似度中的 `nxkmm` 表示n个物种的风险位点各有k个错配，`0mm`为完美匹配。额外目标场景保留每个wanted物种的一个精确主目标，再逐步让更多额外目标出现一个固定错配，因此C一直为1。
-
-S/I相似度并非让单个位点产生12种错配数。位点仍只有0、1、2、3错配；通过逐个物种改变这些状态形成12种不同的整体条件。最后一个等级去掉余下的错配，等级间不表示等距的生物学差异。
-
-## 3. 八类 F 结果
-
-| 情境 | guide范围 | 第1级 F | 第12级 F | 不同F数量 | 严格关系符合 |
+| Scenario | Guide IDs | Level 1 F | Level 12 F | Distinct F scores | Comparisons in strict agreement |
 |---|---|---:|---:|---:|---:|
-| 目标匹配精确度 | g001–g012 | 1 | 0.0451389 | 12 | 66/66 |
-| 额外目标匹配 | g013–g024 | 2 | 1.54167 | 12 | 66/66 |
-| 目标物种覆盖 | g025–g036 | 1 | 0.00694444 | 12 | 66/66 |
-| 跨物种风险数量 | g037–g048 | 1 | 0.153846 | 12 | 66/66 |
-| 其他基因风险数量 | g049–g060 | 1 | 0.153846 | 12 | 66/66 |
-| 跨物种风险相似度 | g061–g072 | 0.860927 | 0 | 12 | 66/66 |
-| 其他基因风险相似度 | g073–g084 | 0.860927 | 0.5 | 12 | 66/66 |
-| 覆盖减少且风险增加 | g085–g096 | 1 | 0.000164366 | 12 | 66/66 |
+| Wanted target precision | g001–g012 | 1 | 0.0451389 | 12 | 66/66 |
+| Additional wanted target | g013–g024 | 2 | 1.54167 | 12 | 66/66 |
+| Wanted species coverage | g025–g036 | 1 | 0.00694444 | 12 | 66/66 |
+| Cross-species risk count | g037–g048 | 1 | 0.153846 | 12 | 66/66 |
+| Other-gene risk count | g049–g060 | 1 | 0.153846 | 12 | 66/66 |
+| Cross-species risk similarity | g061–g072 | 0.860927 | 0 | 12 | 66/66 |
+| Other-gene risk similarity | g073–g084 | 0.860927 | 0.5 | 12 | 66/66 |
+| Coverage down, risk up | g085–g096 | 1 | 0.000164366 | 12 | 66/66 |
 
-![实验三合成图：A 预期顺序与F；B 参数敏感性；C 排名变化原因](../../scoring_benchmark3.png)
+![Experiment 3: expected order and F, parameter sensitivity, and rank-change mechanisms](../../scoring_benchmark3.png)
 
-合成图A的每个子图包含12根柱，分别对应12个预期等级。横轴同时给出等级与guide编号；全部面板均从左到右严格下降。A8子图使用对数纵轴，以展示最低分附近的差异，其余面板使用线性纵轴。
+[baseline.tsv](baseline.tsv) · [within_group_ranks.tsv](within_group_ranks.tsv)
 
-完整CTSI/F及全列表名次见[baseline.tsv](baseline.tsv)，组内预期与实际名次见[within_group_ranks.tsv](within_group_ranks.tsv)。
+## 4. Parameter Sensitivity Across the Full Ranking
 
-S_similarity最后一级使4个unwanted物种都有精确目标，C=0，因此F=0。I_similarity中的OTHER精确匹配只增加I，不改变C，因此其末级F=0.5。
-
-## 4. 全列表参数变化
-
-每次给全部96条guide统一设置s0或i0，另一参数固定为1。七个取值为0.1、0.2、0.5、1、2、5、10，共14次单参数扫描，包含两次默认参数设置。所有设置均保留528/528对严格关系以及8/8条完整链。
-
-| 参数值 | s0扫描平均绝对名次变化 | i0扫描平均绝对名次变化 |
+| Parameter value | Mean absolute rank change, s0 sweep | Mean absolute rank change, i0 sweep |
 |---:|---:|---:|
 | 0.1 | 8.719 | 9.292 |
 | 0.2 | 6.667 | 6.885 |
@@ -62,28 +44,20 @@ S_similarity最后一级使4个unwanted物种都有精确目标，C=0，因此F=
 | 5 | 5.781 | 6.271 |
 | 10 | 7.406 | 7.729 |
 
-参数敏感性见合成图B。
+### 4.1 Changes of At Least 10 Ranks
 
-合成图B上排回答组内明确关系是否保留，下排回答全列表相对默认排名移动多大。跨情境没有预设标准总排名，所以后者只作敏感性分析。所有设置都通过方向检验，不能据此挑出湿实验最优s0/i0。
-
-### 4.1 大幅变化的全部候选
-
-以绝对名次变化≥10作为展示阈值，没有统计显著性的含义。每个等级现在只有一条guide，因此候选数也就是不同设计条件的数量。
-
-| 全局设置 | 变化≥10名 | 自身F改变 | 自身F不变、仅竞争变化 |
+| Global setting | Changed by at least 10 ranks | Own F changed | Own F unchanged |
 |---|---:|---:|---:|
 | s0=0.1 | 50 | 21 | 29 |
 | s0=10 | 38 | 13 | 25 |
 | i0=0.1 | 50 | 22 | 28 |
 | i0=10 | 38 | 16 | 22 |
 
-[全部大幅变化候选](large_rank_changes.tsv)
+[All guides that changed by at least 10 ranks](large_rank_changes.tsv)
 
-表中分别标记自身F变化和仅竞争引起的变化，保留全部达到阈值的候选。
+### 4.2 Selected Rank Changes
 
-### 4.2 代表候选：方向与幅度
-
-| 全局设置 | guide | 基线S / I | F变化 | 名次变化 |
+| Global setting | Guide | Baseline S / I | F change | Rank change |
 |---|---|---|---|---|
 | s0=10 | g048 | 5.5 / 0 | 0.153846 → 0.645161 | 79 → 53 |
 | s0=0.1 | g040 | 1.5 / 0 | 0.4 → 0.0625 | 53 → 72 |
@@ -92,26 +66,12 @@ S_similarity最后一级使4个unwanted物种都有精确目标，C=0，因此F=
 | s0=10 | g073 | 0 / 0.161538 | 0.860927 → 0.860927 | 19 → 31 |
 | s0=0.1 | g030 | 0 / 0 | 0.340278 → 0.340278 | 57 → 45 |
 
-**跨物种风险：** g048在每个unwanted物种有11个一错配TARGET位点，共44个；单点CFD=0.5，所以S=5.5。g040每个unwanted物种有3个位点，共12个，S=1.5。放松s0时，这些候选因跨物种惩罚减弱而获益；提高排名表示模型更容忍这种风险，不表示序列变得更安全。
+[rank_change_crossings.tsv](rank_change_crossings.tsv)
 
-**其他基因风险：** g060在16个物种中各有11个OTHER一错配位点，共176个，I=5.5。它与g048的默认F相同，但风险角色不同；调大i0主要放松前者，调大s0主要放松后者。
+## 5. Separate Limitation Example
 
-**幅度：** g048的S比g040大，分数对s0的相对反应更强。但名次还取决于附近竞争者和原有排名，不能把移动名数直接解释为生物学风险大小。逐对竞争者清单和移除/新增排在前方的候选数见[rank_change_crossings.tsv](rank_change_crossings.tsv)。
+[Full values for the benefit–risk trade-off example](limitation.tsv)
 
-**纯竞争变化：** g073的S=0，调整s0后其F不变，却会被S惩罚放松后获益的候选超过。g030覆盖7/12个wanted物种且S=I=0，收紧风险惩罚时自身分数不变，也可能因竞争者下降而提前。
+## 6. Scope of Evidence
 
-代表候选完整参数轨迹见合成图C。
-
-## 5. 独立保留的 limitation
-
-原截图例子仍用其冻结的4 wanted、4 unwanted输入，与新的16物种主面板分开计算。g01每个目标物种一个精确目标、无风险，F=1；g44每个目标物种三个精确目标，并带S风险，F≈2.171866。两者收益和风险同时增加，未给它们编造标准优劣，不进入528对关系。
-
-[收益风险补偿例子的完整数值](limitation.tsv)
-
-它说明多个目标位点的线性累加可以补偿风险。若任务硬性要求完全避免某类风险，F排序不能替代该约束；多个目标位点也不等于真实敲除收益按同样倍数增长。
-
-## 6. 证据范围
-
-本次增加的是不同受控条件的数量，不是独立生物学重复。固定嵌套错配和单方向数量变化本身具有单调性，通过检验主要支持搜索交接、角色汇总、归一化和F计算符合设计；不能验证任意序列的真实切割强弱、收益风险权重或安全性。外部实验一、二保持原数据与结果。
-
-数据、生产源码及版本哈希见[audit.json](audit.json)；预期答案哈希见[order_audit.json](order_audit.json)。
+[audit.json](audit.json) · [order_audit.json](order_audit.json)

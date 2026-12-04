@@ -25,12 +25,14 @@ def run_native(payload, method, work):
         payload["task"]["wanted_species"],
         payload["task"]["target_gene_ids_by_species"],
     )
-    available = {guide["guide_seq"] for guide in searcher.candidates}
-    if not all(guide["guide_seq"] in available for guide in payload["guides"]):
-        raise ValueError(
-            "Frozen guide batch is not present in target-derived candidates"
-        )
-    searcher.candidates = [dict(guide) for guide in payload["guides"]]
+    if payload["settings"].get("guide_selection") == "production":
+        if searcher.candidates != payload["guides"]:
+            raise ValueError("Frozen guides differ from the full production candidate list")
+    else:
+        available = {guide["guide_seq"] for guide in searcher.candidates}
+        if not all(guide["guide_seq"] in available for guide in payload["guides"]):
+            raise ValueError("Frozen guide batch is not present in target-derived candidates")
+        searcher.candidates = [dict(guide) for guide in payload["guides"]]
     built = time.perf_counter()
     if method == "exhaustive":
         bundle = searcher.search(alignment_verifier=exhaustive_alignments)

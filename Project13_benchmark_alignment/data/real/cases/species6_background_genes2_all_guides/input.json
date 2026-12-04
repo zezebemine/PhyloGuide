@@ -1198,201 +1198,810 @@
   "guides": [
     {
       "guide_id": "g1",
-      "guide_seq": "TTAGTGATACTTGTGGGCCA"
+      "guide_seq": "AAAATAAAAGAAAATAAAGT"
     },
     {
       "guide_id": "g2",
-      "guide_seq": "AGAATTCACCCCACCAGTGC"
+      "guide_seq": "AAACTGGGGGATATTATGAA"
     },
     {
       "guide_id": "g3",
-      "guide_seq": "GTCTGCCGTTACTGCCCTGT"
-    },
-    {
-      "guide_id": "g4",
-      "guide_seq": "AGGTGCCCTTGAGGTTGTCC"
-    },
-    {
-      "guide_id": "g5",
-      "guide_seq": "GTCCACTCCTGATGCTGTTA"
-    },
-    {
-      "guide_id": "g6",
-      "guide_seq": "TCAAAGAACCTCTGGGTCCA"
-    },
-    {
-      "guide_id": "g7",
-      "guide_seq": "ACAGTGCAGCTCACTCAGTG"
-    },
-    {
-      "guide_id": "g8",
-      "guide_seq": "GAATTCTTTGCCAAAGTGAT"
-    },
-    {
-      "guide_id": "g9",
-      "guide_seq": "GGCTCACCTGGACAACCTCA"
-    },
-    {
-      "guide_id": "g10",
-      "guide_seq": "TGAAGTTGGTGGTGAGGCCC"
-    },
-    {
-      "guide_id": "g11",
-      "guide_seq": "AACCCTAAGGTGAAGGCTCA"
-    },
-    {
-      "guide_id": "g12",
-      "guide_seq": "GGCTGGTGTGGCTAATGCCC"
-    },
-    {
-      "guide_id": "g13",
-      "guide_seq": "CAAAGGACTCAAAGAACCTC"
-    },
-    {
-      "guide_id": "g14",
-      "guide_seq": "GCTCATGGCAAGAAAGTGCT"
-    },
-    {
-      "guide_id": "g15",
-      "guide_seq": "GAGGTTCTTTGAGTCCTTTG"
-    },
-    {
-      "guide_id": "g16",
-      "guide_seq": "ACGTGGATCCTGAGAACTTC"
-    },
-    {
-      "guide_id": "g17",
-      "guide_seq": "TGAATTCTTTGCCAAAGTGA"
-    },
-    {
-      "guide_id": "g18",
-      "guide_seq": "CCTGTGGGGCAAGGTGAACG"
-    },
-    {
-      "guide_id": "g19",
-      "guide_seq": "TGATAGGCAGCCTGCACTGG"
-    },
-    {
-      "guide_id": "g20",
-      "guide_seq": "GCAGGCTGCCTATCAGAAAG"
-    },
-    {
-      "guide_id": "g21",
       "guide_seq": "AAAGGACTCAAAGAACCTCT"
     },
     {
+      "guide_id": "g4",
+      "guide_seq": "AACAGGGTACAGTTTAGAAT"
+    },
+    {
+      "guide_id": "g5",
+      "guide_seq": "AACCCTAAGGTGAAGGCTCA"
+    },
+    {
+      "guide_id": "g6",
+      "guide_seq": "AACTTAACCATAGAAAAGAA"
+    },
+    {
+      "guide_id": "g7",
+      "guide_seq": "AAGACTCTTGGGTTTCTGAT"
+    },
+    {
+      "guide_id": "g8",
+      "guide_seq": "AAGCAAATGTAAGCAATAGA"
+    },
+    {
+      "guide_id": "g9",
+      "guide_seq": "AAGGAACCTTTAATAGAAAT"
+    },
+    {
+      "guide_id": "g10",
+      "guide_seq": "AAGGGGAAAGAAAACATCAA"
+    },
+    {
+      "guide_id": "g11",
+      "guide_seq": "AAGGTGAACGTGGATGAAGT"
+    },
+    {
+      "guide_id": "g12",
+      "guide_seq": "AAGGTTACAAGACAGGCTTA"
+    },
+    {
+      "guide_id": "g13",
+      "guide_seq": "AAGTCCAACTACTAAACTGG"
+    },
+    {
+      "guide_id": "g14",
+      "guide_seq": "AATAAAAGAAGAATGGTAGC"
+    },
+    {
+      "guide_id": "g15",
+      "guide_seq": "AATGCAAAATTACCCTGATT"
+    },
+    {
+      "guide_id": "g16",
+      "guide_seq": "ACAGCTCCTGGGCAACGTGC"
+    },
+    {
+      "guide_id": "g17",
+      "guide_seq": "ACAGTGCAGCTCACTCAGTG"
+    },
+    {
+      "guide_id": "g18",
+      "guide_seq": "ACCACCAGCAGCCTAAGGGT"
+    },
+    {
+      "guide_id": "g19",
+      "guide_seq": "ACCAGCCACCACTTTCTGAT"
+    },
+    {
+      "guide_id": "g20",
+      "guide_seq": "ACCAGTAGAAACTGGGCATG"
+    },
+    {
+      "guide_id": "g21",
+      "guide_seq": "ACCATAAAATAAAAGAAGAA"
+    },
+    {
       "guide_id": "g22",
-      "guide_seq": "CAGAGGTTCTTTGAGTCCTT"
+      "guide_seq": "ACCATTCTTCTTTTATTTTA"
     },
     {
       "guide_id": "g23",
-      "guide_seq": "CTTGCCCCACAGGGCAGTAA"
+      "guide_seq": "ACCCTAGGGTGTGGCTCCAC"
     },
     {
       "guide_id": "g24",
-      "guide_seq": "CCACGTTCACCTTGCCCCAC"
+      "guide_seq": "ACCCTGTGGAGCCACACCCT"
     },
     {
       "guide_id": "g25",
-      "guide_seq": "CGGTGCCTTTAGTGATGGCC"
+      "guide_seq": "ACCTTGATACCAACCTGCCC"
     },
     {
       "guide_id": "g26",
-      "guide_seq": "GTGCTCGGTGCCTTTAGTGA"
+      "guide_seq": "ACGTGGATCCTGAGAACTTC"
     },
     {
       "guide_id": "g27",
-      "guide_seq": "GCCTATCAGAAAGTGGTGGC"
+      "guide_seq": "ACTGACTCTCTCTGCCTATT"
     },
     {
       "guide_id": "g28",
-      "guide_seq": "GCCCATAACAGCATCAGGAG"
+      "guide_seq": "ACTTAACCATAGAAAAGAAG"
     },
     {
       "guide_id": "g29",
-      "guide_seq": "GAAGTTGGTGGTGAGGCCCT"
+      "guide_seq": "AGAACTTCAGGGTGAGTCTA"
     },
     {
       "guide_id": "g30",
-      "guide_seq": "CGTGGATGAAGTTGGTGGTG"
+      "guide_seq": "AGAATAACAGTGATAATTTC"
     },
     {
       "guide_id": "g31",
-      "guide_seq": "TCCACTCCTGATGCTGTTAT"
+      "guide_seq": "AGAATTCACCCCACCAGTGC"
     },
     {
       "guide_id": "g32",
-      "guide_seq": "GGCTGCCTATCAGAAAGTGG"
+      "guide_seq": "AGACTCACCCTGAAGTTCTC"
     },
     {
       "guide_id": "g33",
-      "guide_seq": "CACGTTCACCTTGCCCCACA"
-    },
-    {
-      "guide_id": "g34",
-      "guide_seq": "CGTTACTGCCCTGTGGGGCA"
-    },
-    {
-      "guide_id": "g35",
       "guide_seq": "AGAGGTTCTTTGAGTCCTTT"
     },
     {
+      "guide_id": "g34",
+      "guide_seq": "AGCACGTTGCCCAGGAGCTG"
+    },
+    {
+      "guide_id": "g35",
+      "guide_seq": "AGCAGGGAGGGCAGGAGCCA"
+    },
+    {
       "guide_id": "g36",
-      "guide_seq": "TGAGGTTGTCCAGGTGAGCC"
+      "guide_seq": "AGCGAGCTTAGTGATACTTG"
     },
     {
       "guide_id": "g37",
-      "guide_seq": "TTCTGATAGGCAGCCTGCAC"
+      "guide_seq": "AGCTGGATTGTAGCTGCTAT"
     },
     {
       "guide_id": "g38",
-      "guide_seq": "TGTGTGCTGGCCCATCACTT"
+      "guide_seq": "AGCTGTGGGAGGAAGACAAG"
     },
     {
       "guide_id": "g39",
-      "guide_seq": "GGGTTGCCCATAACAGCATC"
+      "guide_seq": "AGGAGTGGACAGATCCCCAA"
     },
     {
       "guide_id": "g40",
-      "guide_seq": "GTGAGCCAGGCCATCACTAA"
+      "guide_seq": "AGGCAGAATCCAGATGCTCA"
     },
     {
       "guide_id": "g41",
-      "guide_seq": "GCTCACCTGGACAACCTCAA"
+      "guide_seq": "AGGGCTGGGCATAAAAGTCA"
     },
     {
       "guide_id": "g42",
-      "guide_seq": "ATAGGCAGCCTGCACTGGTG"
+      "guide_seq": "AGGTGCCCTTGAGGTTGTCC"
     },
     {
       "guide_id": "g43",
-      "guide_seq": "GTGTGGCAAAGGTGCCCTTG"
+      "guide_seq": "AGTCTGCCGTTACTGCCCTG"
     },
     {
       "guide_id": "g44",
-      "guide_seq": "CAACGTGCTGGTCTGTGTGC"
+      "guide_seq": "ATAATCATTATACATATTTA"
     },
     {
       "guide_id": "g45",
-      "guide_seq": "TGCTGTTATGGGCAACCCTA"
+      "guide_seq": "ATAGGAAGGGGATAAGTAAC"
     },
     {
       "guide_id": "g46",
-      "guide_seq": "TGGTCTACCCTTGGACCCAG"
+      "guide_seq": "ATAGGCAGCCTGCACTGGTG"
     },
     {
       "guide_id": "g47",
-      "guide_seq": "TGCCATGAGCCTTCACCTTA"
+      "guide_seq": "ATATCCCCCAGTTTAGTAGT"
     },
     {
       "guide_id": "g48",
-      "guide_seq": "ACCAGCCACCACTTTCTGAT"
+      "guide_seq": "ATCACTGTTATTCTTTAGAA"
+    },
+    {
+      "guide_id": "g49",
+      "guide_seq": "ATCACTTAGACCTCACCCTG"
+    },
+    {
+      "guide_id": "g50",
+      "guide_seq": "ATCTACTCCCAGGAGCAGGG"
+    },
+    {
+      "guide_id": "g51",
+      "guide_seq": "ATTAGCAAAAGGGCCTAGCT"
+    },
+    {
+      "guide_id": "g52",
+      "guide_seq": "ATTCCAAATAGTAATGTACT"
+    },
+    {
+      "guide_id": "g53",
+      "guide_seq": "CAAAGAACCTCTGGGTCCAA"
+    },
+    {
+      "guide_id": "g54",
+      "guide_seq": "CAAAGGACTCAAAGAACCTC"
+    },
+    {
+      "guide_id": "g55",
+      "guide_seq": "CAACGTGCTGGTCTGTGTGC"
+    },
+    {
+      "guide_id": "g56",
+      "guide_seq": "CACAGACCAGCACGTTGCCC"
+    },
+    {
+      "guide_id": "g57",
+      "guide_seq": "CACGTTCACCTTGCCCCACA"
+    },
+    {
+      "guide_id": "g58",
+      "guide_seq": "CACTGACTCTCTCTGCCTAT"
+    },
+    {
+      "guide_id": "g59",
+      "guide_seq": "CAGACTTCTCCTCAGGAGTC"
+    },
+    {
+      "guide_id": "g60",
+      "guide_seq": "CAGAGGTTCTTTGAGTCCTT"
+    },
+    {
+      "guide_id": "g61",
+      "guide_seq": "CAGCTCACTCAGTGTGGCAA"
+    },
+    {
+      "guide_id": "g62",
+      "guide_seq": "CAGGGCTGGGCATAAAAGTC"
+    },
+    {
+      "guide_id": "g63",
+      "guide_seq": "CAGTGATAATTTCTGGGTTA"
+    },
+    {
+      "guide_id": "g64",
+      "guide_seq": "CAGTTTAGTAGTTGGACTTA"
+    },
+    {
+      "guide_id": "g65",
+      "guide_seq": "CATGGTGCACCTGACTCCTG"
+    },
+    {
+      "guide_id": "g66",
+      "guide_seq": "CCAATCTACTCCCAGGAGCA"
+    },
+    {
+      "guide_id": "g67",
+      "guide_seq": "CCACGTTCACCTTGCCCCAC"
+    },
+    {
+      "guide_id": "g68",
+      "guide_seq": "CCAGTTTAGTAGTTGGACTT"
+    },
+    {
+      "guide_id": "g69",
+      "guide_seq": "CCCTAGGGTGTGGCTCCACA"
+    },
+    {
+      "guide_id": "g70",
+      "guide_seq": "CCCTGCTCCTGGGAGTAGAT"
+    },
+    {
+      "guide_id": "g71",
+      "guide_seq": "CCCTGGGCAGGTTGGTATCA"
+    },
+    {
+      "guide_id": "g72",
+      "guide_seq": "CCCTGTGGAGCCACACCCTA"
+    },
+    {
+      "guide_id": "g73",
+      "guide_seq": "CCTAAGTCCAACTACTAAAC"
+    },
+    {
+      "guide_id": "g74",
+      "guide_seq": "CCTGTGGGGCAAGGTGAACG"
+    },
+    {
+      "guide_id": "g75",
+      "guide_seq": "CCTTGATACCAACCTGCCCA"
+    },
+    {
+      "guide_id": "g76",
+      "guide_seq": "CGGTGCCTTTAGTGATGGCC"
+    },
+    {
+      "guide_id": "g77",
+      "guide_seq": "CGTGGATCCTGAGAACTTCA"
+    },
+    {
+      "guide_id": "g78",
+      "guide_seq": "CGTGGATGAAGTTGGTGGTG"
+    },
+    {
+      "guide_id": "g79",
+      "guide_seq": "CGTTACTGCCCTGTGGGGCA"
+    },
+    {
+      "guide_id": "g80",
+      "guide_seq": "CGTTGCCCAGGAGCTGTGGG"
+    },
+    {
+      "guide_id": "g81",
+      "guide_seq": "CTAAGTCCAACTACTAAACT"
+    },
+    {
+      "guide_id": "g82",
+      "guide_seq": "CTCAGGAGTCAGGTGCACCA"
+    },
+    {
+      "guide_id": "g83",
+      "guide_seq": "CTCCCAGGAGCAGGGAGGGC"
+    },
+    {
+      "guide_id": "g84",
+      "guide_seq": "CTCCTGCCCTCCCTGCTCCT"
+    },
+    {
+      "guide_id": "g85",
+      "guide_seq": "CTGACTTTTATGCCCAGCCC"
+    },
+    {
+      "guide_id": "g86",
+      "guide_seq": "CTGCCTAGTACATTACTATT"
+    },
+    {
+      "guide_id": "g87",
+      "guide_seq": "CTTAGTGATACTTGTGGGCC"
+    },
+    {
+      "guide_id": "g88",
+      "guide_seq": "CTTGCCCCACAGGGCAGTAA"
+    },
+    {
+      "guide_id": "g89",
+      "guide_seq": "GAAAATAAATGTTTTTTATT"
+    },
+    {
+      "guide_id": "g90",
+      "guide_seq": "GAACTTAACCATAGAAAAGA"
+    },
+    {
+      "guide_id": "g91",
+      "guide_seq": "GAACTTCAGGGTGAGTCTAT"
+    },
+    {
+      "guide_id": "g92",
+      "guide_seq": "GAAGGGGAAAGAAAACATCA"
+    },
+    {
+      "guide_id": "g93",
+      "guide_seq": "GAAGTTGGTGGTGAGGCCCT"
+    },
+    {
+      "guide_id": "g94",
+      "guide_seq": "GAATAACAGTGATAATTTCT"
+    },
+    {
+      "guide_id": "g95",
+      "guide_seq": "GAATTCTTTGCCAAAGTGAT"
+    },
+    {
+      "guide_id": "g96",
+      "guide_seq": "GACAAATGATTGCATCAGTG"
+    },
+    {
+      "guide_id": "g97",
+      "guide_seq": "GACCACCAGCAGCCTAAGGG"
+    },
+    {
+      "guide_id": "g98",
+      "guide_seq": "GACGAATGATTGCATCAGTG"
+    },
+    {
+      "guide_id": "g99",
+      "guide_seq": "GAGCAGGGAGGGCAGGAGCC"
+    },
+    {
+      "guide_id": "g100",
+      "guide_seq": "GAGGTTCTTTGAGTCCTTTG"
+    },
+    {
+      "guide_id": "g101",
+      "guide_seq": "GAGTAGATTGGCCAACCCTA"
+    },
+    {
+      "guide_id": "g102",
+      "guide_seq": "GATAGGCAGCCTGCACTGGT"
+    },
+    {
+      "guide_id": "g103",
+      "guide_seq": "GATTATTCTGAGTCCAAGCT"
+    },
+    {
+      "guide_id": "g104",
+      "guide_seq": "GATTGGCCAACCCTAGGGTG"
+    },
+    {
+      "guide_id": "g105",
+      "guide_seq": "GCAACCTCAAACAGACACCA"
+    },
+    {
+      "guide_id": "g106",
+      "guide_seq": "GCACGTTGCCCAGGAGCTGT"
+    },
+    {
+      "guide_id": "g107",
+      "guide_seq": "GCACTGTGACAAGCTGCACG"
+    },
+    {
+      "guide_id": "g108",
+      "guide_seq": "GCAGGCTGCCTATCAGAAAG"
+    },
+    {
+      "guide_id": "g109",
+      "guide_seq": "GCCAATCTACTCCCAGGAGC"
+    },
+    {
+      "guide_id": "g110",
+      "guide_seq": "GCCCATAACAGCATCAGGAG"
+    },
+    {
+      "guide_id": "g111",
+      "guide_seq": "GCCCTGAAAGAAAGAGATTA"
+    },
+    {
+      "guide_id": "g112",
+      "guide_seq": "GCCTATCAGAAAGTGGTGGC"
+    },
+    {
+      "guide_id": "g113",
+      "guide_seq": "GCGAGCTTAGTGATACTTGT"
+    },
+    {
+      "guide_id": "g114",
+      "guide_seq": "GCTCACCTGGACAACCTCAA"
+    },
+    {
+      "guide_id": "g115",
+      "guide_seq": "GCTCATGGCAAGAAAGTGCT"
+    },
+    {
+      "guide_id": "g116",
+      "guide_seq": "GCTCCTGCCCTCCCTGCTCC"
+    },
+    {
+      "guide_id": "g117",
+      "guide_seq": "GGAGGGCAGGAGCCAGGGCT"
+    },
+    {
+      "guide_id": "g118",
+      "guide_seq": "GGAGTAGATTGGCCAACCCT"
+    },
+    {
+      "guide_id": "g119",
+      "guide_seq": "GGCTCACCTGGACAACCTCA"
+    },
+    {
+      "guide_id": "g120",
+      "guide_seq": "GGCTGCCTATCAGAAAGTGG"
+    },
+    {
+      "guide_id": "g121",
+      "guide_seq": "GGCTGCTGGTGGTCTACCCT"
+    },
+    {
+      "guide_id": "g122",
+      "guide_seq": "GGCTGGTGTGGCTAATGCCC"
+    },
+    {
+      "guide_id": "g123",
+      "guide_seq": "GGGAGGGCAGGAGCCAGGGC"
+    },
+    {
+      "guide_id": "g124",
+      "guide_seq": "GGGTGGGAAAATAGCCCAAT"
+    },
+    {
+      "guide_id": "g125",
+      "guide_seq": "GGGTGTGGCTCCACAGGGTG"
+    },
+    {
+      "guide_id": "g126",
+      "guide_seq": "GGGTTGCCCATAACAGCATC"
+    },
+    {
+      "guide_id": "g127",
+      "guide_seq": "GGGTTGGCCAATCTACTCCC"
+    },
+    {
+      "guide_id": "g128",
+      "guide_seq": "GGTAGACCACCAGCAGCCTA"
+    },
+    {
+      "guide_id": "g129",
+      "guide_seq": "GTAACGGCAGACTTCTCCTC"
+    },
+    {
+      "guide_id": "g130",
+      "guide_seq": "GTACACATATTGACCAAATC"
+    },
+    {
+      "guide_id": "g131",
+      "guide_seq": "GTAGACCACCAGCAGCCTAA"
+    },
+    {
+      "guide_id": "g132",
+      "guide_seq": "GTATGAACATGATTAGCAAA"
+    },
+    {
+      "guide_id": "g133",
+      "guide_seq": "GTCCACTCCTGATGCTGTTA"
+    },
+    {
+      "guide_id": "g134",
+      "guide_seq": "GTCTGCCGTTACTGCCCTGT"
+    },
+    {
+      "guide_id": "g135",
+      "guide_seq": "GTCTTCCTCCCACAGCTCCT"
+    },
+    {
+      "guide_id": "g136",
+      "guide_seq": "GTGAACGTGGATGAAGTTGG"
+    },
+    {
+      "guide_id": "g137",
+      "guide_seq": "GTGAGCCAGGCCATCACTAA"
+    },
+    {
+      "guide_id": "g138",
+      "guide_seq": "GTGCTCGGTGCCTTTAGTGA"
+    },
+    {
+      "guide_id": "g139",
+      "guide_seq": "GTGGAGACAGAGAAGACTCT"
+    },
+    {
+      "guide_id": "g140",
+      "guide_seq": "GTGGAGCCACACCCTAGGGT"
+    },
+    {
+      "guide_id": "g141",
+      "guide_seq": "GTGTGGCAAAGGTGCCCTTG"
+    },
+    {
+      "guide_id": "g142",
+      "guide_seq": "GTTAAGTTCATGTCATAGGA"
+    },
+    {
+      "guide_id": "g143",
+      "guide_seq": "TAAACTGGGGGATATTATGA"
+    },
+    {
+      "guide_id": "g144",
+      "guide_seq": "TAAATTGTAACTGATGTAAG"
+    },
+    {
+      "guide_id": "g145",
+      "guide_seq": "TAACAGGGTACAGTTTAGAA"
+    },
+    {
+      "guide_id": "g146",
+      "guide_seq": "TAAGGAGACCAGTAGAAACT"
+    },
+    {
+      "guide_id": "g147",
+      "guide_seq": "TAAGTCCAACTACTAAACTG"
+    },
+    {
+      "guide_id": "g148",
+      "guide_seq": "TAAGTTCATGTCATAGGAAG"
+    },
+    {
+      "guide_id": "g149",
+      "guide_seq": "TAATCATTATACATATTTAT"
+    },
+    {
+      "guide_id": "g150",
+      "guide_seq": "TACACATATTGACCAAATCA"
+    },
+    {
+      "guide_id": "g151",
+      "guide_seq": "TAGGAAGGGGATAAGTAACA"
+    },
+    {
+      "guide_id": "g152",
+      "guide_seq": "TAGTGATGGCCTGGCTCACC"
+    },
+    {
+      "guide_id": "g153",
+      "guide_seq": "TAGTTGGACTTAGGGAACAA"
+    },
+    {
+      "guide_id": "g154",
+      "guide_seq": "TATGAACATGATTAGCAAAA"
+    },
+    {
+      "guide_id": "g155",
+      "guide_seq": "TATGAAGGGCCTTGAGCATC"
+    },
+    {
+      "guide_id": "g156",
+      "guide_seq": "TATGGGCAACCCTAAGGTGA"
+    },
+    {
+      "guide_id": "g157",
+      "guide_seq": "TATGGTTAAGTTCATGTCAT"
+    },
+    {
+      "guide_id": "g158",
+      "guide_seq": "TCAAAGAACCTCTGGGTCCA"
+    },
+    {
+      "guide_id": "g159",
+      "guide_seq": "TCAGAAAGTGGTGGCTGGTG"
+    },
+    {
+      "guide_id": "g160",
+      "guide_seq": "TCCACATGCCCAGTTTCTAC"
+    },
+    {
+      "guide_id": "g161",
+      "guide_seq": "TCCACTCCTGATGCTGTTAT"
+    },
+    {
+      "guide_id": "g162",
+      "guide_seq": "TCCCACCCTTAGGCTGCTGG"
+    },
+    {
+      "guide_id": "g163",
+      "guide_seq": "TCCCTAATCTCTTTCTTTCA"
+    },
+    {
+      "guide_id": "g164",
+      "guide_seq": "TCTACTCCCAGGAGCAGGGA"
+    },
+    {
+      "guide_id": "g165",
+      "guide_seq": "TCTGCCGTTACTGCCCTGTG"
+    },
+    {
+      "guide_id": "g166",
+      "guide_seq": "TCTTCTTTTATTTTATGGTT"
+    },
+    {
+      "guide_id": "g167",
+      "guide_seq": "TGAAGTTGGTGGTGAGGCCC"
+    },
+    {
+      "guide_id": "g168",
+      "guide_seq": "TGAATTCTTTGCCAAAGTGA"
+    },
+    {
+      "guide_id": "g169",
+      "guide_seq": "TGAGGTTGTCCAGGTGAGCC"
+    },
+    {
+      "guide_id": "g170",
+      "guide_seq": "TGATAGGCAGCCTGCACTGG"
+    },
+    {
+      "guide_id": "g171",
+      "guide_seq": "TGCACCATGGTGTCTGTTTG"
+    },
+    {
+      "guide_id": "g172",
+      "guide_seq": "TGCATCAGTGTGGAACTCTC"
+    },
+    {
+      "guide_id": "g173",
+      "guide_seq": "TGCCATGAGCCTTCACCTTA"
+    },
+    {
+      "guide_id": "g174",
+      "guide_seq": "TGCCCTGAAAGAAAGAGATT"
+    },
+    {
+      "guide_id": "g175",
+      "guide_seq": "TGCTGTCCAATTTCTATTAA"
+    },
+    {
+      "guide_id": "g176",
+      "guide_seq": "TGCTGTTATGGGCAACCCTA"
+    },
+    {
+      "guide_id": "g177",
+      "guide_seq": "TGGAGACAGAGAAGACTCTT"
+    },
+    {
+      "guide_id": "g178",
+      "guide_seq": "TGGGCTATTTTCCCACCCTT"
+    },
+    {
+      "guide_id": "g179",
+      "guide_seq": "TGGTATCAAGGTTACAAGAC"
+    },
+    {
+      "guide_id": "g180",
+      "guide_seq": "TGGTCTACCCTTGGACCCAG"
+    },
+    {
+      "guide_id": "g181",
+      "guide_seq": "TGGTGAGGCCCTGGGCAGGT"
+    },
+    {
+      "guide_id": "g182",
+      "guide_seq": "TGTCTTCCTCCCACAGCTCC"
+    },
+    {
+      "guide_id": "g183",
+      "guide_seq": "TGTGTGCTGGCCCATCACTT"
+    },
+    {
+      "guide_id": "g184",
+      "guide_seq": "TTAACGTTGTATATAACAAA"
+    },
+    {
+      "guide_id": "g185",
+      "guide_seq": "TTAACGTTGTGTATAACAAA"
+    },
+    {
+      "guide_id": "g186",
+      "guide_seq": "TTAAGGAGACCAGTAGAAAC"
+    },
+    {
+      "guide_id": "g187",
+      "guide_seq": "TTAAGTTCATGTCATAGGAA"
+    },
+    {
+      "guide_id": "g188",
+      "guide_seq": "TTAGTGATACTTGTGGGCCA"
+    },
+    {
+      "guide_id": "g189",
+      "guide_seq": "TTCCCTAATCTCTTTCTTTC"
+    },
+    {
+      "guide_id": "g190",
+      "guide_seq": "TTCTGATAGGCAGCCTGCAC"
+    },
+    {
+      "guide_id": "g191",
+      "guide_seq": "TTCTTCTTTTATTTTATGGT"
+    },
+    {
+      "guide_id": "g192",
+      "guide_seq": "TTCTTTAGAATGGTGCAAAG"
+    },
+    {
+      "guide_id": "g193",
+      "guide_seq": "TTCTTTCCCCTTCTTTTCTA"
+    },
+    {
+      "guide_id": "g194",
+      "guide_seq": "TTGCCATGAGCCTTCACCTT"
+    },
+    {
+      "guide_id": "g195",
+      "guide_seq": "TTGGTGGTGAGGCCCTGGGC"
+    },
+    {
+      "guide_id": "g196",
+      "guide_seq": "TTTATTTTATGGTTGGGATA"
+    },
+    {
+      "guide_id": "g197",
+      "guide_seq": "TTTTATGGTTGGGATAAGGC"
+    },
+    {
+      "guide_id": "g198",
+      "guide_seq": "TTTTCCCACCCTTAGGCTGC"
+    },
+    {
+      "guide_id": "g199",
+      "guide_seq": "TTTTGTTATACACAACGTTA"
+    },
+    {
+      "guide_id": "g200",
+      "guide_seq": "TTTTGTTATATACAACGTTA"
     }
   ],
   "settings": {
     "species": 6,
     "background_genes": 2,
-    "guides": 48
+    "guides": 200,
+    "guide_selection": "production"
   },
   "task": {
     "wanted_species": [

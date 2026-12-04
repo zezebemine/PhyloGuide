@@ -1,6 +1,5 @@
 """Prepare the fixed real-data case and summarize its recovered and missed sites."""
 
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -13,7 +12,7 @@ from Project13_generating.tree import (
     find_clade,
     to_newick,
 )
-from Project13_searching.candidate_builder import find_pam_sites
+from Project13_searching import CandidateSearcher
 from .adapters.normalize import revcomp, site_key
 from .config import REAL_DATA, METHODS
 from .utils import read_json, write_json, sha256
@@ -29,8 +28,7 @@ SPECIES = (
 GENES = ("HBB", "HBD", "HPRT1")
 
 WANTED = ("pan_troglodytes", "pan_paniscus")
-CASE = dict(species=6, background_genes=2, guides=48)
-CASE_NAME = "species6_background_genes2_guides48"
+CASE_NAME = "species6_background_genes2_all_guides"
 
 
 def prune_tree(node, wanted):
@@ -108,8 +106,6 @@ def master(root=REAL_DATA):
     root = Path(root)
     loci = json.loads((root / "loci.json").read_text())
     refs = []
-    pool = set()
-    origins = {}
     cds_checks = []
     for locus in loci:
         stem = f"{locus['species']}_{locus['orthogroup']}"
@@ -157,36 +153,6 @@ def master(root=REAL_DATA):
         locus["reference_fragments"] = len(fragments)
         locus["searched_bp"] = sum(len(f["sequence"]) for f in fragments)
         locus["coding_bp"] = len(spliced)
-        if locus["species"] in WANTED and locus["orthogroup"] == "HBB":
-            for fragment in fragments:
-                for site in find_pam_sites(fragment["sequence"]):
-                    left, right = min(site["start"], site["pam_start"]), max(
-                        site["end"], site["pam_end"]
-                    )
-                    if any(
-                        a <= left and right <= b
-                        for a, b in fragment["transcripts"][0]["cds"]
-                    ):
-                        guide = site["sequence"]
-                        pool.add(guide)
-                        origins.setdefault(guide, []).append(
-                            dict(
-                                reference_id=fragment["reference_id"],
-                                species=locus["species"],
-                                gene_id=locus["gene_id"],
-                                strand=site["strand"],
-                                chromosome=locus["chromosome"],
-                                pam_start_0based=fragment["genomic_start_0based"]
-                                + site["pam_start"],
-                                pam_end_0based=fragment["genomic_start_0based"]
-                                + site["pam_end"],
-                            )
-                        )
-    # Outcome-independent ranking; the first 48 guides form the fixed full-case query batch.
-    ranked = sorted(
-        pool, key=lambda s: hashlib.sha256(("Ensembl116|HBB|" + s).encode()).hexdigest()
-    )
-    assert len(ranked) >= 48, ("Too few eligible real guides", len(ranked))
     original = parse_newick((root / "downloads/species_tree.release115.nw").read_text())
     assert set(SPECIES) <= leaf_names(original)
     tree = prune_tree(original, set(SPECIES))
@@ -198,55 +164,54 @@ def master(root=REAL_DATA):
     (root / "cds_coordinate_checks.json").write_text(
         json.dumps(cds_checks, indent=2) + "\n"
     )
-    (root / "guide_pool.json").write_text(
-        json.dumps(
-            dict(pool_size=len(ranked), ranked_sequences=ranked, origins=origins),
-            indent=2,
-        )
-        + "\n"
+    return refs
+
+
+def case_payload(refs):
+    """Freeze the full candidate batch returned by production search."""
+    task = dict(
+        wanted_species=list(WANTED),
+        target_gene_ids_by_species={species: ["HBB"] for species in SPECIES},
     )
-    return refs, ranked
-
-
-def case_payload(refs, ranked):
-    """All selected real loci and the largest predeclared guide batch."""
-    options = dict(CASE)
-    allowed = set(GENES[: 1 + options["background_genes"]])
-    species = set(SPECIES)
-    selected = [r for r in refs if r["species"] in species and r["gene"] in allowed]
+    search = dict(
+        max_edit_distance=3,
+        max_rna_bulge_nt=1,
+        max_dna_bulge_nt=1,
+        max_total_bulge_nt=1,
+    )
+    searcher = CandidateSearcher(**search)
+    _, guides = searcher.build(
+        refs, task["wanted_species"], task["target_gene_ids_by_species"]
+    )
+    if not guides:
+        raise ValueError("Production search found no candidates for the real case")
     return dict(
-        genes=selected,
-        guides=[
-            dict(guide_id=f"g{i+1}", guide_seq=s)
-            for i, s in enumerate(ranked[: options["guides"]])
-        ],
-        settings=options,
-        task=dict(
-            wanted_species=list(WANTED),
-            target_gene_ids_by_species={s: ["HBB"] for s in SPECIES},
+        genes=refs,
+        guides=guides,
+        settings=dict(
+            species=len(SPECIES),
+            background_genes=len(GENES) - 1,
+            guides=len(guides),
+            guide_selection="production",
         ),
-        search=dict(
-            max_edit_distance=3,
-            max_rna_bulge_nt=1,
-            max_dna_bulge_nt=1,
-            max_total_bulge_nt=1,
-        ),
+        task=task,
+        search=search,
     )
 
 
 def prepare_real(root):
     """Freeze one complete real case, using cached Ensembl sequences unchanged."""
     root = Path(root)
-    refs, ranked = master(root)
+    payload = case_payload(master(root))
     source = root / "cases" / CASE_NAME / "input.json"
-    write_json(source, case_payload(refs, ranked))
+    write_json(source, payload)
     case = dict(
         name=CASE_NAME,
         input=f"cases/{CASE_NAME}/input.json",
         sha256=sha256(source),
         seed=0,
         group="real",
-        settings=dict(CASE),
+        settings=payload["settings"],
         memberships=[dict(axis="case", value="full")],
     )
     write_json(
