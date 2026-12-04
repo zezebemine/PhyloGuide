@@ -1,4 +1,6 @@
-# PhyloGuide
+<h1 align="center">
+  <img src="assets/phyloguide-logo.png" alt="PhyloGuide" width="520">
+</h1>
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![Core Dependencies](https://img.shields.io/badge/Core%20Dependencies-Standard%20Library%20Only-brightgreen)
