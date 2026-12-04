@@ -10,7 +10,7 @@
 
 PhyloGuide identifies and ranks candidate SpCas9 guide RNAs (gRNAs) targeting a selected gene across a defined phylogenetic group while minimizing predicted off-target matches in excluded species and background genes.
 
-[Highlights](#benchmark-highlight) · [Pipeline](#pipeline-overview) · [Quick Start](#quick-start) · [Inputs & Outputs](#inputs-and-outputs) · [Parameters](#key-parameters) · [Benchmarks](#benchmarks) · [Testing](#testing)
+[Highlights](#benchmark-highlight) · [Pipeline](#pipeline-overview) · [Quick Start](#quick-start) · [Inputs & Outputs](#inputs-and-outputs) · [Parameters](#key-parameters) · [Benchmarks](#benchmarks)
 
 ---
 
@@ -194,16 +194,6 @@ python3 -m venv .venv
 
 ---
 
-## Testing
-
-Run the unit test suite from the repository root:
-
-```bash
-python -B -m unittest discover -s tests -v
-```
-
----
-
 ## Repository Structure
 
 ```text
@@ -216,7 +206,6 @@ PhyloGuide/
 ├── Project13_benchmark_scoring/      # Scoring benchmark code and required inputs
 ├── benchmark_figures/                # Published PNG/SVG figures and scoring result tables
 ├── demo/                             # CLI script and Jupyter notebook demos
-├── tests/                            # Unit and integration tests
 └── requirements-benchmark.txt        # Optional benchmark & plotting dependencies
 ```
 
