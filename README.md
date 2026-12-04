@@ -344,14 +344,14 @@ Project13_benchmark_alignment/
 
 ### 安装与运行
 
-使用 Python 3.10 或更新版本。Benchmark 需要 Matplotlib、NumPy、pandas 和 psutil，按下面的命令直接安装即可；从项目根目录运行，无需安装或打包项目本身。
+使用 Python 3.10 或更新版本。在仓库根目录用 `requirements-benchmark.txt` 安装 alignment 和 scoring benchmark 的 Python 依赖。只运行主流程时使用 Python 标准库即可。Java、SWOffinder 和 BLAST+ 的版本与安装步骤见本节后文。
 
-以下命令从项目根目录运行。
+本地验证环境使用 Python 3.12.16、Matplotlib 3.11.2、NumPy 2.5.5、pandas 3.1.1、psutil 7.2.2 和 SciPy 1.18.1。依赖文件提供兼容版本范围，pip 会按所用 Python 版本选择可安装的版本。
 
 ```bash
 # 新环境使用；本机环境已安装依赖
 python3 -m venv .venv
-.venv/bin/python -m pip install "matplotlib>=3.9,<4" "numpy>=2,<3" "pandas>=2,<4" "psutil>=7,<8"
+.venv/bin/python -m pip install -r requirements-benchmark.txt
 
 # 用当前代码重跑模拟实验，保存为一个新版本
 .venv/bin/python -m Project13_benchmark_alignment run --suite simulation --label memory_optimized
@@ -590,10 +590,10 @@ AUROC 和 AP 越高，表示对这些检测标签的排序越好。AP 采用非�
 
 ### 安装、复算与重绘
 
-实验一使用已有项目 Python 环境即可。新增环境需要 NumPy；绘图另需 Matplotlib，与 alignment benchmark 的依赖重合，不需要 Excel、SciPy 或第三方搜索工具。所有命令从项目根目录执行：
+实验一使用 NumPy 计算，使用 Matplotlib 绘图。已安装统一 benchmark 依赖的环境可直接运行以下命令。所有命令从项目根目录执行。
 
 ```bash
-python -m pip install "numpy>=2,<3" "matplotlib>=3.9,<4"
+python -m pip install -r requirements-benchmark.txt
 
 # 用已公布的位点 CSV 重绘，不重新评分或进行 bootstrap
 python -m Project13_benchmark_scoring plot
@@ -630,7 +630,7 @@ CFD 在全部候选和 NGG 且替换数 ≤3 的子集中提供一定的检测�
 [设计与复现](Project13_benchmark_scoring/synthetic_control/README.md) · [完整结果、参数变化与limitation](Project13_benchmark_scoring/synthetic_control/RESULTS.md) · [SVG矢量图](Project13_benchmark_scoring/synthetic_control/figures/02_expected_order_results.svg)
 
 ```bash
-python -m pip install "numpy>=2,<3" "scipy>=1.14,<2" "matplotlib>=3.9,<4"
+python -m pip install -r requirements-benchmark.txt
 
 # 从固定seed重建数据，真实搜索和评分，分析、绘图并运行12项测试
 python -B -X utf8 -m Project13_benchmark_scoring run-synthetic

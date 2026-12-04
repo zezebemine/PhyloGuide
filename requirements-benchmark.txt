@@ -1,0 +1,6 @@
+# Python dependencies for alignment and scoring benchmarks.
+matplotlib>=3.9,<4
+numpy>=2,<3
+pandas>=2,<4
+psutil>=7,<8
+scipy>=1.14,<2

@@ -94,7 +94,7 @@ C要求合法PAM、零错配、零bulge的目标覆盖。T/S/I物种内先对不
 从项目仓库根目录一键运行实际搜索、评分、顺序检验、参数分析、绘图、报告更新及12项测试：
 
 ```powershell
-python -m pip install "numpy>=2,<3" "scipy>=1.14,<2" "matplotlib>=3.9,<4"
+python -m pip install -r requirements-benchmark.txt
 python -B -X utf8 -m Project13_benchmark_scoring run-synthetic
 
 # 只用已公布的小表重绘六张图，不运行搜索或评分
