@@ -162,7 +162,7 @@ python3 -m venv .venv
 ```
 
 - **Alignment Benchmark** ([full documentation](Project13_benchmark_alignment/README.md) · [simulation figure](benchmark_figures/benchmark.png)):
-  - Recovers **100%** of exhaustive PAM sites across all 24 simulated parameter levels (0.13–3.3 s) and all 788 sites / 5,264 alignments in the six-hominoid real dataset (**1.37 s** vs **127.22 s** independent exhaustive; **92.8×** speedup), compared with 82.5% recall for SWOffinder and 53.6% for BLAST+.
+  - Recovers **100%** of exhaustive PAM sites across all 24 simulated parameter levels (0.14–3.4 s) and all 788 sites / 5,264 alignments in the six-hominoid real dataset (**1.37 s** vs **127.22 s** independent exhaustive; **92.8×** speedup), compared with 82.5% recall for SWOffinder and 53.6% for BLAST+.
   - Reproduce or replot:
     ```bash
     .venv/bin/python -m Project13_benchmark_alignment plot --suite simulation
