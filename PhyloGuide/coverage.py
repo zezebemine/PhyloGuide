@@ -60,7 +60,7 @@ def tree_svg(tree, task, guide):
     position(tree)
     depth = max(d for d, y in positions.values()) or 1
     column = 300 + max(110, max(len(t.name) for t in tips)*10)
-    width, height = column+800, 152+42*len(tips)
+    width, height = column+690, 152+42*len(tips)
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="Guide coverage on species tree">',
              '<style>text{font:17px Arial,sans-serif}.small{font-size:13px}.wanted{fill:red;font-weight:bold}</style>',
              f'<text id="guide-rank" x="24" y="38" style="font-size:28px;font-weight:bold;fill:{"red" if guide["rank"] == 1 else "black"}">Rank {guide["rank"]}</text>',
@@ -69,7 +69,7 @@ def tree_svg(tree, task, guide):
              f'<text id="guide-score" x="24" y="78">F = {guide["F"]:.6g} | C={guide["C"]:.4g} T={guide["T"]:.4g} S={guide["S"]:.4g} I={guide["I"]:.4g}{" | Partial CFD" if not guide["complete"] else ""}</text>']
     for x, label in [(24, "Tree / species"), (column, "Target match"),
                      (column+210, "T / S site sum"), (column+365, "Other-gene sites"),
-                     (column+550, "I site sum"), (column+690, "CFD")]:
+                     (column+550, "I site sum")]:
         parts.append(f'<text x="{x}" y="124" style="font-weight:bold">{label}</text>')
     parts.append(f'<path d="M24,136 H{width-24}" stroke="black"/>')
     def draw(node):
@@ -94,7 +94,6 @@ def tree_svg(tree, task, guide):
             ("target-sum", 210, f'{row["target_cfd"]:.5g}'),
             ("other-count", 365, row["other_sites"]),
             ("other-sum", 550, f'{row["other_cfd"]:.5g}'),
-            ("unknown", 690, "Partial" if row["unknown_cfd"] else "Known"),
         ]:
             parts.append(f'<text id="{name}-{index}" x="{column+offset}" y="{y+6}">{value}</text>')
     parts.append('</svg>')
@@ -144,7 +143,6 @@ function update(){
     document.getElementById('target-sum-'+i).textContent=row.target_cfd.toPrecision(5);
     document.getElementById('other-count-'+i).textContent=row.other_sites;
     document.getElementById('other-sum-'+i).textContent=row.other_cfd.toPrecision(5);
-    document.getElementById('unknown-'+i).textContent=row.unknown_cfd?'Partial':'Known';
   });
 }
 selector.addEventListener('change',update);
