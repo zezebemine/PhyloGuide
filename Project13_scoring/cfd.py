@@ -44,6 +44,17 @@ def calculate_site_cfd(hit, tables, bulge_tables=None):
     transfer and the bulge x mismatch x PAM product are project assumptions.
     """
     pam_factor = tables.get_pam_factor(hit.pam)
+    bulge_details = ()
+    bulge_factor = 1.0
+    model = "published_cfd"
+    if hit.bulge_count:
+        detail = bulge_tables.lookup(hit)
+        if detail["factor"] is None:
+            return SiteCfdResult(None, pam_factor, (), None, (detail,),
+                                 "doench2016_single_bulge_product_v1", "unsupported_bulge")
+        bulge_factor = detail["factor"]
+        bulge_details = (detail,)
+        model = "doench2016_single_bulge_product_v1"
     value = pam_factor
     details = []
     for difference in hit.mismatch_details:
@@ -57,16 +68,4 @@ def calculate_site_cfd(hit, tables, bulge_tables=None):
         )
         value *= factor
         details.append({**difference, **mismatch, "factor": factor})
-    bulge_details = ()
-    bulge_factor = 1.0
-    model = "published_cfd"
-    if hit.bulge_count:
-        detail = bulge_tables.lookup(hit)
-        if detail["factor"] is None:
-            return SiteCfdResult(None, pam_factor, tuple(details), None, (detail,),
-                                 "doench2016_single_bulge_product_v1", "unsupported_bulge")
-        bulge_factor = detail["factor"]
-        value *= bulge_factor
-        bulge_details = (detail,)
-        model = "doench2016_single_bulge_product_v1"
-    return SiteCfdResult(value, pam_factor, tuple(details), bulge_factor, bulge_details, model)
+    return SiteCfdResult(value * bulge_factor, pam_factor, tuple(details), bulge_factor, bulge_details, model)

@@ -1,6 +1,7 @@
 """Search/scoring contract and biological scoring rules, using published tables."""
 import ast
 import copy
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -156,7 +157,7 @@ class MergeTests(unittest.TestCase):
         self.assertEqual(result.run["status"], "partial_cfd")
         self.assertEqual(len(result.guides), 1)
         self.assertEqual(guide_rows(result)[0]["ranking_status"], "partial_cfd")
-        self.assertFalse(guide_rows(result)[0]["cfd_complete"])
+        self.assertNotIn("cfd_complete", guide_rows(result)[0])
         self.assertTrue(any(row["cfd"] is None for row in site_rows(result)))
         self.assertEqual(result.guides[0].features.C, 1)
 
@@ -198,7 +199,17 @@ class MergeTests(unittest.TestCase):
             self.assertEqual([g.final_score for g in expected.guides], [g.final_score for g in actual.guides])
             self.assertEqual([g.final_score for g in expected.guides], [g.final_score for g in tsv_result.guides])
             self.assertEqual({p.name for p in (root / "out").iterdir()},
-                             {"scored_hits.tsv", "species_scores.tsv", "ranked_guides.tsv", "scoring_run.json"})
+                             {"scored_hits.tsv", "skipped_hits.tsv", "species_scores.tsv", "ranked_guides.tsv", "scoring_run.json"})
+            with (root / "out/scored_hits.tsv").open(encoding="utf-8") as handle:
+                scored = list(csv.DictReader(handle, delimiter="\t"))
+            with (root / "out/skipped_hits.tsv").open(encoding="utf-8") as handle:
+                skipped = list(csv.DictReader(handle, delimiter="\t"))
+            self.assertTrue(all(row["cfd"] not in ("", "NA") for row in scored))
+            self.assertTrue(skipped)
+            self.assertTrue(all(row["cfd"] == "" and row["selected_alignment"] == "false" for row in skipped))
+            self.assertEqual(len(scored) + len(skipped), len(actual.alignments))
+            self.assertTrue(all(not site.selected_alignment for site in actual.alignments
+                                if site.cfd_result.cfd is None))
 
     def test_independent_module_imports(self):
         root = Path(__file__).resolve().parents[1]

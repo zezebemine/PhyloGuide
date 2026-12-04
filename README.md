@@ -37,6 +37,8 @@ python -m PhyloGuide generate --preset v0 --seed 13 --out generated_data
 python -m PhyloGuide run --dataset generated_data --scope wanted --out output
 ```
 
+运行结束后打开 `output/coverage/coverage.html`，可切换全部候选，在树上查看目标匹配、T/S 位点 CFD 总和、其他基因命中及 I 位点 CFD 总和，也可下载当前候选的 SVG。页面离线可用，不增加第三方依赖。树图仅表示拓扑，枝长不按比例绘制。
+
 ### 使用已有数据
 
 已有生成数据时，从搜索开始。
@@ -70,12 +72,18 @@ python -m PhyloGuide run --dataset generated_data --scope wanted --s0 2 --i0 0.5
 output/
 ├── genes.json                转换后的搜索输入
 ├── task.json                 本次 scope 对应的评分任务
+├── tree.nwk                  本次使用的物种树
 ├── bundle.json               搜索原始结果，含所有 alignment
-└── scoring/
-    ├── scored_hits.tsv       所有方案的 CFD 和选中标记
-    ├── species_scores.tsv    每个 guide 在每个物种中的统计
-    ├── ranked_guides.tsv     C、T、S、I、F、排名与完整性标记
-    └── scoring_run.json      参数、位点数和缺系数情况
+├── scoring/
+│   ├── scored_hits.tsv       可评分方案的 CFD 和选中标记
+│   ├── skipped_hits.tsv      缺系数方案，CFD 留空且不参与汇总
+│   ├── species_scores.tsv    每个 guide 在每个物种中的统计
+│   ├── ranked_guides.tsv     C、T、S、I、F、排名与完整性标记
+│   └── scoring_run.json      参数、位点数和缺系数情况
+└── coverage/
+    ├── coverage.html         全部候选的离线可切换树图
+    ├── top_guide.svg         排名第一条候选的静态矢量图
+    └── species_coverage.tsv  每条候选、每个物种的覆盖与风险数据
 ```
 
 ### 对已有搜索结果单独评分
@@ -130,9 +138,11 @@ result.guides           # 按 F 排列的结果
 
 ## 3. 交接什么
 
-生成端输出 `sequences.fasta`、`refs.tsv`、`config.json` 等文件。`PhyloGuide.pipeline.load_generated_inputs()` 读取这些文件：每条外显子作为一个独立参考片段，覆盖片段的区间标为 exon/CDS；不会拼接外显子而制造人工接头。原始外显子序号和 CDS 累计偏移仍保留在 `refs.tsv`。
+生成端输出 `sequences.fasta`、`refs.tsv`、`tree.nwk`、`config.json` 等文件。`PhyloGuide.pipeline.load_generated_inputs()` 读取 FASTA、参考注释和配置：每条外显子作为一个独立参考片段，覆盖片段的区间标为 exon/CDS；不会拼接外显子而制造人工接头。原始外显子序号和 CDS 累计偏移仍保留在 `refs.tsv`。`tree.nwk` 仅用于绘制结果树图。
 
-`--scope` 决定 wanted 物种；其余物种组成 unwanted。`wanted_near` 会把 wanted 与 near 都纳入目标范围；`single` 只选一个目标物种。两组所有物种的目标基因均使用配置中的 `target_gene`。原始 FASTA 和生成器参数不变。
+`--scope` 从 `config.scopes` 读取 wanted 物种；参考库中的其余物种组成 unwanted。两组所有物种的目标基因均使用配置中的 `target_gene`。树用于展示候选覆盖，不改变物种分组、CFD、CTSI 或 F。
+
+树图用红色枝条和物种标签标出 wanted，并将 Rank 1 标红，其余使用黑色线条和文字。Exact target 对应覆盖判定；Mismatch / bulge 表示选中的非完美目标命中，CFD=0 的命中也保留。缺 CFD 系数时显示 Partial；No target hit 只指输入片段和搜索限制内无目标命中。图中 T/S、I 是物种内位点和，最终评分仍按物种数求平均。
 
 `bundle` 包含 `guides`、`hits`、`references`、`search_meta` 四项。一个 hit 表示**一个 PAM 位点的一种比对方案**，同一位点可有多行。
 
@@ -190,9 +200,9 @@ F=\frac{C\times T}{(1+S/s_0)(1+I/i_0)},\qquad s_0=i_0=1
 | RNA bulge | `guide_start + 1` | `p + 1` | 1–19 |
 | DNA bulge | `target_start + 1` | `p - 1` | 3–21 |
 
-因此 RNA p20、DNA p1/p2 没有系数。搜索保留这些方案；评分输出 `cfd=NA`、`cfd_status=unsupported_bulge`，不会填成 0 或 1。
+因此 RNA p20、DNA p1/p2 没有系数。搜索保留这些方案；评分查不到 bulge 系数时立即返回空值，不再计算该方案的错配乘积，不参与同 PAM 选优或 CTSI/F 汇总。`scored_hits.tsv` 仅包含可评分方案；被跳过的方案写入 `skipped_hits.tsv`，`cfd` 和 `bulge_factor` 留空，`cfd_status=unsupported_bulge`，不会填成 0 或 1。
 
-**本版从有系数的方案中选最大值。** 只要相关物种中存在缺系数方案，受影响 guide 的 `cfd_complete=false`、`ranking_status=partial_cfd`，运行状态也标为 `partial_cfd`。如果某个位点全都缺系数，该位点不进入本次数值汇总；其贡献未知。由此得到的 F 和排名仅代表可评分范围，不能声称是包含未知方案的完整最大值或完整风险。
+**本版从有系数的方案中选最大值，不删除 guide。** `ranked_guides.tsv` 不再输出 `cfd_complete`。相关物种中存在缺系数方案时，`ranking_status=partial_cfd`，运行状态也标为 `partial_cfd`。如果某个位点全都缺系数，该位点不进入本次数值汇总；其贡献未知。由此得到的 F 和排名仅代表可评分范围，不能声称是包含未知方案的完整最大值或完整风险。
 
 搜索结果 `search_complete` 指搜索空间内已完成枚举，与 CFD 系数是否齐全是两件事。搜索限于输入参考片段，并沿原搜索代码只建立具有完整 20 nt 空间的 PAM 索引。
 
