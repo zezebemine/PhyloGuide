@@ -3,7 +3,5 @@
 /data/references.fasta
 /data/oracle_sites.tsv
 /data/planted_sites.tsv
-/results/search_bundle.json
-/results/limitation_search_bundle.json
-/results/pair_comparisons.tsv
-/figures/*.pdf
+/results/
+/figures/

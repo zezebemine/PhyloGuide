@@ -1,0 +1,4 @@
+# Preserve result bytes used by provenance checks.
+*.tsv -text whitespace=-blank-at-eol
+*.csv -text
+*.json -text whitespace=cr-at-eol

@@ -1,7 +1,7 @@
 """Check predeclared ordinal relations, without constructing a reference score."""
 from fractions import Fraction
 from scipy.stats import kendalltau
-from common import HERE,read_json,read_tsv,write_json,write_tsv
+from common import HERE,RESULTS,read_json,read_tsv,write_json,write_tsv
 from benchmark import competition_ranks,file_hash,verify_search
 from generate_data import enumerate_sites
 from Project13_searching import CandidateSearcher
@@ -20,7 +20,7 @@ def compare_pairs(scores,pairs):
 
 
 def main():
-    data,out=HERE/'data',HERE/'results'
+    data,out=HERE/'data',RESULTS
     expected=read_tsv(data/'expected_order.tsv')
     pairs=read_tsv(data/'expected_pairs.tsv')
     baseline=read_tsv(out/'baseline.tsv')

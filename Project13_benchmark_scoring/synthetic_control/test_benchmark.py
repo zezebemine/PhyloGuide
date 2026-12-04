@@ -3,7 +3,7 @@ import unittest
 from collections import Counter
 from fractions import Fraction
 from itertools import combinations
-from common import HERE,read_json,read_tsv
+from common import HERE,RESULTS,read_json,read_tsv
 from generate_data import enumerate_sites
 from benchmark import file_hash,verify_search
 from evaluate_order import compare_pairs
@@ -12,7 +12,7 @@ from evaluate_order import compare_pairs
 class ClearOrderTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.data,cls.out=HERE/'data',HERE/'results'
+        cls.data,cls.out=HERE/'data',RESULTS
         cls.candidates=read_tsv(cls.data/'candidates.tsv')
         cls.sites=read_tsv(cls.data/'oracle_sites.tsv')
         cls.base={r['guide_id']:r for r in read_tsv(cls.out/'baseline.tsv')}
@@ -172,7 +172,7 @@ class ClearOrderTests(unittest.TestCase):
 
     def test_rank_analysis_does_not_change_inputs_or_scores(self):
         audit=read_json(self.out/'rank_change_audit.json')
-        for name,value in audit['frozen_source_sha256'].items():self.assertEqual(file_hash(HERE/name),value)
+        for name,value in audit['frozen_source_sha256'].items():self.assertEqual(file_hash(HERE.parents[1]/name),value)
         self.assertTrue(audit['global_sweeps_only'])
         self.assertTrue(audit['no_single_guide_perturbations'])
 

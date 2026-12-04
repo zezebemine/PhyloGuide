@@ -2,7 +2,7 @@
 from collections import Counter
 from fractions import Fraction
 
-from common import HERE, read_tsv, write_json, write_tsv
+from common import HERE, RESULTS, read_tsv, write_json, write_tsv
 from benchmark import file_hash
 
 LARGE_CHANGE = 10  # Descriptive cutoff in a 96-guide list, not a p-value.
@@ -29,9 +29,9 @@ def movement_counts(old, new, guide):
 
 
 def main():
-    data, out = HERE / 'data', HERE / 'results'
+    data, out = HERE / 'data', RESULTS
     sources = [data/'candidates.tsv', out/'baseline.tsv', out/'global_scores.tsv', out/'site_cfd.tsv']
-    frozen = {p.relative_to(HERE).as_posix(): file_hash(p) for p in sources}
+    frozen = {p.relative_to(HERE.parents[1]).as_posix(): file_hash(p) for p in sources}
     candidates = {r['guide_id']:r for r in read_tsv(sources[0])}
     baseline = {r['guide_id']:r for r in read_tsv(sources[1])}
     sites = read_tsv(sources[3])
@@ -110,7 +110,7 @@ def main():
                 contributes_to_rank_gain=int(before=='ahead' and after!='ahead')*len(other_ids)
                     -int(before!='ahead' and after=='ahead')*len(other_ids)))
     write_tsv(out/'rank_change_crossings.tsv',crossings)
-    assert frozen == {p.relative_to(HERE).as_posix():file_hash(p) for p in sources}
+    assert frozen == {p.relative_to(HERE.parents[1]).as_posix():file_hash(p) for p in sources}
     write_json(out/'rank_change_audit.json', dict(
         frozen_source_sha256=frozen,global_sweeps_only=True,no_single_guide_perturbations=True,
         large_change_rule='abs(default competition rank - new competition rank) >= 10',

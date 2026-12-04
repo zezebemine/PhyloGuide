@@ -7,6 +7,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("PROJECT13_ROOT", HERE.parents[1]))
+FIGURES = HERE.parents[1] / "benchmark_figures"
+RESULTS = FIGURES / "scoring_results" / "experiment3"
 sys.path.insert(0, str(ROOT))
 VALUES = [0.1, 0.2, 0.5, 1, 2, 5, 10]
 

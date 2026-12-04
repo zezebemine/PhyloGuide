@@ -1,0 +1,14 @@
+{
+  "input_sha256": "37b33b2ae6b7db8b473d34b9591702aca0e8e042fdd1ff248f072e8f93b150f1",
+  "source_sha256": {
+    "Project13_scoring/cfd.py": "fa4212bdf530e3f2aae70da87929f7d9d22f666b2d7496ca4d65d6fe5735dbef",
+    "Project13_searching/aligner.py": "b176a8afc9ac6af8999b8879ce92dd88c88f889b787e50b2012e11f2fdcaa09e",
+    "Project13_scoring/data/cfd/mismatch_factors.tsv": "9708105d12a1dc85c9de20a046a47022bfa4071a6ee67e274355678a37597a30",
+    "Project13_scoring/data/cfd/pam_factors.tsv": "1c646fd1f14a539ba236e29021536e68500b00974a5eac8e31a81dcd257c9806"
+  },
+  "bootstrap_repeats": 1000,
+  "bootstrap_seed": 13,
+  "resampling_unit": "Evaluable guide coefficients for the macro mean",
+  "primary_excludes": "EMX1 control, intended sites and alternative gap alignments",
+  "pooled_interpretation": "Descriptive only; not a within-guide accuracy estimate"
+}

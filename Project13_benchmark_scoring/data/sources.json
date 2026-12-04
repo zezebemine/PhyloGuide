@@ -1,5 +1,5 @@
 {
-  "experiment": "CRISPOR retrospective off-target detection, experiment 1 only",
+  "experiment": "CRISPOR detection (experiment 1) and Elevation GUIDE-seq intensity (experiment 2)",
   "article": {
     "title": "Evaluation of off-target and on-target scoring algorithms and integration into the guide RNA selection tool CRISPOR",
     "doi": "10.1186/s13059-016-1012-2"
@@ -24,8 +24,6 @@
     "target_seq": "Second comma-separated sequence in otSeq, oriented 20 nt protospacer plus 3 nt PAM",
     "detected": "Original wasValidated label (1 detected, 0 not detected)",
     "published_cfd": "Original cfdScore, retained only for numerical parity checks",
-    "cfd": "Recomputed with production Project13_scoring; stored for plotting and ignored as input during run",
-    "mismatches": "Substitution count of the known gap-free 20 nt pair; recomputed during run",
     "omitted": "readFraction is unused by the detection experiment; no duplicate raw download is bundled"
   },
   "published_run": {
@@ -41,18 +39,30 @@
     "numpy_version": "2.3.5"
   },
   "published_files": {
-    "detection.csv": {
-      "bytes": 2230016,
-      "sha256": "99bf9be684839ac54af2ac3fbd349adf6886c89cfad0a566f9578f433e23e139"
+    "data/published/detection.csv": {
+      "bytes": 1688500,
+      "sha256": "e16f10e77b937b5d329fc035f8970be7e14ff643e9bb6b34d365259ea3b137bd"
     },
-    "metrics.csv": {
-      "bytes": 1867,
-      "sha256": "b3cc6c4217f818a4c711dd29b9adc9428d4bd468303cd1dca2084826de7a1542"
+    "data/published/elevation.csv": {
+      "bytes": 5548,
+      "sha256": "37b33b2ae6b7db8b473d34b9591702aca0e8e042fdd1ff248f072e8f93b150f1"
     }
   },
   "limits": [
     "Retrospective source candidate universe; not a new independent wet-lab test or a reproduction of all article filters.",
     "No new genome search, no bulges, no model fitting, no CTSI/F validation.",
     "Non-detected source labels do not prove universal biological inactivity."
-  ]
+  ],
+  "result_location": "../benchmark_figures/scoring_results/",
+  "elevation": {
+    "title": "Prediction of off-target activities for the end-to-end design of CRISPR guide RNAs",
+    "doi": "10.1038/s41551-017-0178-6",
+    "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41551-017-0178-6/MediaObjects/41551_2017_178_MOESM3_ESM.xlsx",
+    "sheet": "GUIDE-seq output",
+    "retrieved_date": "2026-11-29",
+    "original_sha256": "fb232800cc1a5b6456f6369d7a3f89578480b60f4a2a71e59e6a8034e5c6604e",
+    "projection": "Original worksheet order and row numbers; guide, target, reads, and source-derived control/on-target/alternative-alignment annotations. No CFD or normalized response is an input.",
+    "analysis": "Exclude EMX1, intended sites and alternative gap alignments in the main analysis; keep all gap-free representations as sensitivity analysis.",
+    "limits": "Detected sites only. Reads are GUIDE-seq signals, not calibrated cutting probabilities. No binary AUC."
+  }
 }

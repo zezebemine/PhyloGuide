@@ -180,13 +180,15 @@ python3 -m venv .venv
     .venv/bin/python -m Project13_benchmark_alignment run --suite real --label my_run
     ```
 
-- **Scoring Benchmark** ([ROC/PR figure](benchmark_figures/scoring_benchmark1.png)):
+- **Scoring Benchmark** ([scoring figures](benchmark_figures/) · [result tables](benchmark_figures/scoring_results/)):
   - **Experimental CRISPOR off-target detection** (26,052 pairs, 154 positives): CFD achieved **AUROC 0.916** vs **0.833** for mismatch counting (and **0.776** vs **0.653** on `NGG` sites with $\le 3$ substitutions).
+  - **Elevation GUIDE-seq intensity**: pooled normalized Spearman ρ = **0.406**; macro within-guide ρ = **0.099** across five evaluable guides. Pooled correlation is descriptive and does not replace within-guide evidence.
   - **Controlled synthetic CTSI/$F$ ordering** (96 guides across 8 scenarios × 12 levels): satisfied **528 / 528** predefined within-scenario ranking relations under default $s_0 = i_0 = 1$.
   - Reproduce or replot:
     ```bash
     .venv/bin/python -m Project13_benchmark_scoring run --label rerun
     .venv/bin/python -m Project13_benchmark_scoring plot
+    .venv/bin/python -m Project13_benchmark_scoring plot-intensity
     .venv/bin/python -B -X utf8 -m Project13_benchmark_scoring run-synthetic
     ```
 
@@ -211,8 +213,8 @@ PhyloGuide/
 ├── Project13_searching/              # 20-nt PAM index, short-segment filter & DFS aligner
 ├── Project13_scoring/                # Site-level CFD, bulge lookup & CTSI/F ranking
 ├── Project13_benchmark_alignment/    # Simulated & hominoid alignment benchmarks
-├── Project13_benchmark_scoring/      # CRISPOR & synthetic CTSI/F scoring benchmarks
-├── benchmark_figures/                # Published PNG/SVG benchmark figures
+├── Project13_benchmark_scoring/      # Scoring benchmark code and required inputs
+├── benchmark_figures/                # Published PNG/SVG figures and scoring result tables
 ├── demo/                             # CLI script and Jupyter notebook demos
 ├── tests/                            # Unit and integration tests
 └── requirements-benchmark.txt        # Optional benchmark & plotting dependencies
@@ -233,5 +235,6 @@ PhyloGuide/
 - Wood, D. E., & Salzberg, S. L. (2014). Kraken: ultrafast metagenomic sequence classification using exact alignments. *Genome Biology*, 15, R46. [doi:10.1186/gb-2014-15-3-r46](https://doi.org/10.1186/gb-2014-15-3-r46)
 - Doench, J. G., et al. (2016). Optimized sgRNA design to maximize activity and minimize off-target effects of CRISPR-Cas9. *Nature Biotechnology*, 34, 184–191. [doi:10.1038/nbt.3437](https://doi.org/10.1038/nbt.3437)
 - Haeussler, M., et al. (2016). Evaluation of off-target and on-target scoring algorithms and integration into the guide RNA selection tool CRISPOR. *Genome Biology*, 17, 148. [doi:10.1186/s13059-016-1012-2](https://doi.org/10.1186/s13059-016-1012-2)
+- Listgarten, J., et al. (2018). Prediction of off-target activities for the end-to-end design of CRISPR guide RNAs. *Nature Biomedical Engineering*, 2, 38–47. [doi:10.1038/s41551-017-0178-6](https://doi.org/10.1038/s41551-017-0178-6)
 - Yaish, O., Asif, M., & Orenstein, Y. (2024). A fast and accurate algorithm for CRISPR-Cas9 off-target search with bulges (SWOffinder). *iScience*, 27(1), 108642. [doi:10.1016/j.isci.2023.108642](https://doi.org/10.1016/j.isci.2023.108642)
 - Perelman, P., et al. (2011). A molecular phylogeny of living primates. *PLoS Genetics*, 7(3), e1001342. [doi:10.1371/journal.pgen.1001342](https://doi.org/10.1371/journal.pgen.1001342)

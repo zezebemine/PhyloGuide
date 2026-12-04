@@ -1,2 +1,3 @@
-# Rerun tables and provenance stay local. Published evidence lives in data/published/.
+# Benchmark outputs live outside this code/input module.
 /results/
+/figures/

@@ -1,0 +1,2 @@
+# Published experimental inputs are hashed byte for byte.
+*.csv -text

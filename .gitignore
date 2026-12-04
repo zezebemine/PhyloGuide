@@ -31,6 +31,12 @@ Thumbs.db
 !/benchmark_figures/real_data_benchmark.svg
 !/benchmark_figures/scoring_benchmark1.png
 !/benchmark_figures/scoring_benchmark1.svg
+!/benchmark_figures/scoring_benchmark2.png
+!/benchmark_figures/scoring_benchmark2.svg
+!/benchmark_figures/scoring_benchmark3.png
+!/benchmark_figures/scoring_benchmark3.svg
+!/benchmark_figures/README.md
+!/benchmark_figures/scoring_results/
 /figures/
 /demo/outcomes/
 /outs/
