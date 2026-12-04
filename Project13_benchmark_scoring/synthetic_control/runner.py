@@ -14,7 +14,6 @@ def run_synthetic(plot_only=False):
         "evaluate_order.py",
         "analyze_rank_changes.py",
         "plot_results.py",
-        "write_report.py",
     ]
     for script in steps:
         print("Running experiment 3: " + script, flush=True)
@@ -24,4 +23,4 @@ def run_synthetic(plot_only=False):
             sys.executable, "-B", "-X", "utf8", "-m", "unittest", "discover",
             "-s", str(here), "-p", "test_*.py", "-v",
         ], check=True)
-    return FIGURES / "scoring_benchmark3.png" if plot_only else RESULTS / "RESULTS.md"
+    return FIGURES / "scoring_benchmark3.png" if plot_only else RESULTS
