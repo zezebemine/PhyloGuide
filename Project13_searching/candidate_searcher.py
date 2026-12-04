@@ -3,7 +3,7 @@
 import csv
 from pathlib import Path
 
-from .aligner import find_candidate_matches
+from .aligner import align_with_gaps, find_candidate_matches
 from .candidate_builder import (
     build_pam_20nt_index_and_candidates,
     get_context_extension,
@@ -170,7 +170,7 @@ class CandidateSearcher:
         genes = iter_fasta_references(fasta_path, references_path)
         return self.build(genes, wanted_species, target_genes_by_species)
 
-    def search(self):
+    def search(self, *, alignment_verifier=align_with_gaps):
         """Search all built candidates and return a scoring-oriented bundle."""
         if self.pam_20nt_index is None or self.candidates is None:
             raise RuntimeError("build() must be called before search().")
@@ -180,6 +180,7 @@ class CandidateSearcher:
             self.candidates,
             **self.search_parameters,
             use_seed_filter=self.use_seed_filter,
+            alignment_verifier=alignment_verifier,
         )
         self.results = {
             "guides": [dict(guide) for guide in self.raw_results["guides"]],

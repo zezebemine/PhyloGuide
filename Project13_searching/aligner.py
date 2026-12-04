@@ -226,6 +226,7 @@ def find_candidate_matches(
     max_dna_bulge_nt=1,
     max_total_bulge_nt=1,
     use_seed_filter=True,
+    alignment_verifier=align_with_gaps,
 ):
     """Search every candidate against the string-keyed 20-nt PAM index."""
     extension = get_context_extension(
@@ -260,10 +261,12 @@ def find_candidate_matches(
                 "Each candidate must be a 20 nt sequence containing only " "uppercase A, C, G, and T."
             )
 
-        if max_edit_distance == 0:
+        if not use_seed_filter:
+            locations = iter_site_locations(pam_20nt_index)
+        elif max_edit_distance == 0:
             occurrences = pam_20nt_index.get(guide, ())
             locations = ((guide, number) for number in range(len(occurrences)))
-        elif use_seed_filter and regions:
+        elif regions:
             locations = find_short_segment_candidates(guide, regions, short_segment_index)
         else:
             locations = iter_site_locations(pam_20nt_index)
@@ -293,7 +296,7 @@ def find_candidate_matches(
                     site["pam_start"],
                     site["pam_end"],
                 )
-                for alignment in align_with_gaps(guide, target, **parameters):
+                for alignment in alignment_verifier(guide, target, **parameters):
                     alignment.update(
                         {
                             "target_seq": target,

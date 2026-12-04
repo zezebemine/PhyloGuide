@@ -65,7 +65,7 @@ python -m PhyloGuide label --dataset generated_data/v0
 python -m PhyloGuide check --dataset generated_data/v0
 ```
 
-这些命令写出参考 `sites.tsv`、`candidates.tsv`、`hits.tsv`，并为各 scope 写出规则推导的 `truth.tsv`。参考扫描的 hits 格式和搜索模块的输出不同，不能直接交给 `GuideScorer`。参考规则也不含 bulge：近 PAM 的 12 nt 要完全一致，远端 8 nt 最多 2 个错配。
+这些命令写出参考 `sites.tsv`、`candidates.tsv`、`hits.tsv`，并为各 scope 写出规则推导的 `truth.tsv`。参考扫描的 hits 格式和搜索模块的输出不同，不能直接交给 `GuideScorer`。参考扫描逐一检查候选与位点，并调用独立穷举比对器。标签仍按原有参考规则生成，近 PAM 的 12 nt 要完全一致，远端 8 nt 最多 2 个错配，且不含 bulge。Alignment benchmark 调用同一个穷举比对器，使用 benchmark 自己的错配和 bulge 上限。
 
 truth 由参考命中和明文规则推出；真实数据的这类标签仅是参考标签，不是实验测得的真值。未来 benchmark 应按 spacer 序列关联候选，并明确候选集和搜索规则差异。
 

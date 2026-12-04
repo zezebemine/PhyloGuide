@@ -8,6 +8,7 @@ import random
 import tempfile
 import unittest
 
+from Project13_generating.refscan.exhaustive import exhaustive_alignments
 from Project13_searching import CandidateSearcher
 from Project13_searching.aligner import align_with_gaps
 from Project13_scoring import GuideScorer, load_bulge_tables, load_cfd_tables
@@ -169,7 +170,10 @@ class MergeTests(unittest.TestCase):
                 context[position] = rng.choice("ACGT")
             genes = [reference("w", "W", "target", "T" + guide + "AGG"),
                      reference("u", "U", "target", "C" + "".join(context) + "TGG")]
-            seeded, exhaustive = (search(genes, definition, seeds=s) for s in (True, False))
+            seeded = search(genes, definition)
+            searcher = CandidateSearcher(use_seed_filter=False)
+            searcher.build(genes, definition["wanted_species"], definition["target_gene_ids_by_species"])
+            exhaustive = searcher.search(alignment_verifier=exhaustive_alignments)
             def signatures(bundle):
                 return {(h["guide_id"], h["physical_site_id"], h["guide_alignment"],
                          h["target_alignment"]) for h in bundle["hits"]}

@@ -1,4 +1,4 @@
-"""One fresh process per method; always import the current production searcher."""
+"""Run each search method in a fresh process."""
 
 import argparse
 from pathlib import Path
@@ -6,6 +6,7 @@ import resource
 import sys
 import time
 
+from Project13_generating.refscan.exhaustive import exhaustive_alignments
 from Project13_searching import CandidateSearcher
 from .adapters.blast import run_blast
 from .adapters.normalize import native_records
@@ -14,7 +15,7 @@ from .utils import digest_rows, read_json, write_json
 
 
 def run_native(payload, method, work):
-    """The exhaustive reference uses the same verifier with seed filtering off."""
+    """Compare indexed search with the generator's independent alignment reference."""
     started = time.perf_counter()
     searcher = CandidateSearcher(
         **payload["search"], use_seed_filter=method == "indexed"
@@ -31,7 +32,10 @@ def run_native(payload, method, work):
         )
     searcher.candidates = [dict(guide) for guide in payload["guides"]]
     built = time.perf_counter()
-    bundle = searcher.search()
+    if method == "exhaustive":
+        bundle = searcher.search(alignment_verifier=exhaustive_alignments)
+    else:
+        bundle = searcher.search()
     queried = time.perf_counter()
     records = native_records(bundle)
     parsed = time.perf_counter()

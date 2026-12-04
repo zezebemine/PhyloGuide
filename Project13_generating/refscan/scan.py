@@ -1,22 +1,12 @@
-"""Reference exhaustive scan: candidate list and near-hit table.
-
-This is the "dumb loop" that reports facts: every candidate guide (deduplicated
-from the target gene's sites) is compared with every site, keeping sites whose
-PAM-proximal 12 nt are identical and whose distal part differs by at most
-MAX_DISTAL.  Site enumeration itself lives in `Project13_generating.sites` (shared with the
-generator, which needs it to plant similar copies).
-
-中文说明：穷举扫描——候选列表 + 近邻命中表，只报事实、不判好坏。
-位点枚举在 `Project13_generating.sites`（生成侧埋相似拷贝时也要用），本模块只做候选去重与命中比对。
-"""
+"""Exhaustive reference scan under the generator's established truth rules."""
 
 from __future__ import annotations
-
-from collections import defaultdict
 
 from Project13_generating.records import Exon
 from Project13_generating.sites import (MAX_DISTAL, PAM_DISTAL, PAM_PROXIMAL, Site, enumerate_sites,
                        revcomp)
+
+from .exhaustive import exhaustive_alignments
 
 
 def candidates(sites: list[Site], target_gene: str) -> list[str]:
@@ -70,27 +60,15 @@ def hit_row(candidate: str, site: "Site", distance: int) -> dict:
 
 
 def near_hits(cands: list[str], sites: list[Site], max_distal: int = MAX_DISTAL) -> list[dict]:
-    """Seed-and-extend: bucket sites by their PAM-proximal 12-mer.
-
-    Because the rule requires those 12 nt to be identical, the bucket is exact:
-    only sites sharing the seed can be a hit.  This is the fast, lossless search
-    that `bench` compares against the brute-force loop.
-
-    中文说明：种子索引法——按"近端 12 nt"给所有位点分桶，再只在桶内比对。
-    为什么这样是无损的：规则本身要求近端 12 nt 完全相同，所以不共享这 12 nt 的位点
-    绝不可能是命中。分桶因此只是等价改写，不会漏掉任何命中——这一点由
-    refscan/tests 与穷举法逐行对照来保证。
-    """
-    buckets: dict[str, list[Site]] = defaultdict(list)
-    for site in sites:
-        buckets[site.spacer[-PAM_PROXIMAL:]].append(site)
-    rows: list[dict] = []
+    """Check every candidate/site pair under the existing gap-free reference rule."""
+    rows = []
     for candidate in cands:
-        for site in buckets.get(candidate[-PAM_PROXIMAL:], ()):  # type: ignore[arg-type]
-            distance = distal_distance(candidate, site.spacer)
-            if distance is None or distance > max_distal:
+        for site in sites:
+            if candidate[-PAM_PROXIMAL:] != site.spacer[-PAM_PROXIMAL:]:
                 continue
-            rows.append(hit_row(candidate, site, distance))
-    # 固定排序，保证同一份数据每次运行输出完全一致
+            for alignment in exhaustive_alignments(
+                candidate, site.spacer, max_edit_distance=max_distal, max_total_bulge_nt=0
+            ):
+                rows.append(hit_row(candidate, site, alignment["mismatch_count"]))
     rows.sort(key=lambda r: (r["spacer"], r["taxon"], r["gene"], r["cds_coord"], r["strand"]))
     return rows
