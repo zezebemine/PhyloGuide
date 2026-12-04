@@ -1,6 +1,8 @@
-# Project 13
+<h1 align="center">
+  <img src="assets/phyloguide-logo.png" alt="PhyloGuide" width="520">
+</h1>
 
-**跨物种 gRNA 搜索与排名**
+<p align="center"><strong>Project 13 · 跨物种 gRNA 搜索与排名</strong></p>
 
 给定参考 DNA、目标物种与基因，找出候选 gRNA 在哪些位置匹配，再根据目标覆盖和非目标匹配风险对候选排序。
 
