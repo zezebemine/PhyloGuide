@@ -13,7 +13,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from Project13_generating.refscan.cli import main as refscan_main  # noqa: E402
+from Project13_generating import build_dataset  # noqa: E402
+from Project13_generating.refscan import (  # noqa: E402
+    check_dataset,
+    label_dataset,
+    scan_dataset,
+)
 from Project13_generating.config import default_v0  # noqa: E402
 from Project13_generating.tree import (  # noqa: E402
     check_same_generations,
@@ -92,21 +97,17 @@ class AlternateTopologyRunTests(unittest.TestCase):
         alternate = _uniform_tree(3, 0.02, wanted[::-1], near[::-1], [("far", far[::-1])])
         cfg = replace(cfg, newick=alternate, n_similar_copies=2)
         data = self.workdir / "alt"
-        from Project13_generating.cli import build_dataset
-
         build_dataset(cfg, data)
-        self.assertEqual(refscan_main(["scan", "--data", str(data)]), 0)
-        self.assertEqual(refscan_main(["label", "--data", str(data)]), 0)
-        self.assertEqual(refscan_main(["check", "--data", str(data)]), 0)
+        scan_dataset(data)
+        label_dataset(data)
+        self.assertEqual(check_dataset(data), 0)
         with (data / "wanted" / "truth.tsv").open(newline="", encoding="utf-8") as handle:
             rows = list(csv.DictReader(handle, delimiter="\t"))
         self.assertTrue(rows)
 
     def test_non_clade_scope_is_rejected(self):
         cfg = replace(default_v0(13), scopes={"wanted": ("t00", "t02"), "single": ("t00",)})
-        from Project13_generating.cli import build_dataset
-
-        with self.assertRaises(SystemExit):
+        with self.assertRaises(ValueError):
             build_dataset(cfg, self.workdir / "bad")
 
 

@@ -1,8 +1,7 @@
 """Self check for a generated dataset: structure, labels, regions, indels.
 
 It only reads the dataset (no model objects), so it can run on any dataset that
-follows the file contract; the checks themselves are the ones previously in
-`refscan/check.py::cmd_check`.
+follows the file contract.
 
 中文说明：对生成的数据集做自检：树/代数、clade、读框与终止密码子、标签可复算、
 区域方向、posmap、indel 密度、taxa/sites 口径等。只读文件，不依赖生成侧对象。
@@ -67,8 +66,9 @@ def _check_real(data: Path, config_json: dict, meta: dict) -> int:
     return 0
 
 
-def cmd_check(args: argparse.Namespace) -> int:
-    data = Path(args.data)
+def check_dataset(data) -> int:
+    """Run structural and consistency checks on a generated dataset."""
+    data = Path(data)
     problems: list[str] = []
     config_json = json.loads((data / "config.json").read_text(encoding="utf-8"))
     target_gene = config_json["target_gene"]

@@ -17,8 +17,8 @@ from Project13_generating.golden import (  # noqa: E402
     compare,
     dataset_digest,
     file_digests,
+    write_golden,
 )
-from Project13_generating.golden import main as golden_main  # noqa: E402
 
 STORED = ROOT / "tests" / "golden.json"
 
@@ -31,7 +31,7 @@ class GoldenDigestTests(unittest.TestCase):
         """
         from Project13_generating.config import PRESETS
 
-        self.assertTrue(STORED.exists(), "run `python -m Project13_generating.golden --write tests/golden.json`")
+        self.assertTrue(STORED.exists(), "run `python -m PhyloGuide golden write --path tests/golden.json`")
         stored = json.loads(STORED.read_text(encoding="utf-8"))
         self.assertEqual(sorted(stored), sorted(PRESETS))
         for name, entry in stored.items():
@@ -104,7 +104,7 @@ class GoldenDigestTests(unittest.TestCase):
         work.mkdir(parents=True)
         target = work / "golden.json"
         target.write_text(json.dumps({"v1": "b" * 64}), encoding="utf-8")
-        self.assertEqual(golden_main(["--write", str(target), "--presets", "v0"]), 0)
+        write_golden(target, ["v0"])
         stored = json.loads(target.read_text(encoding="utf-8"))
         self.assertEqual(stored["v1"], "b" * 64)
         self.assertEqual(sorted(stored["v0"]), sorted(GENERATED_FILES + ("digest",)))
@@ -131,7 +131,7 @@ class GoldenDigestTests(unittest.TestCase):
         problems = compare(stored, actual)
         self.assertEqual(problems, [],
                          "generated data changed; if the change is intended run "
-                         "`python -m Project13_generating.golden --write tests/golden.json`")
+                         "`python -m PhyloGuide golden write --path tests/golden.json`")
 
 
 if __name__ == "__main__":

@@ -48,7 +48,7 @@ def label_scope(cands: list[str], hits: list[dict], scope: tuple[str, ...],
                 target_gene: str, rule: dict = DEFAULT_RULE) -> list[dict]:
     """Turn hits into one truth row per candidate.
 
-    `hits` must carry integer `distal_mismatches` / `cds_coord` (the CLI converts the
+    `hits` must carry integer `distal_mismatches` / `cds_coord` (the API converts the
     TSV text once); anything else is a caller bug and is rejected here rather than
     silently producing empty coverage.  No CFD columns are produced: CFD scoring
     belongs to the evaluation side, which computes it from the sequences.
@@ -59,7 +59,7 @@ def label_scope(cands: list[str], hits: list[dict], scope: tuple[str, ...],
     ----
     cands       : 候选 spacer 列表（扫描得到、去重后的序列）
     hits        : hits.tsv 的行；其中 distal_mismatches / cds_coord 必须是整数
-                  （命令层已经转过一次；这里传字符串就报错，避免"静默算出空覆盖度"）
+                  （接口层已经转过一次；这里传字符串就报错，避免"静默算出空覆盖度"）
     scope       : 本次点名的物种集合（例如 wanted 的两个物种）
     target_gene : 目标基因名；只有它的命中才算"在正位置"
     rule        : 判定规则（来自 rules.json）
@@ -72,7 +72,7 @@ def label_scope(cands: list[str], hits: list[dict], scope: tuple[str, ...],
         if not isinstance(hit["distal_mismatches"], int):
             raise TypeError(
                 "label_scope expects integer distal_mismatches; convert the TSV columns first "
-                "(see cli.cmd_label)")
+                "(see refscan.api.label_dataset)")
 
     scope_set = set(scope)
 

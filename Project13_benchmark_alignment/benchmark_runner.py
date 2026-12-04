@@ -136,7 +136,7 @@ class BenchmarkRunner:
                         command = [
                             sys.executable,
                             "-m",
-                            "Project13_alignment_benchmark.worker",
+                            "Project13_benchmark_alignment.worker",
                             "--input",
                             str(source.resolve()),
                             "--prepared",

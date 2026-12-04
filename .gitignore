@@ -23,7 +23,7 @@ dist/
 .DS_Store
 Thumbs.db
 
-# Local figures, examples and exploratory benchmark artifacts
+# Local figures, demo outcomes and exploratory benchmark artifacts
 /benchmark/
 /benchmark_figures/*
 !/benchmark_figures/benchmark.png
@@ -32,5 +32,5 @@ Thumbs.db
 !/benchmark_figures/scoring_benchmark1.png
 !/benchmark_figures/scoring_benchmark1.svg
 /figures/
-/examples/
+/demo/outcomes/
 /outs/

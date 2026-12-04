@@ -26,14 +26,15 @@ A、B 中的橙色标出目标物种及其 HBB。C–E 比较整批搜索的用�
 | 2. 提取候选并搜索 | 从目标区域提取 NGG 邻近的 20 nt 候选。对参考库的 PAM 位点建索引，用短片段缩小范围，再验证完整比对，保留物种、基因、坐标及比对信息。 | [搜索](Project13_searching/README.md) |
 | 3. 评分与排名 | 汇总目标覆盖与非目标匹配风险，输出候选排名。 | [评分规则](#4-评分规则) |
 
-`run_project.py` 串联这三步。Benchmark 可独立运行，用于对比搜索阶段的用时、峰值内存和 PAM 位点召回率。 [模拟实验总图](benchmark_figures/benchmark.png)
+`PhyloGuide` 串联这三步。Benchmark 可独立运行，用于对比搜索阶段的用时、峰值内存和 PAM 位点召回率。 [模拟实验总图](benchmark_figures/benchmark.png)
 
 ## 1. 直接运行
 
 Python 3.10 以上。生成、搜索和评分的主流程无第三方运行依赖；benchmark 的 Python 依赖和第三方工具见第 7 节。在仓库根目录执行完整流程：
 
 ```powershell
-python run_project.py --generate v0 --seed 13 --scope wanted --output-dir output
+python -m PhyloGuide generate --preset v0 --seed 13 --out generated_data
+python -m PhyloGuide run --dataset generated_data --scope wanted --out output
 ```
 
 ### 使用已有数据
@@ -41,32 +42,32 @@ python run_project.py --generate v0 --seed 13 --scope wanted --output-dir output
 已有生成数据时，从搜索开始。
 
 ```powershell
-python run_project.py --dataset output/dataset --scope wanted_near --output-dir output_near
+python -m PhyloGuide run --dataset generated_data --scope wanted_near --out output_near
 ```
 
 也可使用自备的搜索输入，将下列路径替换为实际文件：
 
 ```powershell
-python run_project.py --genes path/to/genes.json --task path/to/task.json --output-dir output
+python -m PhyloGuide search --fasta path/to/sequences.fasta --refs path/to/refs.tsv --task path/to/task.json --out search_output
+python -m PhyloGuide score --search-dir search_output --task path/to/task.json --out scoring_output
 ```
 
-`genes.json` 是参考序列记录列表，完整字段说明见 [搜索端说明](Project13_searching/README.md)。`task.json` 指定 wanted / unwanted 物种，以及每个物种的目标基因 ID。
+`sequences.fasta` 提供参考序列，`refs.tsv` 提供物种、基因和参考片段元数据。`task.json` 指定 wanted / unwanted 物种，以及每个物种的目标基因 ID。
 
 ### 运行时设置评分参数
 
 运行时可直接指定评分参数，无需配置文件：
 
 ```powershell
-python run_project.py --genes path/to/genes.json --task path/to/task.json --s0 2 --i0 0.5 --output-dir output
+python -m PhyloGuide run --dataset generated_data --scope wanted --s0 2 --i0 0.5 --out output
 ```
 
-`--s0` 和 `--i0` 均默认为 `1`，应使用正数，也可搭配 `--generate` 或 `--dataset`。两者对本次所有候选统一生效，只改变 F 和排名，不改变 CFD 或 CTSI；数值越大，对相应 S 或 I 风险的惩罚越弱。实际使用值会写入 `scoring/scoring_run.json` 和 `scoring/ranked_guides.tsv`。
+`--s0` 和 `--i0` 均默认为 `1`，应使用正数，可用于 `run` 或 `score`。两者对本次所有候选统一生效，只改变 F 和排名，不改变 CFD 或 CTSI；数值越大，对相应 S 或 I 风险的惩罚越弱。实际使用值会写入 `scoring/scoring_run.json` 和 `scoring/ranked_guides.tsv`。如果同时提供 `--scoring-config`，显式给出的 `--s0` 或 `--i0` 会覆盖配置文件中的对应值。
 
 ### 输出文件
 
 ```text
 output/
-├── dataset/                  使用 --generate 时写出的原始数据集
 ├── genes.json                转换后的搜索输入
 ├── task.json                 本次 scope 对应的评分任务
 ├── bundle.json               搜索原始结果，含所有 alignment
@@ -80,7 +81,7 @@ output/
 ### 对已有搜索结果单独评分
 
 ```powershell
-python -m Project13_scoring.cli --search-dir output/bundle.json --target-definition output/task.json --output-dir scoring_only
+python -m PhyloGuide score --search-dir output/bundle.json --task output/task.json --out scoring_only
 ```
 
 `--search-dir` 也接受含 `bundle.json` 的目录，或含 `guides.tsv`、`hits.tsv`、`references.tsv`、`search_meta.json` 的目录。TSV 内的 `mismatch_details`、`gaps`、`annotations` 必须是 JSON 数组字符串。旧版只记录 target 序列、没有比对差异的 TSV 不属于本版接口。
@@ -90,7 +91,7 @@ python -m Project13_scoring.cli --search-dir output/bundle.json --target-definit
 单独生成数据，不运行搜索和评分：
 
 ```powershell
-python -m Project13_generating.cli generate --preset v0 --seed 13 --out generated_data/v0
+python -m PhyloGuide generate --preset v0 --seed 13 --out generated_data/v0
 ```
 
 也可以通过类运行：
@@ -101,24 +102,21 @@ from Project13_generating import DatasetGenerator
 DatasetGenerator(preset="v0", seed=13).run("generated_data/v0")
 ```
 
-根目录负责文件转换，搜索和评分继续通过普通字典交接：
+三个模块都可以直接使用 Python API；`PhyloGuide` 负责文件转换和统一调用：
 
 ```python
-from Project13_searching import CandidateSearcher
-from Project13_scoring import GuideScorer
-from run_project import load_generated_inputs
+from PhyloGuide import score, search
+from PhyloGuide.pipeline import load_generated_inputs
 
-genes, task = load_generated_inputs("generated_data/v0", scope="wanted")
-
-# 第一部分：只做搜索和比对。
-bundle = CandidateSearcher().run(
-    genes=genes,
-    wanted_species=task["wanted_species"],
-    target_genes_by_species=task["target_gene_ids_by_species"],
+dataset = "generated_data/v0"
+_, task = load_generated_inputs(dataset, scope="wanted", stream=True)
+bundle = search(
+    f"{dataset}/sequences.fasta",
+    f"{dataset}/refs.tsv",
+    task,
+    output_dir="search_output",
 )
-
-# 连接点：不重新比对，直接传 bundle。
-result = GuideScorer().run(bundle, task, output_dir="scoring_output")
+result = score(bundle, task, output_dir="scoring_output")
 
 result.alignments       # 全部已计算/标记缺系数的方案
 result.sites            # 每个物理 PAM 选出的一个可评分方案
@@ -126,13 +124,13 @@ result.species_scores   # 物种内汇总
 result.guides           # 按 F 排列的结果
 ```
 
-生成、搜索、评分三个模块均不导入另外两个模块。最外层 `run_project.py` 负责连接三个公开入口；benchmark 单独调用生成和搜索相关功能。目录名就是 Python 导入名，旧的 `project13.scoring` 路径已取消。
+生成、搜索、评分三个模块均不导入另外两个模块，内部只提供 Python API。最外层 `PhyloGuide` 负责连接三个公开入口并提供项目唯一的 CLI；benchmark 保留各自的独立入口。
 
 数据交接和生成器的其他功能见 [生成端说明](Project13_generating/README.md)。
 
 ## 3. 交接什么
 
-生成端输出 `sequences.fasta`、`refs.tsv`、`config.json` 等文件。根目录的 `load_generated_inputs()` 读取这些文件：每条外显子作为一个独立参考片段，覆盖片段的区间标为 exon/CDS；不会拼接外显子而制造人工接头。原始外显子序号和 CDS 累计偏移仍保留在 `refs.tsv`。
+生成端输出 `sequences.fasta`、`refs.tsv`、`config.json` 等文件。`PhyloGuide.pipeline.load_generated_inputs()` 读取这些文件：每条外显子作为一个独立参考片段，覆盖片段的区间标为 exon/CDS；不会拼接外显子而制造人工接头。原始外显子序号和 CDS 累计偏移仍保留在 `refs.tsv`。
 
 `--scope` 决定 wanted 物种；其余物种组成 unwanted。`wanted_near` 会把 wanted 与 near 都纳入目标范围；`single` 只选一个目标物种。两组所有物种的目标基因均使用配置中的 `target_gene`。原始 FASTA 和生成器参数不变。
 
@@ -208,10 +206,17 @@ Mismatch/PAM 数据和单 bulge 数据来源见 `Project13_scoring/data/cfd/` �
 ```text
 bmi3_ica_project13/
 ├── README.md                         # 项目说明、依赖与运行方式
-├── run_project.py                    # 连接 generating → searching → scoring
+├── PhyloGuide/                       # 统一 Python API 和命令行入口
+│   ├── __main__.py                  # python -m PhyloGuide 入口
+│   ├── api.py                       # 项目统一 Python API
+│   ├── cli.py                       # 项目唯一 CLI 解析层
+│   └── pipeline.py                  # 模块间文件格式转换
+├── demo/                             # CLI 和 Python API 示例
+│   ├── PhyloGuide_cli_demo.ps1
+│   └── PhyloGuide_python_demo.ipynb
 ├── Project13_generating/             # 数据生成
 │   ├── generator.py                  # DatasetGenerator 入口
-│   ├── cli.py                        # 生成器命令行
+│   ├── dataset.py、sweep.py           # 数据集构建与参数 sweep API
 │   ├── config.py                     # 参数和预设
 │   ├── evolve.py、scenarios.py        # 演化和模拟场景
 │   ├── tree.py、regions.py、sites.py  # 物种树、区域和位点
@@ -229,9 +234,9 @@ bmi3_ica_project13/
 │   ├── cfd.py、bulge.py              # 单条比对方案评分
 │   ├── classification.py、numeric.py # CTSI、F 与排名计算
 │   ├── models.py、validation.py      # 数据模型与字段处理
-│   ├── io.py、cli.py                 # 文件与命令行入口
+│   ├── io.py                         # 评分文件读写
 │   └── data/                        # 评分系数及来源
-├── Project13_alignment_benchmark/              # 独立 alignment benchmark
+├── Project13_benchmark_alignment/              # 独立 alignment benchmark
 │   ├── __init__.py、__main__.py      # Python 接口与命令行入口
 │   ├── benchmark_runner.py           # 实验调度、内存监测与结果保存
 │   ├── config.py                     # 路径、重复次数与超时
@@ -254,7 +259,7 @@ bmi3_ica_project13/
 │   │   ├── simulation.csv            # 模拟实验的唯一结果文件
 │   │   └── real.csv                  # 真实实验的唯一结果文件
 │   └── tools/                        # 本地 SWOffinder、BLAST，不提交 Git
-├── Project13_scoring_benchmark/      # 评分实验一：真实脱靶检测
+├── Project13_benchmark_scoring/      # 评分实验一：真实脱靶检测
 │   ├── __main__.py                   # run / plot 命令行入口
 │   ├── benchmark.py、metrics.py      # 调用生产 CFD、AUROC/AP 和组 bootstrap
 │   ├── plot.py                       # 从位点 CSV 重绘 ROC/PR
@@ -272,7 +277,7 @@ bmi3_ica_project13/
 
 树中合写的文件名表示同目录下的独立文件，省略了部分辅助文件和 `__init__.py`。`results/<label>/` 展示新运行的输出格式；现有 `baseline/` 还保留早期历史目录。`.venv/`、`__pycache__/` 和 `*.egg-info/` 是本地环境、缓存或安装生成信息，已加入 Git 忽略规则。
 
-Alignment benchmark 每套实验只保存一个最终 CSV，绘图另行执行。CSV 位于 `Project13_alignment_benchmark/results/<label>/`，图片默认位于根目录 `benchmark_figures/`；第三方工具安装、实验设计及命令见[第 7 节](#7-alignment-benchmark)。评分实验一的文件与运行方式见[第 8 节](#8-scoring-benchmark)。
+Alignment benchmark 每套实验只保存一个最终 CSV，绘图另行执行。CSV 位于 `Project13_benchmark_alignment/results/<label>/`，图片默认位于根目录 `benchmark_figures/`；第三方工具安装、实验设计及命令见[第 7 节](#7-alignment-benchmark)。评分实验一的文件与运行方式见[第 8 节](#8-scoring-benchmark)。
 
 </details>
 
@@ -281,7 +286,8 @@ Alignment benchmark 每套实验只保存一个最终 CSV，绘图另行执行�
 | `Project13_generating/generator.py` | 生成器的类入口，调用原有生成算法 |
 | `Project13_generating/config.py`、`evolve.py`、`scenarios.py` | 原包的参数、演化与受控相似拷贝生成 |
 | `Project13_generating/refscan/` | 可选的参考扫描、规则标签和自检；搜索/评分不依赖它 |
-| `run_project.py` | 读取生成文件，连接三个模块 |
+| `PhyloGuide/api.py` | 统一 Python API，连接生成、搜索和评分模块 |
+| `PhyloGuide/cli.py` | 项目唯一命令行入口 |
 | `Project13_searching/aligner.py` | 枚举全部允许的比对方案，生成错配、gap 和展示序列 |
 | `Project13_searching/search_output.py` | 整理交给评分的统一数据 |
 | `Project13_scoring/cfd.py`、`bulge.py` | 读系数表并计算单条方案的 CFD |
@@ -289,10 +295,10 @@ Alignment benchmark 每套实验只保存一个最终 CSV，绘图另行执行�
 | `Project13_scoring/classification.py`、`numeric.py` | 判断 T/S/I 角色，汇总 CTSI、F 和排名 |
 | `Project13_scoring/validation.py` | 简单字段转换和 gap 坐标映射；不再重新比对 |
 | `Project13_scoring/guide_scorer.py` | 评分的用户类入口 |
-| `Project13_scoring/io.py`、`cli.py` | 文件读写与命令行入口 |
-| `Project13_alignment_benchmark/benchmark_runner.py`、`worker.py` | 调度四种搜索方法，在独立进程中测量并保存一个最终 CSV |
-| `Project13_alignment_benchmark/simulation.py`、`realdata.py` | 准备两套固定输入，汇总模拟实验和真实案例统计 |
-| `Project13_alignment_benchmark/adapters/`、`plots/` | 第三方工具适配，以及从 CSV 生成两张最终图 |
+| `Project13_scoring/io.py` | 评分文件读写；命令行统一由 `PhyloGuide` 提供 |
+| `Project13_benchmark_alignment/benchmark_runner.py`、`worker.py` | 调度四种搜索方法，在独立进程中测量并保存一个最终 CSV |
+| `Project13_benchmark_alignment/simulation.py`、`realdata.py` | 准备两套固定输入，汇总模拟实验和真实案例统计 |
+| `Project13_benchmark_alignment/adapters/`、`plots/` | 第三方工具适配，以及从 CSV 生成两张最终图 |
 
 测试：
 
@@ -306,7 +312,7 @@ python -B -m unittest discover -s tests -v
 
 ## 7. Alignment benchmark
 
-本节统一说明 `Project13_alignment_benchmark/`。下文单独写出的 `data/`、`results/`、`tools/` 路径均相对于该模块；所有命令从项目根目录执行。
+本节统一说明 `Project13_benchmark_alignment/`。下文单独写出的 `data/`、`results/`、`tools/` 路径均相对于该模块；所有命令从项目根目录执行。
 
 Alignment benchmark 在同一份参考 DNA 和同一批查询上比较穷举、项目索引、SWOffinder 和 BLAST。最终图展示总用时、峰值内存及相对穷举的 PAM 位点召回率。下游评分和候选排名使用独立的评价流程。
 
@@ -315,7 +321,7 @@ Alignment benchmark 在同一份参考 DNA 和同一批查询上比较穷举、�
 ### 工程结构
 
 ```text
-Project13_alignment_benchmark/
+Project13_benchmark_alignment/
 ├── __init__.py             # 对外提供 BenchmarkConfig、BenchmarkRunner
 ├── __main__.py             # prepare / run / plot 命令行入口
 ├── config.py               # 路径、种子、重复次数和超时
@@ -347,16 +353,16 @@ python3 -m venv .venv
 .venv/bin/python -m pip install "matplotlib>=3.9,<4" "numpy>=2,<3" "pandas>=2,<4" "psutil>=7,<8"
 
 # 用当前代码重跑模拟实验，保存为一个新版本
-.venv/bin/python -m Project13_alignment_benchmark run --suite simulation --label memory_optimized
+.venv/bin/python -m Project13_benchmark_alignment run --suite simulation --label memory_optimized
 
 # 重跑真实数据
-.venv/bin/python -m Project13_alignment_benchmark run --suite real --label memory_optimized
+.venv/bin/python -m Project13_benchmark_alignment run --suite real --label memory_optimized
 
 # 用新结果更新对应最终图
-.venv/bin/python -m Project13_alignment_benchmark plot --suite simulation \
-  --results Project13_alignment_benchmark/results/memory_optimized/simulation.csv
-.venv/bin/python -m Project13_alignment_benchmark plot --suite real \
-  --results Project13_alignment_benchmark/results/memory_optimized/real.csv
+.venv/bin/python -m Project13_benchmark_alignment plot --suite simulation \
+  --results Project13_benchmark_alignment/results/memory_optimized/simulation.csv
+.venv/bin/python -m Project13_benchmark_alignment plot --suite real \
+  --results Project13_benchmark_alignment/results/memory_optimized/real.csv
 ```
 
 ### 最终图与绘图数据
@@ -368,7 +374,7 @@ python3 -m venv .venv
 重绘公布的模拟图只需要 Python 绘图依赖，无需 SWOffinder、BLAST 或工具原始输出。
 
 ```bash
-.venv/bin/python -m Project13_alignment_benchmark plot --suite simulation
+.venv/bin/python -m Project13_benchmark_alignment plot --suite simulation
 ```
 
 `--image` 可指定其他输出位置。测量时建议用 `--label` 区分结果版本。同名结果 CSV 会受覆盖保护。每次测量的临时 FASTA、外部工具输出和索引文件会随临时任务目录清理。
@@ -376,7 +382,7 @@ python3 -m venv .venv
 ### Python 接口
 
 ```python
-from Project13_alignment_benchmark import BenchmarkConfig, BenchmarkRunner
+from Project13_benchmark_alignment import BenchmarkConfig, BenchmarkRunner
 
 runner = BenchmarkRunner(BenchmarkConfig())
 results = runner.run(suite="simulation", label="memory_optimized")
@@ -387,7 +393,7 @@ runner.plot("simulation", results)
 
 ### 第三方 benchmark 工具安装
 
-`Project13_alignment_benchmark/tools/` 已加入 `.gitignore`，不会随 Git 下载。它只用于本机安装的外部对照工具，不存放自研算法或输入数据。以下命令均从项目根目录执行；已安装工具的电脑无需重新下载。
+`Project13_benchmark_alignment/tools/` 已加入 `.gitignore`，不会随 Git 下载。它只用于本机安装的外部对照工具，不存放自研算法或输入数据。以下命令均从项目根目录执行；已安装工具的电脑无需重新下载。
 
 #### 1. 安装 Java JDK
 
@@ -405,13 +411,13 @@ javac -version
 官方仓库：[OrensteinLab/SWOffinder](https://github.com/OrensteinLab/SWOffinder)。固定到现有测量使用的提交，避免下载新版本改变算法行为：
 
 ```bash
-mkdir -p Project13_alignment_benchmark/tools
-git clone https://github.com/OrensteinLab/SWOffinder.git Project13_alignment_benchmark/tools/SWOffinder
-git -C Project13_alignment_benchmark/tools/SWOffinder checkout c35d4183cef2f758fb22c2be66edb6919ea10171
-javac -d Project13_alignment_benchmark/tools/SWOffinder/bin Project13_alignment_benchmark/tools/SWOffinder/SmithWatermanOffTarget/*.java
+mkdir -p Project13_benchmark_alignment/tools
+git clone https://github.com/OrensteinLab/SWOffinder.git Project13_benchmark_alignment/tools/SWOffinder
+git -C Project13_benchmark_alignment/tools/SWOffinder checkout c35d4183cef2f758fb22c2be66edb6919ea10171
+javac -d Project13_benchmark_alignment/tools/SWOffinder/bin Project13_benchmark_alignment/tools/SWOffinder/SmithWatermanOffTarget/*.java
 
 # 检查编译结果和工具入口
-java -cp Project13_alignment_benchmark/tools/SWOffinder/bin SmithWatermanOffTarget.SmithWatermanOffTargetSearchAlign --help
+java -cp Project13_benchmark_alignment/tools/SWOffinder/bin SmithWatermanOffTarget.SmithWatermanOffTargetSearchAlign --help
 ```
 
 源码及许可证随官方仓库下载；使用时引用其 [SWOffinder 论文](https://www.sciencedirect.com/science/article/pii/S2589004223026342)。
@@ -423,13 +429,13 @@ java -cp Project13_alignment_benchmark/tools/SWOffinder/bin SmithWatermanOffTarg
 本机为 Apple Silicon macOS，下载和解压命令为：
 
 ```bash
-mkdir -p Project13_alignment_benchmark/tools
+mkdir -p Project13_benchmark_alignment/tools
 curl -fL https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.17.0/ncbi-blast-2.17.0+-aarch64-macosx.tar.gz -o /tmp/project13-blast-2.17.0.tar.gz
-tar -xzf /tmp/project13-blast-2.17.0.tar.gz -C Project13_alignment_benchmark/tools
+tar -xzf /tmp/project13-blast-2.17.0.tar.gz -C Project13_benchmark_alignment/tools
 
 # 检查两个实际使用的程序
-Project13_alignment_benchmark/tools/ncbi-blast-2.17.0+/bin/blastn -version
-Project13_alignment_benchmark/tools/ncbi-blast-2.17.0+/bin/makeblastdb -version
+Project13_benchmark_alignment/tools/ncbi-blast-2.17.0+/bin/blastn -version
+Project13_benchmark_alignment/tools/ncbi-blast-2.17.0+/bin/makeblastdb -version
 ```
 
 其他平台在同一官方目录选取对应安装包：Intel macOS 使用 `x64-macosx`，Linux x86_64 使用 `x64-linux`，Linux ARM64 使用 `aarch64-linux`。若用系统包管理器安装，也应核对实际版本。
@@ -437,7 +443,7 @@ Project13_alignment_benchmark/tools/ncbi-blast-2.17.0+/bin/makeblastdb -version
 按上述目录安装后，benchmark 默认即可找到工具：
 
 ```text
-Project13_alignment_benchmark/tools/
+Project13_benchmark_alignment/tools/
 ├── SWOffinder/
 │   ├── SmithWatermanOffTarget/    # 官方 Java 源码
 │   └── bin/                      # javac 编译输出
@@ -452,7 +458,7 @@ Project13_alignment_benchmark/tools/
 通过命令行传入实际路径，无需修改源码：
 
 ```bash
-.venv/bin/python -m Project13_alignment_benchmark run --suite real --label tool_setup_check \
+.venv/bin/python -m Project13_benchmark_alignment run --suite real --label tool_setup_check \
   --swoffinder /absolute/path/to/SWOffinder \
   --blast-bin /absolute/path/to/blast/bin \
   --java /absolute/path/to/jdk/bin/java
@@ -486,20 +492,20 @@ PAM 位点召回率为找回的穷举位点数除以穷举位点总数。位点�
 
 ```bash
 # 重跑原始规模和参数实验
-.venv/bin/python -m Project13_alignment_benchmark run --suite simulation --label updated_base
+.venv/bin/python -m Project13_benchmark_alignment run --suite simulation --label updated_base
 
 # 生成并测量补充实验
-.venv/bin/python -m Project13_alignment_benchmark.guidance_sweeps
-.venv/bin/python -m Project13_alignment_benchmark run --suite simulation \
-  --data Project13_alignment_benchmark/data/guidance --label updated_sweeps
+.venv/bin/python -m Project13_benchmark_alignment.guidance_sweeps
+.venv/bin/python -m Project13_benchmark_alignment run --suite simulation \
+  --data Project13_benchmark_alignment/data/guidance --label updated_sweeps
 
 # 合并实测结果并输出新版总图
-.venv/bin/python -m Project13_alignment_benchmark.guidance_results \
-  --base Project13_alignment_benchmark/results/updated_base/simulation.csv \
-  --supplement Project13_alignment_benchmark/results/updated_sweeps/simulation.csv
-.venv/bin/python -m Project13_alignment_benchmark plot --suite simulation \
-  --results Project13_alignment_benchmark/results/updated_base/simulation.csv \
-  --panel-c Project13_alignment_benchmark/results/guidance_aligned/panel_c.csv
+.venv/bin/python -m Project13_benchmark_alignment.guidance_results \
+  --base Project13_benchmark_alignment/results/updated_base/simulation.csv \
+  --supplement Project13_benchmark_alignment/results/updated_sweeps/simulation.csv
+.venv/bin/python -m Project13_benchmark_alignment plot --suite simulation \
+  --results Project13_benchmark_alignment/results/updated_base/simulation.csv \
+  --panel-c Project13_benchmark_alignment/results/guidance_aligned/panel_c.csv
 ```
 
 ### 真实案例绘图
@@ -507,12 +513,12 @@ PAM 位点召回率为找回的穷举位点数除以穷举位点总数。位点�
 公布的 `data/published/real.csv` 包含同一份真实输入的 12 次测量，四种方法各运行三次。CSV 还记录位点恢复类别和绘图所用的物种树及基因信息。直接从仓库里的 CSV 重绘时，只需安装绘图依赖。
 
 ```bash
-.venv/bin/python -m Project13_alignment_benchmark plot --suite real
-.venv/bin/python -m Project13_alignment_benchmark plot --suite real \
+.venv/bin/python -m Project13_benchmark_alignment plot --suite real
+.venv/bin/python -m Project13_benchmark_alignment plot --suite real \
   --image benchmark_figures/real_data_benchmark.svg
 ```
 
-用 `--results Project13_alignment_benchmark/results/<label>/real.csv` 可绘制本机重新测量的结果。
+用 `--results Project13_benchmark_alignment/results/<label>/real.csv` 可绘制本机重新测量的结果。
 
 ### 真实数据
 
@@ -566,7 +572,7 @@ AUROC 和 AP 越高，表示对这些检测标签的排序越好。AP 采用非�
 
 ### 最小公开文件
 
-下列 `data/`、`results/` 路径均相对于 `Project13_scoring_benchmark/`。只保存一份必要的序列和实验标签，避免再放一份重复的原始下载。重新运行所需的输入全部在公布的 CSV 中，运行时无需联网。
+下列 `data/`、`results/` 路径均相对于 `Project13_benchmark_scoring/`。只保存一份必要的序列和实验标签，避免再放一份重复的原始下载。重新运行所需的输入全部在公布的 CSV 中，运行时无需联网。
 
 | 文件 | 用途 |
 | :--- | :--- |
@@ -586,13 +592,13 @@ AUROC 和 AP 越高，表示对这些检测标签的排序越好。AP 采用非�
 python -m pip install "numpy>=2,<3" "matplotlib>=3.9,<4"
 
 # 用已公布的位点 CSV 重绘，不重新评分或进行 bootstrap
-python -m Project13_scoring_benchmark plot
+python -m Project13_benchmark_scoring plot
 
 # 用当前生产 CFD 重新评分并计算置信区间，输出到本地 results/rerun/
-python -m Project13_scoring_benchmark run --label rerun
+python -m Project13_benchmark_scoring run --label rerun
 
 # 根据新运行的位点表绘图，不覆盖公布图
-python -m Project13_scoring_benchmark plot --results Project13_scoring_benchmark/results/rerun/detection.csv --image Project13_scoring_benchmark/results/rerun/detection.png
+python -m Project13_benchmark_scoring plot --results Project13_benchmark_scoring/results/rerun/detection.csv --image Project13_benchmark_scoring/results/rerun/detection.png
 
 # 如需 SVG，使用同样的命令并把 --image 后缀改为 .svg
 python -m unittest discover -s tests -p test_scoring_benchmark.py -v

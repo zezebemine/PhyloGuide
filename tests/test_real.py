@@ -49,13 +49,17 @@ class RealImportTests(unittest.TestCase):
 
     def test_scan_label_and_check_run_on_imported_data(self):
         """A real import must survive the same scan/label/check chain."""
-        from Project13_generating.refscan.cli import main as refscan_main
+        from Project13_generating.refscan import (
+            check_dataset,
+            label_dataset,
+            scan_dataset,
+        )
 
         data = self.work / "out"
         import_real(self.source, data, "GENE")
-        self.assertEqual(refscan_main(["scan", "--data", str(data)]), 0)
-        self.assertEqual(refscan_main(["label", "--data", str(data)]), 0)
-        self.assertEqual(refscan_main(["check", "--data", str(data)]), 0)
+        scan_dataset(data)
+        label_dataset(data)
+        self.assertEqual(check_dataset(data), 0)
         truth = data / "wanted" / "truth.tsv"
         self.assertTrue(truth.exists())
         with truth.open(newline="", encoding="utf-8") as handle:

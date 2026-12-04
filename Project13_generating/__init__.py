@@ -8,5 +8,13 @@ The original generator version is retained so dataset fingerprints stay stable.
 __version__ = "0.1.0"
 
 from .generator import DatasetGenerator
+from .dataset import build_dataset
+from .real import import_real as import_real_dataset
+from .sweep import sweep_datasets
 
-__all__ = ["DatasetGenerator"]
+__all__ = [
+    "DatasetGenerator",
+    "build_dataset",
+    "sweep_datasets",
+    "import_real_dataset",
+]

@@ -11,11 +11,11 @@ person actually needs to act on.
 
 Refresh it deliberately after an intended change::
 
-    python -m Project13_generating.golden --write tests/golden.json
+    python -m PhyloGuide golden write --path tests/golden.json
 
 and check it in CI / before a submission::
 
-    python -m Project13_generating.golden --check tests/golden.json
+    python -m PhyloGuide golden check --path tests/golden.json
 
 中文说明：
 给生成的数据算"出厂指纹"：判断代码改动有没有悄悄改变数据。
@@ -29,11 +29,9 @@ and check it in CI / before a submission::
 
 from __future__ import annotations
 
-import argparse
 import hashlib
 import json
 import shutil
-import sys
 import uuid
 from pathlib import Path
 
@@ -83,8 +81,8 @@ def build_digests(presets: list[str] | None = None, seed: int = 13,
     临时目录默认放在工作区的 `out/_golden` 下（不是系统临时目录），
     这样在文件沙箱环境里也能正常工作。
     """
-    from .cli import build_dataset
     from .config import PRESETS
+    from .dataset import build_dataset
 
     names = presets or sorted(PRESETS)
     unknown = [name for name in names if name not in PRESETS]
@@ -166,42 +164,21 @@ def merge_into(target: Path, digests: dict[str, dict[str, str]]) -> dict:
     return stored
 
 
-def main(argv: list[str] | None = None) -> int:
-    """命令行入口：--write 刷新基线，--check 核对基线，都不给就只打印指纹。
-
-    中文说明：命令行入口：--write 刷新基线，--check 核对基线，都不给就只打印指纹。
-    """
-    parser = argparse.ArgumentParser(prog="Project13_generating.golden", description=__doc__.splitlines()[0])
-    parser.add_argument("--write", metavar="PATH",
-                        help="write fresh digests to PATH (merges with presets already in the file)")
-    parser.add_argument("--check", metavar="PATH", help="compare against PATH")
-    parser.add_argument("--presets", help="comma separated subset (default: all)")
-    args = parser.parse_args(argv)
-    presets = [part.strip() for part in args.presets.split(",")] if args.presets else None
+def write_golden(path, presets=None):
+    """Generate and merge golden digests into a JSON file."""
     digests = build_digests(presets)
-    if args.write:
-        target = Path(args.write)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        merged = merge_into(target, digests)
-        target.write_text(json.dumps(merged, indent=2, sort_keys=True) + "\n", encoding="utf-8",
-                          newline="\n")
-        for name in sorted(digests):
-            print(f"{name}\t{digests[name]['digest']}")
-        print(f"wrote {target} ({len(digests)} refreshed, {len(merged)} stored)")
-        return 0
-    if args.check:
-        stored = json.loads(Path(args.check).read_text(encoding="utf-8"))
-        problems = compare(stored, digests)
-        for item in problems:
-            print(f"CHANGED: {item}")
-        if problems:
-            return 1
-        print(f"all {len(digests)} digests match {args.check}")
-        return 0
-    for name in sorted(digests):
-        print(f"{name}\t{digests[name]['digest']}")
-    return 0
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    merged = merge_into(target, digests)
+    target.write_text(
+        json.dumps(merged, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    return digests
 
 
-if __name__ == "__main__":
-    sys.exit(main())
+def check_golden(path, presets=None):
+    """Return differences between stored and freshly generated digests."""
+    stored = json.loads(Path(path).read_text(encoding="utf-8"))
+    return compare(stored, build_digests(presets))

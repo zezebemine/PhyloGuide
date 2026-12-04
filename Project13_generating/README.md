@@ -5,7 +5,7 @@
 ## 独立生成
 
 ```powershell
-python -m Project13_generating.cli generate --preset v0 --seed 13 --out generated_data/v0
+python -m PhyloGuide generate --preset v0 --seed 13 --out generated_data/v0
 ```
 
 ```python
@@ -34,16 +34,17 @@ info = DatasetGenerator("v0", seed=13).run("generated_data/v0")
 ## 接到搜索和评分
 
 ```powershell
-python run_project.py --dataset generated_data/v0 --scope wanted --output-dir output
+python -m PhyloGuide run --dataset generated_data/v0 --scope wanted --out output
 ```
 
-也可以一次完成三部分：
+也可以依次完成数据生成、搜索和评分：
 
 ```powershell
-python run_project.py --generate v0 --seed 13 --scope wanted --output-dir output
+python -m PhyloGuide generate --preset v0 --seed 13 --out generated_data/v0
+python -m PhyloGuide run --dataset generated_data/v0 --scope wanted --out output
 ```
 
-转换只发生在仓库根目录的 `load_generated_inputs()`：
+转换只发生在 `PhyloGuide.pipeline.load_generated_inputs()`：
 
 1. FASTA 外显子记录转换为搜索需要的 `genes` 字典列表，各片段不拼接。
 2. 参考片段本身是编码外显子，因此 `[0, sequence_length)` 作为 exon/CDS。
@@ -59,9 +60,9 @@ python run_project.py --generate v0 --seed 13 --scope wanted --output-dir output
 原包的功能保留为独立子包，只有主动调用才运行：
 
 ```powershell
-python -m Project13_generating.refscan.cli scan --data generated_data/v0
-python -m Project13_generating.refscan.cli label --data generated_data/v0
-python -m Project13_generating.refscan.cli check --data generated_data/v0
+python -m PhyloGuide scan --dataset generated_data/v0
+python -m PhyloGuide label --dataset generated_data/v0
+python -m PhyloGuide check --dataset generated_data/v0
 ```
 
 这些命令写出参考 `sites.tsv`、`candidates.tsv`、`hits.tsv`，并为各 scope 写出规则推导的 `truth.tsv`。参考扫描的 hits 格式和搜索模块的输出不同，不能直接交给 `GuideScorer`。参考规则也不含 bulge：近 PAM 的 12 nt 要完全一致，远端 8 nt 最多 2 个错配。
@@ -71,9 +72,9 @@ truth 由参考命中和明文规则推出；真实数据的这类标签仅是�
 原包其他入口：
 
 ```powershell
-python -m Project13_generating.cli sweep --preset v0 --seed 13 --factors 0.5,1,2 --out out/sweep
-python -m Project13_generating.cli import-real --source real_input --target GENE --out generated_data/real
-python -m Project13_generating.golden --check tests/golden.json
+python -m PhyloGuide sweep --preset v0 --seed 13 --factors 0.5,1,2 --out out/sweep
+python -m PhyloGuide import-real --source real_input --target GENE --out generated_data/real
+python -m PhyloGuide golden check --path tests/golden.json
 ```
 
 `sweep` 包含参考扫描、标签和自检；常规三模块运行不执行 sweep。
@@ -83,12 +84,12 @@ python -m Project13_generating.golden --check tests/golden.json
 先准备原包中依赖数据文件的测试，再执行统一测试：
 
 ```powershell
-python -m Project13_generating.cli generate --preset v0 --seed 13 --out out/v0
-python -m Project13_generating.refscan.cli scan --data out/v0
-python -m Project13_generating.refscan.cli label --data out/v0
-python -m Project13_generating.cli generate --preset v3 --seed 13 --out out/v3
-python -m Project13_generating.refscan.cli scan --data out/v3
-python -m Project13_generating.refscan.cli label --data out/v3
+python -m PhyloGuide generate --preset v0 --seed 13 --out out/v0
+python -m PhyloGuide scan --dataset out/v0
+python -m PhyloGuide label --dataset out/v0
+python -m PhyloGuide generate --preset v3 --seed 13 --out out/v3
+python -m PhyloGuide scan --dataset out/v3
+python -m PhyloGuide label --dataset out/v3
 python -B -m unittest discover -s tests -v
 ```
 

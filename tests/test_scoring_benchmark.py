@@ -5,9 +5,9 @@ import unittest
 import numpy as np
 
 from Project13_scoring.cfd import load_cfd_tables
-from Project13_scoring_benchmark import PUBLISHED
-from Project13_scoring_benchmark.benchmark import pair_score, read_sites, subsets
-from Project13_scoring_benchmark.metrics import cluster_interval, detection_metrics
+from Project13_benchmark_scoring import PUBLISHED
+from Project13_benchmark_scoring.benchmark import pair_score, read_sites, subsets
+from Project13_benchmark_scoring.metrics import cluster_interval, detection_metrics
 
 
 class ScoringBenchmarkTests(unittest.TestCase):

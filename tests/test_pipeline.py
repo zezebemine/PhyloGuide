@@ -12,8 +12,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from Project13_generating.refscan.cli import main as refscan_main  # noqa: E402
-from Project13_generating.cli import main as gen_main  # noqa: E402
+from Project13_generating import DatasetGenerator  # noqa: E402
+from Project13_generating.refscan import (  # noqa: E402
+    check_dataset,
+    label_dataset,
+    scan_dataset,
+)
 
 WORK = ROOT / "out" / "_tests"
 
@@ -29,9 +33,9 @@ class PipelineTests(unittest.TestCase):
         self.addCleanup(lambda: shutil.rmtree(self.workdir.parent, ignore_errors=True))
 
     def _generate(self, directory: Path) -> None:
-        gen_main(["generate", "--out", str(directory), "--seed", "13"])
-        refscan_main(["scan", "--data", str(directory)])
-        refscan_main(["label", "--data", str(directory)])
+        DatasetGenerator(seed=13).run(directory)
+        scan_dataset(directory)
+        label_dataset(directory)
 
     def test_determinism_and_checks(self):
         first = self.workdir / "a"
@@ -43,7 +47,7 @@ class PipelineTests(unittest.TestCase):
         for scope in ("wanted", "wanted_near", "single"):
             self.assertEqual(digest(first / scope / "truth.tsv"),
                              digest(second / scope / "truth.tsv"), scope)
-        self.assertEqual(refscan_main(["check", "--data", str(first)]), 0)
+        self.assertEqual(check_dataset(first), 0)
 
     def test_scenarios_leave_evidence(self):
         data = self.workdir / "v0"
