@@ -92,7 +92,6 @@ def species_rows(result):
 
 def guide_rows(result):
     config = result.run["scoring_config"]
-    incomplete = set(result.run["unsupported_guide_ids"])
     return [{
         "guide_id": row.features.guide_id, "guide_seq": row.features.guide_seq,
         "wanted_coverage": row.features.exact_coverage,
@@ -101,7 +100,6 @@ def guide_rows(result):
         "s0": config["s0"], "i0": config["i0"],
         "F": row.final_score, "rank": row.final_rank,
         "eligible": row.eligible, "eligible_rank": row.eligible_rank,
-        "ranking_status": ("partial_cfd" if row.features.guide_id in incomplete else "complete"),
     } for row in result.guides]
 
 
@@ -114,7 +112,7 @@ SITE_FIELDS = ("guide_id", "alignment_id", "physical_site_id", "reference_id", "
 SPECIES_FIELDS = ("guide_id", "species_id", "species_scope", "exact_target_covered",
     "target_site_count", "target_sum", "scope_sum", "non_target_gene_sum", "non_target_gene_site_count")
 GUIDE_FIELDS = ("guide_id", "guide_seq", "wanted_coverage", "unwanted_coverage", "C", "T", "S", "I",
-    "s0", "i0", "F", "rank", "eligible", "eligible_rank", "ranking_status")
+    "s0", "i0", "F", "rank", "eligible", "eligible_rank")
 
 
 def write_results(result, output_dir):

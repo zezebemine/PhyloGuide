@@ -144,7 +144,7 @@ class MergeTests(unittest.TestCase):
             gap = site.cfd_result.bulge_details[0]
             self.assertEqual(gap["source_position"], 6 if kind == "rna" else 4)
 
-    def test_unknown_bulge_is_retained_and_rank_is_marked(self):
+    def test_unknown_bulge_is_skipped_and_guide_is_retained(self):
         definition = task()
         bundle = single_guide(search([
             reference("w", "W", "target", "T" + GUIDE + "AGG"),
@@ -156,7 +156,7 @@ class MergeTests(unittest.TestCase):
         self.assertTrue(all(not s.selected_alignment for s in unknowns))
         self.assertEqual(result.run["status"], "partial_cfd")
         self.assertEqual(len(result.guides), 1)
-        self.assertEqual(guide_rows(result)[0]["ranking_status"], "partial_cfd")
+        self.assertNotIn("ranking_status", guide_rows(result)[0])
         self.assertNotIn("cfd_complete", guide_rows(result)[0])
         self.assertTrue(any(row["cfd"] is None for row in site_rows(result)))
         self.assertEqual(result.guides[0].features.C, 1)

@@ -202,7 +202,7 @@ F=\frac{C\times T}{(1+S/s_0)(1+I/i_0)},\qquad s_0=i_0=1
 
 因此 RNA p20、DNA p1/p2 没有系数。搜索保留这些方案；评分查不到 bulge 系数时立即返回空值，不再计算该方案的错配乘积，不参与同 PAM 选优或 CTSI/F 汇总。`scored_hits.tsv` 仅包含可评分方案；被跳过的方案写入 `skipped_hits.tsv`，`cfd` 和 `bulge_factor` 留空，`cfd_status=unsupported_bulge`，不会填成 0 或 1。
 
-**本版从有系数的方案中选最大值，不删除 guide。** `ranked_guides.tsv` 不再输出 `cfd_complete`。相关物种中存在缺系数方案时，`ranking_status=partial_cfd`，运行状态也标为 `partial_cfd`。如果某个位点全都缺系数，该位点不进入本次数值汇总；其贡献未知。由此得到的 F 和排名仅代表可评分范围，不能声称是包含未知方案的完整最大值或完整风险。
+**本版从有系数的方案中选最大值，不删除 guide。** `ranked_guides.tsv` 不再输出 `cfd_complete` 或 `ranking_status`。相关物种中存在缺系数方案时，`scoring_run.json` 的运行状态仍标为 `partial_cfd`。如果某个位点全都缺系数，该位点不进入本次数值汇总；其贡献未知。由此得到的 F 和排名仅代表可评分范围，不能声称是包含未知方案的完整最大值或完整风险。
 
 搜索结果 `search_complete` 指搜索空间内已完成枚举，与 CFD 系数是否齐全是两件事。搜索限于输入参考片段，并沿原搜索代码只建立具有完整 20 nt 空间的 PAM 索引。
 
