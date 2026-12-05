@@ -49,6 +49,6 @@
     "No new genome search, no bulges, no model fitting, no CTSI/F validation.",
     "Non-detected source labels do not prove universal biological inactivity."
   ],
-  "result_location": "benchmark_figures/scoring_results/experiment1/",
+  "result_location": "benchmark_results/results/experiment1/",
   "result_path_base": "Repository root"
 }

@@ -21,6 +21,6 @@
       "sha256": "37b33b2ae6b7db8b473d34b9591702aca0e8e042fdd1ff248f072e8f93b150f1"
     }
   },
-  "result_location": "benchmark_figures/scoring_results/experiment2/",
+  "result_location": "benchmark_results/results/experiment2/",
   "result_path_base": "Repository root"
 }

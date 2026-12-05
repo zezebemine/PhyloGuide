@@ -22,9 +22,9 @@ PhyloGuide identifies and ranks candidate SpCas9 guide RNAs (gRNAs) targeting a 
 | :--- | :--- | :--- | :--- |
 | **200** guides · **18** gene loci | **100%** (2,269 / 2,269 PAM sites, 15,677 alignments) | **4.14 s** indexed vs **537.76 s** exhaustive (**129.8×** speedup) | **188.9 MiB** |
 
-![Real-data six-hominoid benchmark comparing PhyloGuide indexed search, independent exhaustive enumeration, SWOffinder, and BLAST+](benchmark_figures/real_data_benchmark.png)
+![Real-data six-hominoid benchmark comparing PhyloGuide indexed search, independent exhaustive enumeration, SWOffinder, and BLAST+](benchmark_results/figures/real_data_benchmark.png)
 
-*Panels A–B show the hominoid phylogeny and 18 searched loci (target Pan HBB highlighted in orange). Panels C–E compare total batch runtime, peak process-tree RSS, and PAM-site recall across three fresh-process repeats ([SVG](benchmark_figures/real_data_benchmark.svg), [benchmark reproduction](#benchmarks)).*
+*Panels A–B show the hominoid phylogeny and 18 searched loci (target Pan HBB highlighted in orange). Panels C–E compare total batch runtime, peak process-tree RSS, and PAM-site recall across three fresh-process repeats ([SVG](benchmark_results/figures/real_data_benchmark.svg), [benchmark reproduction](#benchmarks)).*
 
 ---
 
@@ -171,7 +171,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-benchmark.txt
 ```
 
-- **Alignment Benchmark** ([simulation figure](benchmark_figures/benchmark.png)):
+- **Alignment Benchmark** ([simulation figure](benchmark_results/figures/benchmark.png)):
   - Recovers **100%** of exhaustive PAM sites across all 24 simulated parameter levels (0.14–3.4 s) and all 2,269 sites and 15,677 alignments in the full 200-guide six-hominoid real workload (**4.14 s** vs **537.76 s** independent exhaustive, **129.8×** speedup). SWOffinder and BLAST+ reached 82.0% and 56.2% site recall on that workload.
   - Reproduce or replot:
     ```bash
@@ -180,7 +180,7 @@ python3 -m venv .venv
     .venv/bin/python -m Project13_benchmark_alignment run --suite real --label my_run
     ```
 
-- **Scoring Benchmark** ([scoring figures](benchmark_figures/) · [result tables](benchmark_figures/scoring_results/)):
+- **Scoring Benchmark** ([scoring figures](benchmark_results/figures/) · [result tables](benchmark_results/results/)):
   - **Experimental CRISPOR off-target detection** (26,052 pairs, 154 positives): CFD achieved **AUROC 0.916** vs **0.833** for mismatch counting (and **0.776** vs **0.653** on `NGG` sites with $\le 3$ substitutions).
   - **Elevation GUIDE-seq intensity**: pooled normalized Spearman ρ = **0.406**; macro within-guide ρ = **0.099** across five evaluable guides. Pooled correlation is descriptive and does not replace within-guide evidence.
   - **Controlled synthetic CTSI/$F$ ordering** (96 guides across 8 scenarios × 12 levels): satisfied **528 / 528** predefined within-scenario ranking relations under default $s_0 = i_0 = 1$.
@@ -195,7 +195,7 @@ python3 -m venv .venv
     └── experiment3_synthetic/      # Generation, scoring, evaluation, plotting, checks, data/
     ```
 
-    Each experiment keeps its own inputs and source metadata. All computed tables and figures remain under `benchmark_figures/`; the commands below are unchanged.
+    Each experiment keeps its own inputs and source metadata. Figures are saved in `benchmark_results/figures/` and scoring result tables in `benchmark_results/results/`; the commands below are unchanged.
   - Reproduce or replot:
     ```bash
     .venv/bin/python -m Project13_benchmark_scoring run --label rerun
@@ -216,7 +216,9 @@ PhyloGuide/
 ├── Project13_scoring/                # Site-level CFD, bulge lookup & CTSI/F ranking
 ├── Project13_benchmark_alignment/    # Simulated & hominoid alignment benchmarks
 ├── Project13_benchmark_scoring/      # Scoring benchmark code and required inputs
-├── benchmark_figures/                # Published PNG/SVG figures and scoring result tables
+├── benchmark_results/                # Published benchmark outputs
+│   ├── figures/                      # Alignment and scoring PNG/SVG figures
+│   └── results/                      # Scoring result tables and audit records
 ├── demo/                             # CLI script and Jupyter notebook demos
 └── requirements-benchmark.txt        # Optional benchmark & plotting dependencies
 ```

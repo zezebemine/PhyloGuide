@@ -28,7 +28,7 @@
 | Other-gene risk similarity | g073–g084 | 0.860927 | 0.5 | 12 | 66/66 |
 | Coverage down, risk up | g085–g096 | 1 | 0.000164366 | 12 | 66/66 |
 
-![Experiment 3: expected order and F, parameter sensitivity, and rank-change mechanisms](../../scoring_benchmark3.png)
+![Experiment 3: expected order and F, parameter sensitivity, and rank-change mechanisms](../../figures/scoring_benchmark3.png)
 
 [baseline.tsv](baseline.tsv) · [within_group_ranks.tsv](within_group_ranks.tsv)
 

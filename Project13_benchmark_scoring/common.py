@@ -12,8 +12,8 @@ REPOSITORY = PACKAGE_ROOT.parent
 ROOT = Path(os.environ.get("PROJECT13_ROOT", REPOSITORY))
 if ROOT != REPOSITORY:
     sys.path.insert(0, str(ROOT))
-FIGURES_ROOT = REPOSITORY / "benchmark_figures"
-RESULTS_ROOT = FIGURES_ROOT / "scoring_results"
+FIGURES_ROOT = REPOSITORY / "benchmark_results" / "figures"
+RESULTS_ROOT = REPOSITORY / "benchmark_results" / "results"
 DETECTION_INPUT = PACKAGE_ROOT / "experiment1_detection/data/detection.csv"
 INTENSITY_INPUT = PACKAGE_ROOT / "experiment2_intensity/data/elevation.csv"
 DETECTION_RESULTS = RESULTS_ROOT / "experiment1"

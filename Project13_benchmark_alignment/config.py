@@ -10,7 +10,7 @@ REAL_DATA = DATA_ROOT / "real"
 PUBLISHED_DATA = DATA_ROOT / "published"
 RESULTS_ROOT = PACKAGE_ROOT / "results"
 TOOLS_ROOT = PACKAGE_ROOT / "tools"
-FIGURES_ROOT = PROJECT_ROOT / "benchmark_figures"
+FIGURES_ROOT = PROJECT_ROOT / "benchmark_results" / "figures"
 METHODS = ("exhaustive", "indexed", "swoffinder", "blast")
 
 
