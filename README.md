@@ -184,6 +184,18 @@ python3 -m venv .venv
   - **Experimental CRISPOR off-target detection** (26,052 pairs, 154 positives): CFD achieved **AUROC 0.916** vs **0.833** for mismatch counting (and **0.776** vs **0.653** on `NGG` sites with $\le 3$ substitutions).
   - **Elevation GUIDE-seq intensity**: pooled normalized Spearman ρ = **0.406**; macro within-guide ρ = **0.099** across five evaluable guides. Pooled correlation is descriptive and does not replace within-guide evidence.
   - **Controlled synthetic CTSI/$F$ ordering** (96 guides across 8 scenarios × 12 levels): satisfied **528 / 528** predefined within-scenario ranking relations under default $s_0 = i_0 = 1$.
+  - Code and inputs are grouped by experiment; shared file helpers and known-pair CFD calculation are in `common.py`, and shared statistics are in `metrics.py`:
+
+    ```text
+    Project13_benchmark_scoring/
+    ├── __init__.py, __main__.py      # Paths and the unified CLI
+    ├── common.py, metrics.py        # Shared helpers and statistics
+    ├── experiment1_detection/      # benchmark.py, plot.py, data/
+    ├── experiment2_intensity/      # benchmark.py, plot.py, data/
+    └── experiment3_synthetic/      # Generation, scoring, evaluation, plotting, checks, data/
+    ```
+
+    Each experiment keeps its own inputs and source metadata. All computed tables and figures remain under `benchmark_figures/`; the commands below are unchanged.
   - Reproduce or replot:
     ```bash
     .venv/bin/python -m Project13_benchmark_scoring run --label rerun

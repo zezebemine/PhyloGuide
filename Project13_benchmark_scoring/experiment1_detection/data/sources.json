@@ -1,5 +1,5 @@
 {
-  "experiment": "CRISPOR detection (experiment 1) and Elevation GUIDE-seq intensity (experiment 2)",
+  "experiment": "CRISPOR off-target detection, experiment 1",
   "article": {
     "title": "Evaluation of off-target and on-target scoring algorithms and integration into the guide RNA selection tool CRISPOR",
     "doi": "10.1186/s13059-016-1012-2"
@@ -39,13 +39,9 @@
     "numpy_version": "2.3.5"
   },
   "published_files": {
-    "data/published/detection.csv": {
+    "detection.csv": {
       "bytes": 1688500,
       "sha256": "e16f10e77b937b5d329fc035f8970be7e14ff643e9bb6b34d365259ea3b137bd"
-    },
-    "data/published/elevation.csv": {
-      "bytes": 5548,
-      "sha256": "37b33b2ae6b7db8b473d34b9591702aca0e8e042fdd1ff248f072e8f93b150f1"
     }
   },
   "limits": [
@@ -53,16 +49,6 @@
     "No new genome search, no bulges, no model fitting, no CTSI/F validation.",
     "Non-detected source labels do not prove universal biological inactivity."
   ],
-  "result_location": "../benchmark_figures/scoring_results/",
-  "elevation": {
-    "title": "Prediction of off-target activities for the end-to-end design of CRISPR guide RNAs",
-    "doi": "10.1038/s41551-017-0178-6",
-    "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41551-017-0178-6/MediaObjects/41551_2017_178_MOESM3_ESM.xlsx",
-    "sheet": "GUIDE-seq output",
-    "retrieved_date": "2026-11-29",
-    "original_sha256": "fb232800cc1a5b6456f6369d7a3f89578480b60f4a2a71e59e6a8034e5c6604e",
-    "projection": "Original worksheet order and row numbers; guide, target, reads, and source-derived control/on-target/alternative-alignment annotations. No CFD or normalized response is an input.",
-    "analysis": "Exclude EMX1, intended sites and alternative gap alignments in the main analysis; keep all gap-free representations as sensitivity analysis.",
-    "limits": "Detected sites only. Reads are GUIDE-seq signals, not calibrated cutting probabilities. No binary AUC."
-  }
+  "result_location": "benchmark_figures/scoring_results/experiment1/",
+  "result_path_base": "Repository root"
 }

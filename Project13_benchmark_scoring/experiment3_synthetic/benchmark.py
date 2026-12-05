@@ -1,5 +1,4 @@
 """Search fixed synthetic sequences, score once, then change only s0 / i0."""
-import hashlib
 import importlib.metadata
 import platform
 import subprocess
@@ -7,7 +6,8 @@ import subprocess
 import numpy as np
 from scipy.stats import spearmanr
 
-from common import HERE, ROOT, RESULTS, VALUES, read_json, read_tsv, write_json, write_tsv
+from . import HERE, RESULTS
+from ..common import ROOT, VALUES, file_hash, read_json, read_tsv, write_json, write_tsv
 from Project13_searching import CandidateSearcher
 from Project13_scoring import GuideScorer
 from Project13_scoring.numeric import rank_numeric
@@ -17,10 +17,6 @@ def competition_ranks(scores):
     """Exact ties share rank; rank 1 + number of strictly higher scores."""
     return {guide: 1 + sum(other > value for other in scores.values())
             for guide, value in scores.items()}
-
-
-def file_hash(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def verify_search(bundle, oracle):

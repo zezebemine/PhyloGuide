@@ -1,0 +1,26 @@
+{
+  "experiment": "Elevation GUIDE-seq intensity, experiment 2",
+  "cfd_coefficients": {
+    "doi": "10.1038/nbt.3437",
+    "location": "Project13_scoring/data/cfd/manifest.json"
+  },
+  "source": {
+    "title": "Prediction of off-target activities for the end-to-end design of CRISPR guide RNAs",
+    "doi": "10.1038/s41551-017-0178-6",
+    "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41551-017-0178-6/MediaObjects/41551_2017_178_MOESM3_ESM.xlsx",
+    "sheet": "GUIDE-seq output",
+    "retrieved_date": "2026-11-29",
+    "original_sha256": "fb232800cc1a5b6456f6369d7a3f89578480b60f4a2a71e59e6a8034e5c6604e",
+    "projection": "Original worksheet order and row numbers; guide, target, reads, and source-derived control/on-target/alternative-alignment annotations. No CFD or normalized response is an input.",
+    "analysis": "Exclude EMX1, intended sites and alternative gap alignments in the main analysis; keep all gap-free representations as sensitivity analysis.",
+    "limits": "Detected sites only. Reads are GUIDE-seq signals, not calibrated cutting probabilities. No binary AUC."
+  },
+  "published_files": {
+    "elevation.csv": {
+      "bytes": 5548,
+      "sha256": "37b33b2ae6b7db8b473d34b9591702aca0e8e042fdd1ff248f072e8f93b150f1"
+    }
+  },
+  "result_location": "benchmark_figures/scoring_results/experiment2/",
+  "result_path_base": "Repository root"
+}

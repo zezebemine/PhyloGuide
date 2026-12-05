@@ -2,8 +2,9 @@
 from collections import Counter
 from fractions import Fraction
 
-from common import HERE, RESULTS, read_tsv, write_json, write_tsv
-from benchmark import file_hash
+from . import HERE, RESULTS
+from ..common import read_tsv, write_json, write_tsv
+from ..common import file_hash
 
 LARGE_CHANGE = 10  # Descriptive cutoff in a 96-guide list, not a p-value.
 CASE_IDS = ['g048', 'g040', 'g060', 'g052', 'g073', 'g030', 'g096', 'g072']

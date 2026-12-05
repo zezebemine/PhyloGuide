@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from .benchmark import read_sites, subsets
-from .metrics import detection_metrics
+from ..metrics import detection_metrics
 
 
 def plot_detection(results, image):

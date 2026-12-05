@@ -1,21 +1,16 @@
 """Score published guide-target pairs with production CFD, then evaluate detection."""
-import csv
 import hashlib
 import json
-from pathlib import Path
-from types import SimpleNamespace
 
 import numpy as np
 
-from Project13_scoring.cfd import DEFAULT_MANIFEST, calculate_site_cfd, load_cfd_tables
-from Project13_searching.aligner import align_with_gaps
-from . import PACKAGE_ROOT
-from .metrics import cluster_interval, detection_metrics
+from Project13_scoring.cfd import DEFAULT_MANIFEST, load_cfd_tables
+from ..common import ROOT, pair_score, read_csv, write_csv
+from ..metrics import cluster_interval, detection_metrics
 
 
 def read_sites(path):
-    with Path(path).open(encoding="utf-8", newline="") as handle:
-        rows = list(csv.DictReader(handle))
+    rows = read_csv(path)
     for row in rows:
         for key in ("detected", "mismatches"):
             row[key] = int(row[key])
@@ -25,28 +20,11 @@ def read_sites(path):
 
 
 def read_inputs(path):
-    with Path(path).open(encoding="utf-8", newline="") as handle:
-        rows = list(csv.DictReader(handle))
+    rows = read_csv(path)
     for row in rows:
         row["detected"] = int(row["detected"])
         row["published_cfd"] = float(row["published_cfd"])
     return rows
-
-
-def write_csv(path, rows):
-    with path.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
-
-
-def pair_score(guide, target, tables):
-    """Compare known 20+3 nt pairs without running a genome search or allowing gaps."""
-    alignment = next(align_with_gaps(guide, target[:20], max_edit_distance=20,
-                                   max_total_bulge_nt=0))
-    hit = SimpleNamespace(pam=target[-3:], bulge_count=0,
-                          mismatch_details=alignment["mismatch_details"])
-    return calculate_site_cfd(hit, tables).cfd, alignment["mismatch_count"]
 
 
 def subsets(rows):
@@ -92,10 +70,10 @@ def run_benchmark(data, output, repeats=1000, seed=13):
     print(f"Recomputed production CFD for {len(rows):,} published pairs", flush=True)
     write_csv(output / "metrics.csv", evaluate_detection(rows, repeats, seed))
     source_files = ["Project13_scoring/cfd.py", "Project13_searching/aligner.py"]
-    source_files += [(DEFAULT_MANIFEST.parent / item["path"]).relative_to(PACKAGE_ROOT.parent).as_posix()
+    source_files += [(DEFAULT_MANIFEST.parent / item["path"]).relative_to(ROOT).as_posix()
                      for item in tables.manifest["files"].values()]
     audit = dict(input_sha256=hashlib.sha256(data.read_bytes()).hexdigest(),
-        source_sha256={name: hashlib.sha256((PACKAGE_ROOT.parent / name).read_bytes()).hexdigest()
+        source_sha256={name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
                        for name in source_files},
         rows=len(rows), detected=sum(r["detected"] for r in rows),
         assay_templates=len({r["guide_id"] for r in rows}),

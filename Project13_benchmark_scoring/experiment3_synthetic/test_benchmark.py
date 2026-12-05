@@ -3,10 +3,12 @@ import unittest
 from collections import Counter
 from fractions import Fraction
 from itertools import combinations
-from common import HERE,RESULTS,read_json,read_tsv
-from generate_data import enumerate_sites
-from benchmark import file_hash,verify_search
-from evaluate_order import compare_pairs
+from . import HERE, RESULTS
+from ..common import read_json, read_tsv
+from .generate_data import enumerate_sites
+from .benchmark import verify_search
+from ..common import file_hash
+from .evaluate_order import compare_pairs
 
 
 class ClearOrderTests(unittest.TestCase):
@@ -131,14 +133,14 @@ class ClearOrderTests(unittest.TestCase):
         self.assertTrue(audit['no_cross_group_total_order'])
 
     def test_frozen_input_hashes_and_production_files(self):
-        from common import ROOT
+        from ..common import ROOT
         audit=read_json(self.out/'audit.json')
         for name,value in audit['input_sha256'].items():self.assertEqual(file_hash(self.data/name),value)
         for name,value in audit['source_sha256'].items():self.assertEqual(file_hash(ROOT/name),value)
         self.assertEqual(audit['candidate_count'],96)
 
     def test_rank_movement_accounting_matches_exact_competitors(self):
-        from analyze_rank_changes import movement_counts
+        from .analyze_rank_changes import movement_counts
         old={g:Fraction(r['F_exact']) for g,r in self.base.items()}
         settings={}
         for r in read_tsv(self.out/'global_scores.tsv'):

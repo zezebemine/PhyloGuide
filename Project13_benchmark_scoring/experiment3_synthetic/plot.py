@@ -3,7 +3,8 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-from common import FIGURES, HERE, RESULTS, VALUES, read_tsv
+from . import FIGURES, HERE, RESULTS
+from ..common import VALUES, read_tsv
 
 FAMILY_LABELS = {
     'target_precision': 'Wanted target precision',

@@ -1,7 +1,8 @@
 """Generate clear, controlled preference chains without a reference score."""
 import random
 from itertools import combinations
-from common import HERE, VALUES, write_json, write_tsv
+from . import HERE
+from ..common import VALUES, write_json, write_tsv
 
 SEED = 20261204
 WANTED = [f'W{i}' for i in range(1,13)]

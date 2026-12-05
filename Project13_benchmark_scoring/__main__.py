@@ -1,8 +1,11 @@
-"""Run or plot CFD detection and controlled CTSI/F benchmarks."""
+"""Run or plot the three scoring benchmark experiments."""
 import argparse
 from pathlib import Path
 
-from . import DEFAULT_IMAGE, DETECTION_RESULTS, FIGURES_ROOT, INTENSITY_RESULTS, PUBLISHED
+from .common import (
+    DEFAULT_IMAGE, DETECTION_INPUT, DETECTION_RESULTS, FIGURES_ROOT,
+    INTENSITY_INPUT, INTENSITY_RESULTS,
+)
 
 
 def main():
@@ -17,22 +20,22 @@ def main():
     parser.add_argument("--image", type=Path)
     args = parser.parse_args()
     if args.command in ("run-synthetic", "plot-synthetic"):
-        from .synthetic_control.runner import run_synthetic
+        from .experiment3_synthetic.runner import run_synthetic
         output = run_synthetic(plot_only=args.command == "plot-synthetic")
     elif args.command == "run-intensity":
-        from .intensity import run_intensity
-        output = run_intensity(args.data or PUBLISHED / "elevation.csv",
+        from .experiment2_intensity.benchmark import run_intensity
+        output = run_intensity(args.data or INTENSITY_INPUT,
                                INTENSITY_RESULTS / args.label, args.bootstrap, args.seed)
     elif args.command == "plot-intensity":
-        from .intensity import plot_intensity
+        from .experiment2_intensity.plot import plot_intensity
         output = plot_intensity(args.results or INTENSITY_RESULTS,
                                 args.image or FIGURES_ROOT / "scoring_benchmark2.png")
     elif args.command == "run":
-        from .benchmark import run_benchmark
-        output = run_benchmark(args.data or PUBLISHED / "detection.csv",
+        from .experiment1_detection.benchmark import run_benchmark
+        output = run_benchmark(args.data or DETECTION_INPUT,
                                DETECTION_RESULTS / args.label, args.bootstrap, args.seed)
     else:
-        from .plot import plot_detection
+        from .experiment1_detection.plot import plot_detection
         output = plot_detection(args.results or DETECTION_RESULTS / "detection.csv",
                                 args.image or DEFAULT_IMAGE)
     print(output)

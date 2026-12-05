@@ -13,7 +13,7 @@
 
 ## 2. Expected Levels
 
-[Full set of design conditions](../../../Project13_benchmark_scoring/synthetic_control/data/candidates.tsv)
+[Full set of design conditions](../../../Project13_benchmark_scoring/experiment3_synthetic/data/candidates.tsv)
 
 ## 3. F Scores by Scenario
 
