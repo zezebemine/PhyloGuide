@@ -206,9 +206,7 @@ python3 -m venv .venv
 
 ### Export benchmark figures as SVG
 
-The plotting commands save one PNG by default. Repository collaborators with write access can open [Export benchmark SVG](https://github.com/zezebemine/PhyloGuide/actions/workflows/export-benchmark-svg.yml), click **Run workflow**, and select a figure. Download its SVG from **Artifacts** on the completed run.
-
-For a local export, give the plotting command an SVG filename with `--image`:
+The plotting commands save one PNG by default. To export an SVG locally, pass an SVG filename with `--image`.
 
 | Figure | Command |
 |---|---|
