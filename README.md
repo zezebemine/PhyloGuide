@@ -171,7 +171,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-benchmark.txt
 ```
 
-- **Alignment Benchmark** ([simulation figure](benchmark_results/figures/benchmark.png)):
+- **Alignment Benchmark** ([simulation figure](benchmark_results/figures/benchmark.png) · [result tables](benchmark_results/results/alignment/)):
   - Recovers **100%** of exhaustive PAM sites across all 24 simulated parameter levels (0.14–3.4 s) and all 2,269 sites and 15,677 alignments in the full 200-guide six-hominoid real workload (**4.14 s** vs **537.76 s** independent exhaustive, **129.8×** speedup). SWOffinder and BLAST+ reached 82.0% and 56.2% site recall on that workload.
   - Reproduce or replot:
     ```bash
