@@ -16,7 +16,7 @@ def main():
     parser.add_argument("--results-root", type=Path, default=RESULTS_ROOT)
     parser.add_argument("--results", type=Path, help="Final CSV for plotting")
     parser.add_argument("--panel-c", type=Path, help="Measured factor-level CSV for panels B and C")
-    parser.add_argument("--image", type=Path, help="Optional output PNG path")
+    parser.add_argument("--image", type=Path, help="Output image path, e.g. benchmark.svg (default: PNG)")
     parser.add_argument("--seeds", nargs="+", type=int, default=[13, 29, 47])
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--external-repeats", type=int, default=3)

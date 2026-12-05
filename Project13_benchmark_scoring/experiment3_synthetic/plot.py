@@ -1,9 +1,12 @@
 """One editable experiment-3 figure: expected order, sensitivity and mechanisms."""
+import argparse
+from pathlib import Path
+
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-from . import FIGURES, HERE, RESULTS
+from . import DEFAULT_IMAGE, HERE, RESULTS
 from ..common import VALUES, read_tsv
 
 FAMILY_LABELS = {
@@ -113,6 +116,10 @@ def sweep_axis(ax, parameter):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--image', type=Path, default=DEFAULT_IMAGE,
+                        help='Output image path (default: PNG)')
+    image = parser.parse_args().image
     plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 9,
                          'axes.spines.top': False, 'axes.spines.right': False,
                          'svg.fonttype': 'none'})
@@ -125,11 +132,10 @@ def main():
     fig.suptitle('Experiment 3 | Controlled CTSI/F ranking and penalty sensitivity', fontsize=19, weight='bold')
     fig.supxlabel('Synthetic directional consistency and implementation checks; not wet-lab validation '
                   'or calibration of optimal penalty parameters.', fontsize=11)
-    FIGURES.mkdir(parents=True, exist_ok=True)
-    for suffix in ('png', 'svg'):
-        fig.savefig(FIGURES / f'scoring_benchmark3.{suffix}', dpi=180, facecolor='white')
+    image.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(image, dpi=180, facecolor='white')
     plt.close(fig)
-    print(f'Saved combined experiment-3 PNG/SVG to {FIGURES}')
+    print(f'Saved combined experiment-3 figure to {image}')
 
 
 if __name__ == '__main__':

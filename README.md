@@ -24,7 +24,7 @@ PhyloGuide identifies and ranks candidate SpCas9 guide RNAs (gRNAs) targeting a 
 
 ![Real-data six-hominoid benchmark comparing PhyloGuide indexed search, independent exhaustive enumeration, SWOffinder, and BLAST+](benchmark_results/figures/real_data_benchmark.png)
 
-*Panels A–B show the hominoid phylogeny and 18 searched loci (target Pan HBB highlighted in orange). Panels C–E compare total batch runtime, peak process-tree RSS, and PAM-site recall across three fresh-process repeats ([SVG](benchmark_results/figures/real_data_benchmark.svg), [benchmark reproduction](#benchmarks)).*
+*Panels A–B show the hominoid phylogeny and 18 searched loci (target Pan HBB highlighted in orange). Panels C–E compare total batch runtime, peak process-tree RSS, and PAM-site recall across three fresh-process repeats ([SVG export](#export-benchmark-figures-as-svg), [benchmark reproduction](#benchmarks)).*
 
 ---
 
@@ -195,7 +195,7 @@ python3 -m venv .venv
     └── experiment3_synthetic/      # Generation, scoring, evaluation, plotting, checks, data/
     ```
 
-    Each experiment keeps its own inputs and source metadata. Figures are saved in `benchmark_results/figures/` and scoring result tables in `benchmark_results/results/`; the commands below are unchanged.
+    Each experiment keeps its own inputs and source metadata. Figures are saved in `benchmark_results/figures/` and scoring result tables in `benchmark_results/results/`.
   - Reproduce or replot:
     ```bash
     .venv/bin/python -m Project13_benchmark_scoring run --label rerun
@@ -203,6 +203,20 @@ python3 -m venv .venv
     .venv/bin/python -m Project13_benchmark_scoring plot-intensity
     .venv/bin/python -B -X utf8 -m Project13_benchmark_scoring run-synthetic
     ```
+
+### Export benchmark figures as SVG
+
+The plotting commands save one PNG by default. Repository collaborators with write access can open [Export benchmark SVG](https://github.com/zezebemine/PhyloGuide/actions/workflows/export-benchmark-svg.yml), click **Run workflow**, and select a figure. Download its SVG from **Artifacts** on the completed run.
+
+For a local export, give the plotting command an SVG filename with `--image`:
+
+| Figure | Command |
+|---|---|
+| Simulated alignment benchmark | `.venv/bin/python -m Project13_benchmark_alignment plot --suite simulation --image benchmark.svg` |
+| Real-data alignment benchmark | `.venv/bin/python -m Project13_benchmark_alignment plot --suite real --image real_data_benchmark.svg` |
+| Scoring benchmark 1 | `.venv/bin/python -m Project13_benchmark_scoring plot --image scoring_benchmark1.svg` |
+| Scoring benchmark 2 | `.venv/bin/python -m Project13_benchmark_scoring plot-intensity --image scoring_benchmark2.svg` |
+| Scoring benchmark 3 | `.venv/bin/python -m Project13_benchmark_scoring plot-synthetic --image scoring_benchmark3.svg` |
 
 ---
 

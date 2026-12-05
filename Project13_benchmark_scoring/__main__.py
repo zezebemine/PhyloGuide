@@ -17,11 +17,11 @@ def main():
     parser.add_argument("--bootstrap", type=int, default=1000)
     parser.add_argument("--seed", type=int, default=13)
     parser.add_argument("--results", type=Path, help="Saved results to plot")
-    parser.add_argument("--image", type=Path)
+    parser.add_argument("--image", type=Path, help="Output image path, e.g. scoring_benchmark1.svg (default: PNG)")
     args = parser.parse_args()
     if args.command in ("run-synthetic", "plot-synthetic"):
         from .experiment3_synthetic.runner import run_synthetic
-        output = run_synthetic(plot_only=args.command == "plot-synthetic")
+        output = run_synthetic(plot_only=args.command == "plot-synthetic", image=args.image)
     elif args.command == "run-intensity":
         from .experiment2_intensity.benchmark import run_intensity
         output = run_intensity(args.data or INTENSITY_INPUT,
