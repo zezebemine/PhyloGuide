@@ -129,14 +129,14 @@ def tree_and_loci(fig, spec, loci, newick):
     ax.set_ylim(-0.65, len(ordered) - 0.25)
     ax.axis("off")
     ax.set_title(
-        "A",
+        "a",
         loc="left",
         fontsize=PANEL_TITLE_SIZE,
         weight="bold",
         pad=17,
     )
     matrix.set_title(
-        "B",
+        "b",
         loc="left",
         fontsize=PANEL_TITLE_SIZE,
         weight="bold",
@@ -323,13 +323,13 @@ def plot(results, image=None, data_root=REAL_DATA):
     tree_and_loci(fig, grid[0, :], loci, runs[0]["species_tree_newick"])
     for column, (metric, ylabel, letter) in enumerate(
         [
-            ("total_seconds", "Total batch time (s, log scale)", "C"),
+            ("total_seconds", "Total batch time (s, log scale)", "c"),
             (
                 "peak_tree_rss_sampled_mib",
                 "Sampled peak RSS (MiB)",
-                "D",
+                "d",
             ),
-            ("site_recall", "PAM-site recall", "E"),
+            ("site_recall", "PAM-site recall", "e"),
         ]
     ):
         method_panel(
