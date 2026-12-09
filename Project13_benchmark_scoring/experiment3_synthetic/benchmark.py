@@ -109,7 +109,16 @@ def main():
         for path in sorted((ROOT / module).rglob("*")):
             if path.suffix in {".py", ".tsv", ".json"}:
                 source_hashes[path.relative_to(ROOT).as_posix()] = file_hash(path)
-    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    # Source ZIP submissions may not contain Git metadata.
+    commit = "unknown"
+    if (ROOT / ".git").exists():
+        try:
+            commit = subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True,
+                stderr=subprocess.DEVNULL,
+            ).strip() or "unknown"
+        except (OSError, subprocess.CalledProcessError):
+            pass
     write_json(results / "audit.json", dict(production_commit=commit,
         production_version=scored.run["implementation_version"], source_sha256=source_hashes,
         python_version=platform.python_version(),

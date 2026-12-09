@@ -170,11 +170,23 @@ python3 -m venv .venv
 
 - **Alignment Benchmark** ([simulation figure](benchmark_results/figures/benchmark.png) · [result tables](benchmark_results/results/alignment/)):
   - Recovers **100%** of exhaustive PAM sites across all 24 simulated parameter levels (0.14–3.4 s) and all 2,269 sites and 15,677 alignments in the full 200-guide six-hominoid real workload (**4.14 s** vs **537.76 s** independent exhaustive, **129.8×** speedup). SWOffinder ([Yaish et al., 2024](https://doi.org/10.1016/j.isci.2023.108557)) and BLAST+ reached 82.0% and 56.2% site recall on that workload.
-  - Reproduce or replot:
+  - Replot the published CSVs with the Python dependencies above. BLAST+ and SWOffinder are only needed to rerun the comparison.
     ```bash
     .venv/bin/python -m Project13_benchmark_alignment plot --suite simulation
     .venv/bin/python -m Project13_benchmark_alignment plot --suite real
-    .venv/bin/python -m Project13_benchmark_alignment run --suite real --label my_run
+    ```
+  - To rerun all four methods, download [NCBI BLAST+ 2.17.0](https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.17.0/) for your operating system and unpack it. Use the `bin` directory containing both `blastn` and `makeblastdb`. Install a JDK so that `java` and `javac` are on your PATH, then clone and compile [SWOffinder](https://github.com/OrensteinLab/SWOffinder). These tools are separate from the Python dependencies and are absent from the source ZIP.
+    ```bash
+    git clone https://github.com/OrensteinLab/SWOffinder.git ../SWOffinder
+    git -C ../SWOffinder checkout c35d4183cef2f758fb22c2be66edb6919ea10171
+    mkdir -p ../SWOffinder/bin
+    javac -d ../SWOffinder/bin ../SWOffinder/SmithWatermanOffTarget/*.java
+    ```
+    Run from the PhyloGuide directory. Pass the SWOffinder repository directory to `--swoffinder` and the BLAST executable directory to `--blast-bin`. Replace the example BLAST path with the path on your machine. Use `--suite simulation` to rerun the simulated dataset.
+    ```bash
+    .venv/bin/python -m Project13_benchmark_alignment run --suite real --label my_run \
+      --swoffinder ../SWOffinder \
+      --blast-bin "../ncbi-blast-2.17.0+/bin"
     ```
 
 - **Scoring Benchmark** ([scoring figures](benchmark_results/figures/) · [result tables](benchmark_results/results/)):
