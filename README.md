@@ -66,11 +66,7 @@ The run uses `groups.wanted` from the dataset's `config.json`; all other species
 
 Open `output/coverage/coverage.html` in any browser (offline, zero third-party dependencies) to switch across ranked candidates, inspect per-species target hits and `T`/`S`/`I` CFD sums on the phylogenetic tree topology, and export SVG tree figures.
 
-Adjust off-target penalty scales at runtime with `--s0` and `--i0`:
-
-```bash
-python -m PhyloGuide run --dataset generated_data --s0 2 --i0 0.5 --out output_adjusted
-```
+Change `--s0` and `--i0` in the command above to adjust the corresponding penalties; both default to `1.0`.
 
 ### 3. Run on Custom Reference Sequences
 
