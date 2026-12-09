@@ -92,7 +92,6 @@ def build_parser():
 
     run_parser = commands.add_parser("run")
     run_parser.add_argument("--dataset", required=True)
-    run_parser.add_argument("--scope", default="wanted")
     run_parser.add_argument("--search-config")
     run_parser.add_argument("--scoring-config")
     run_parser.add_argument("--s0", type=float)
@@ -165,7 +164,6 @@ def main(argv=None):
     else:
         result = run(
             args.dataset,
-            scope=args.scope,
             output_dir=args.out,
             search_config=_json_or_file(args.search_config),
             scoring_config=_scoring_config(

@@ -86,7 +86,6 @@ def import_real(source: Path, destination: Path, target_gene: str) -> dict:
         wanted = groups["wanted"]
         scopes = {
             "wanted": wanted,
-            "wanted_near": wanted + groups["near"],
             "single": wanted[:1],
         }
     if target_gene not in genes:

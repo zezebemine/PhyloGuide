@@ -88,7 +88,6 @@ def gene_config(seed, options):
         },
         scopes={
             "wanted": tuple(taxa[:2]),
-            "wanted_near": tuple(taxa[:4]),
             "single": (taxa[0],),
         },
         gc=options.get("gc", 0.45),

@@ -34,11 +34,9 @@ def coverage_data(result):
             row["unknown_cfd"] = True
             if row["target_status"] == "none" and (site.is_eligible_target or site.is_scope_site):
                 row["target_status"] = "unscored"
-    incomplete = set(result.run["unsupported_guide_ids"])
     return [dict(
         guide_id=score.features.guide_id, sequence=score.features.guide_seq,
         rank=score.final_rank, F=score.final_score,
-        complete=score.features.guide_id not in incomplete,
         **{name: getattr(score.features, name) for name in "CTSI"},
         species={s: species[score.features.guide_id, s]
                  for s in (*result.run["target_definition"]["wanted_species"],
@@ -66,7 +64,7 @@ def tree_svg(tree, task, guide):
              f'<text id="guide-rank" x="24" y="38" style="font-size:28px;font-weight:bold;fill:{"red" if guide["rank"] == 1 else "black"}">Rank {guide["rank"]}</text>',
              f'<text id="guide-title" x="170" y="38" style="font-size:22px;font-weight:bold">{escape(guide["guide_id"])} | {escape(guide["sequence"])}</text>',
              f'<text x="{width-24}" y="38" text-anchor="end"><tspan class="wanted">W={len(wanted)}</tspan> | U={len(task["unwanted_species"])}</text>',
-             f'<text id="guide-score" x="24" y="78">F = {guide["F"]:.6g} | C={guide["C"]:.4g} T={guide["T"]:.4g} S={guide["S"]:.4g} I={guide["I"]:.4g}{" | Partial CFD" if not guide["complete"] else ""}</text>']
+             f'<text id="guide-score" x="24" y="78">F = {guide["F"]:.6g} | C={guide["C"]:.4g} T={guide["T"]:.4g} S={guide["S"]:.4g} I={guide["I"]:.4g}</text>']
     for x, label in [(24, "Tree / species"), (column, "Target match"),
                      (column+210, "T / S site sum"), (column+365, "Other-gene sites"),
                      (column+550, "I site sum")]:
@@ -136,7 +134,7 @@ function update(){
   const g=data.guides[Number(selector.value)];
   const rank=document.getElementById('guide-rank');rank.textContent='Rank '+g.rank;rank.style.fill=g.rank===1?'red':'black';
   document.getElementById('guide-title').textContent=g.guide_id+' | '+g.sequence;
-  document.getElementById('guide-score').textContent='F = '+g.F.toPrecision(6)+' | '+['C','T','S','I'].map(k=>k+'='+g[k].toPrecision(4)).join(' ')+(g.complete?'':' | Partial CFD');
+  document.getElementById('guide-score').textContent='F = '+g.F.toPrecision(6)+' | '+['C','T','S','I'].map(k=>k+'='+g[k].toPrecision(4)).join(' ');
   data.tips.forEach((s,i)=>{
     const row=g.species[s];
     document.getElementById('target-'+i).textContent=data.labels[row.target_status];

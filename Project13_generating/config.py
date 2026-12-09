@@ -267,7 +267,6 @@ def default_v0(seed: int = 13) -> Config:
         target_gene="GENE",
         scopes={
             "wanted": tuple(wanted),
-            "wanted_near": tuple(wanted + near),
             "single": (wanted[0],),
         },
         generations=generations,
@@ -296,7 +295,6 @@ def default_v1(seed: int = 13) -> Config:
         target_gene="GENE",
         scopes={
             "wanted": tuple(wanted),
-            "wanted_near": tuple(wanted + near),
             "single": (wanted[0],),
         },
         generations=generations,
@@ -329,7 +327,6 @@ def default_v2(seed: int = 13) -> Config:
         target_gene="GENE",
         scopes={
             "wanted": tuple(wanted),
-            "wanted_near": tuple(wanted + near),
             "single": (wanted[0],),
         },
         generations=generations,

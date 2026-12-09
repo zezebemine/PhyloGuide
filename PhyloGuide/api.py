@@ -116,13 +116,12 @@ def score(bundle, task, *, output_dir=None, scoring_config=None):
 def run(
     dataset_dir,
     *,
-    scope="wanted",
     output_dir="output",
     search_config=None,
     scoring_config=None,
 ):
-    """Run searching and scoring from a generated dataset directory."""
-    genes, task = load_generated_inputs(dataset_dir, scope=scope, stream=True)
+    """Run searching and scoring using the dataset's wanted species group."""
+    genes, task = load_generated_inputs(dataset_dir, stream=True)
     root = Path(output_dir)
     root.mkdir(parents=True, exist_ok=True)
     (root / "tree.nwk").write_text(

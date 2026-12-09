@@ -8,7 +8,7 @@ from Project13_scoring.io import read_json
 from Project13_searching.candidate_searcher import iter_fasta_references
 
 
-def load_generated_inputs(dataset_dir, scope="wanted", stream=False):
+def load_generated_inputs(dataset_dir, stream=False):
     """Convert generated files into searching references and a task."""
     root = Path(dataset_dir)
     config = read_json(root / "config.json")
@@ -20,7 +20,7 @@ def load_generated_inputs(dataset_dir, scope="wanted", stream=False):
         genes = list(genes)
 
     taxa = sorted({row["species_id"] for row in reference_rows})
-    wanted = config["scopes"][scope]
+    wanted = config["groups"]["wanted"]
     task = {
         "wanted_species": wanted,
         "unwanted_species": [species for species in taxa if species not in wanted],

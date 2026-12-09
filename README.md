@@ -55,19 +55,21 @@ No package installation is required to run the core pipeline.
 
 ### 2. End-to-End Run (Synthetic Dataset)
 
-Generate a reproducible synthetic benchmark (`v0`: 8 species, 3 genes, 72 exon fragments) and run searching, scoring, and tree visualization for the `wanted` phylogenetic scope:
+Generate a reproducible synthetic benchmark (`v0`: 8 species, 3 genes, 72 exon fragments) and run searching, scoring, and tree visualization for the dataset's `wanted` species group:
 
 ```bash
 python -m PhyloGuide generate --preset v0 --seed 13 --out generated_data
 python -m PhyloGuide run --dataset generated_data --s0 1.0 --i0 1.0 --out output
 ```
 
+The run uses `groups.wanted` from the dataset's `config.json`; all other species are unwanted.
+
 Open `output/coverage/coverage.html` in any browser (offline, zero third-party dependencies) to switch across ranked candidates, inspect per-species target hits and `T`/`S`/`I` CFD sums on the phylogenetic tree topology, and export SVG tree figures.
 
-Adjust off-target penalty scales at runtime with `--s0` and `--i0`, or target a wider/narrower scope with `--scope`:
+Adjust off-target penalty scales at runtime with `--s0` and `--i0`:
 
 ```bash
-python -m PhyloGuide run --dataset generated_data --scope wanted_near --s0 2 --i0 0.5 --out output_near
+python -m PhyloGuide run --dataset generated_data --s0 2 --i0 0.5 --out output_adjusted
 ```
 
 ### 3. Run on Custom Reference Sequences
@@ -124,7 +126,7 @@ from PhyloGuide import generate, score, search
 from PhyloGuide.pipeline import load_generated_inputs
 
 generate(preset="v0", seed=13, output_dir="generated_data/v0")
-_, task = load_generated_inputs("generated_data/v0", scope="wanted", stream=True)
+_, task = load_generated_inputs("generated_data/v0", stream=True)
 
 bundle = search(
     "generated_data/v0/sequences.fasta",
@@ -144,11 +146,10 @@ top_guides = result.guides[:5]
 | :--- | :--- | :--- | :--- |
 | Generation | `--preset` | `v0` | Simulation scale (`v0`–`v3`: 8–32 taxa, 3–30 planted similar copies) |
 | Generation | `--seed` | `13` | Random seed for deterministic dataset generation |
-| Generation | `--scope` | `wanted` | Target species scope (`wanted`, `wanted_near`, or `single`) |
 | Searching | `max_edit_distance` ($k$) | `3` | Maximum mismatches plus bulge nucleotides |
 | Searching | `max_rna/dna/total_bulge_nt` | `1` | Per-strand and total bulge caps (keep total `0` or `1` when scoring) |
 | Searching | `use_seed_filter` | `True` | Enables the pigeonhole short-segment index (`False` runs exhaustive search) |
-| Scoring | `--s0`, `--i0` | `1.0` | Damping scales for out-of-scope ($S$) and non-target-gene ($I$) risk in $F$ |
+| Scoring | `--s0`, `--i0` | `1.0` | Damping scales for out-of-scope ($S$) and non-target-gene ($I$) risk in F |
 
 ### Scoring Formulation
 
@@ -183,7 +184,7 @@ python3 -m venv .venv
 - **Scoring Benchmark** ([scoring figures](benchmark_results/figures/) · [result tables](benchmark_results/results/)):
   - **Experimental CRISPOR off-target detection** (26,052 pairs, 154 positives): CFD achieved **AUROC 0.916** vs **0.833** for mismatch counting (and **0.776** vs **0.653** on `NGG` sites with $\le 3$ substitutions).
   - **Elevation GUIDE-seq intensity**: pooled normalized Spearman ρ = **0.406**; macro within-guide ρ = **0.099** across five evaluable guides. Pooled correlation is descriptive and does not replace within-guide evidence.
-  - **Controlled synthetic CTSI/$F$ ordering** (96 guides across 8 scenarios × 12 levels): satisfied **528 / 528** predefined within-scenario ranking relations under default $s_0 = i_0 = 1$.
+  - **Controlled synthetic CTSI/F ordering** (96 guides across 8 scenarios × 12 levels): satisfied **528 / 528** predefined within-scenario ranking relations under default $s_0 = i_0 = 1$.
   - Code and inputs are grouped by experiment; shared file helpers and known-pair CFD calculation are in `common.py`, and shared statistics are in `metrics.py`:
 
     ```text
@@ -239,7 +240,7 @@ PhyloGuide/
 
 ## Scope & Limitations
 
-- **Sequence-based ranking**: Final $F$ scores balance predicted on-target support against off-target risk based on sequence properties rather than experimentally calibrated editing probabilities.
+- **Sequence-based ranking**: Final F scores balance predicted on-target support against off-target risk based on sequence properties rather than experimentally calibrated editing probabilities.
 - **Single-bulge CFD coverage**: Combined search-and-scoring runs should keep `max_total_bulge_nt` at `0` or `1`. Unsupported single-bulge positions (`RNA` p20; `DNA` p1–p2) are skipped during CFD aggregation, exported to `scoring/skipped_hits.tsv`, and recorded via `partial_cfd` in `scoring_run.json` rather than imputed.
 - **PAM rule**: Indexing targets canonical SpCas9 `NGG` PAM sites with complete 20-nt upstream context on both strands of each input reference fragment.
 

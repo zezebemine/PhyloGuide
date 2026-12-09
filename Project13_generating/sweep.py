@@ -94,7 +94,6 @@ def sweep_datasets(
             "blocks": block_plan or "design",
             "candidates": 0,
             "positives_wanted": 0,
-            "positives_wanted_near": 0,
             "positives_single": 0,
             "check_ok": 0,
             "seconds": 0.0,
@@ -129,7 +128,6 @@ def sweep_datasets(
                 {
                     "candidates": reference_summary["scan"]["candidates"],
                     "positives_wanted": counts.get("wanted", 0),
-                    "positives_wanted_near": counts.get("wanted_near", 0),
                     "positives_single": counts.get("single", 0),
                     "check_ok": int(reference_summary["check_status"] == 0),
                 }

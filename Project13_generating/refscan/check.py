@@ -253,8 +253,7 @@ def check_dataset(data) -> int:
 
     import collections as _collections
 
-    # region stats are computed per scope: a block conserved in wanted_near is
-    # only meaningful for the wanted_near scope.
+    # Summarise region statistics separately for each configured scope.
     region_stats: dict[tuple[str, str], dict[str, int]] = _collections.defaultdict(
         lambda: {"n": 0, "positive": 0, "out_of_scope": 0, "partial": 0}
     )
