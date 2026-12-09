@@ -59,7 +59,7 @@ Generate a reproducible synthetic benchmark (`v0`: 8 species, 3 genes, 72 exon f
 
 ```bash
 python -m PhyloGuide generate --preset v0 --seed 13 --out generated_data
-python -m PhyloGuide run --dataset generated_data --scope wanted --out output
+python -m PhyloGuide run --dataset generated_data --s0 1.0 --i0 1.0 --out output
 ```
 
 Open `output/coverage/coverage.html` in any browser (offline, zero third-party dependencies) to switch across ranked candidates, inspect per-species target hits and `T`/`S`/`I` CFD sums on the phylogenetic tree topology, and export SVG tree figures.
