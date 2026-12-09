@@ -24,7 +24,7 @@ PhyloGuide identifies and ranks candidate SpCas9 guide RNAs (gRNAs) targeting a 
 
 ![Real-data six-hominoid benchmark comparing PhyloGuide indexed search, independent exhaustive enumeration, SWOffinder, and BLAST+](benchmark_results/figures/real_data_benchmark.png)
 
-*Panels A–B show the hominoid phylogeny and 18 searched loci (target Pan HBB highlighted in orange). Panels C–E compare total batch runtime, peak process-tree RSS, and PAM-site recall across three fresh-process repeats ([SVG export](#export-benchmark-figures-as-svg), [benchmark reproduction](#benchmarks)).*
+*Panels A–B show the hominoid phylogeny and 18 searched loci (target Pan HBB highlighted in orange). The species tree comes from [Ensembl Compara release 115](Project13_benchmark_alignment/data/real/download_manifest.json). Panels C–E compare total batch runtime, peak process-tree RSS, and PAM-site recall across three fresh-process repeats ([SVG export](#export-benchmark-figures-as-svg), [benchmark reproduction](#benchmarks)).*
 
 ---
 
@@ -35,8 +35,8 @@ PhyloGuide connects three decoupled modules under a unified CLI and Python API (
 | Stage | Module | Role |
 | :--- | :--- | :--- |
 | 1. Data Generation | [`Project13_generating`](Project13_generating/) | Simulates exon/intron gene families along a balanced phylogenetic tree with controlled conservation, in-frame exonic indels, and PAM-distal off-target copies; also imports custom FASTA/tree datasets. |
-| 2. Indexed Alignment | [`Project13_searching`](Project13_searching/) | Scans both strands for canonical `NGG` PAM motifs into a **20-nt PAM index**, filters candidates via a pigeonhole **short-segment index**, and enumerates all valid mismatch and RNA/DNA bulge alignments via bounded depth-first search. |
-| 3. Scope Scoring & Visualization | [`Project13_scoring`](Project13_scoring/) + [`PhyloGuide/coverage.py`](PhyloGuide/coverage.py) | Scores alignments with site-level CFD (Doench et al., 2016) including single-bulge lookup, retains the highest score per physical PAM site, ranks guides via a composite phylogenetic specificity score (`C`, `T`, `S`, `I`, and `F`), and exports an offline interactive species-tree coverage viewer. |
+| 2. Indexed Alignment | [`Project13_searching`](Project13_searching/) | Scans both strands for canonical `NGG` PAM motifs into a **20-nt PAM index**, filters candidates via a pigeonhole **short-segment index**, and enumerates all valid mismatch and RNA/DNA bulge alignments via bounded depth-first search. The PAM index draws on Kraken's k-mer indexing strategy ([Wood & Salzberg, 2014](https://doi.org/10.1186/gb-2014-15-3-r46)). |
+| 3. Scope Scoring & Visualization | [`Project13_scoring`](Project13_scoring/) + [`PhyloGuide/coverage.py`](PhyloGuide/coverage.py) | Scores alignments with site-level CFD ([Doench et al., 2016](https://doi.org/10.1038/nbt.3437)) including single-bulge lookup, retains the highest score per physical PAM site, ranks guides via a composite phylogenetic specificity score (`C`, `T`, `S`, `I`, and `F`), and exports an offline interactive species-tree coverage viewer. |
 
 The three core modules do not import one another and require **only the Python 3.10+ standard library**.
 
@@ -173,7 +173,7 @@ python3 -m venv .venv
 ```
 
 - **Alignment Benchmark** ([simulation figure](benchmark_results/figures/benchmark.png) · [result tables](benchmark_results/results/alignment/)):
-  - Recovers **100%** of exhaustive PAM sites across all 24 simulated parameter levels (0.14–3.4 s) and all 2,269 sites and 15,677 alignments in the full 200-guide six-hominoid real workload (**4.14 s** vs **537.76 s** independent exhaustive, **129.8×** speedup). SWOffinder and BLAST+ reached 82.0% and 56.2% site recall on that workload.
+  - Recovers **100%** of exhaustive PAM sites across all 24 simulated parameter levels (0.14–3.4 s) and all 2,269 sites and 15,677 alignments in the full 200-guide six-hominoid real workload (**4.14 s** vs **537.76 s** independent exhaustive, **129.8×** speedup). SWOffinder ([Yaish et al., 2024](https://doi.org/10.1016/j.isci.2023.108557)) and BLAST+ reached 82.0% and 56.2% site recall on that workload.
   - Reproduce or replot:
     ```bash
     .venv/bin/python -m Project13_benchmark_alignment plot --suite simulation
@@ -182,8 +182,8 @@ python3 -m venv .venv
     ```
 
 - **Scoring Benchmark** ([scoring figures](benchmark_results/figures/) · [result tables](benchmark_results/results/)):
-  - **Experimental CRISPOR off-target detection** (26,052 pairs, 154 positives): CFD achieved **AUROC 0.916** vs **0.833** for mismatch counting (and **0.776** vs **0.653** on `NGG` sites with $\le 3$ substitutions).
-  - **Elevation GUIDE-seq intensity**: pooled normalized Spearman ρ = **0.406**; macro within-guide ρ = **0.099** across five evaluable guides. Pooled correlation is descriptive and does not replace within-guide evidence.
+  - **Experimental CRISPOR off-target detection** (26,052 pairs, 154 positives): CFD achieved **AUROC 0.916** vs **0.833** for mismatch counting (and **0.776** vs **0.653** on `NGG` sites with $\le 3$ substitutions). Data source: [Haeussler et al., 2016](https://doi.org/10.1186/s13059-016-1012-2).
+  - **Elevation GUIDE-seq intensity**: pooled normalized Spearman ρ = **0.406**; macro within-guide ρ = **0.099** across five evaluable guides. Pooled correlation is descriptive and does not replace within-guide evidence. Data source: [Listgarten et al., 2018](https://doi.org/10.1038/s41551-017-0178-6).
   - **Controlled synthetic CTSI/F ordering** (96 guides across 8 scenarios × 12 levels): satisfied **528 / 528** predefined within-scenario ranking relations under default $s_0 = i_0 = 1$.
   - Code and inputs are grouped by experiment; shared file helpers and known-pair CFD calculation are in `common.py`, and shared statistics are in `metrics.py`:
 
@@ -252,5 +252,4 @@ PhyloGuide/
 - Doench, J. G., et al. (2016). Optimized sgRNA design to maximize activity and minimize off-target effects of CRISPR-Cas9. *Nature Biotechnology*, 34, 184–191. [doi:10.1038/nbt.3437](https://doi.org/10.1038/nbt.3437)
 - Haeussler, M., et al. (2016). Evaluation of off-target and on-target scoring algorithms and integration into the guide RNA selection tool CRISPOR. *Genome Biology*, 17, 148. [doi:10.1186/s13059-016-1012-2](https://doi.org/10.1186/s13059-016-1012-2)
 - Listgarten, J., et al. (2018). Prediction of off-target activities for the end-to-end design of CRISPR guide RNAs. *Nature Biomedical Engineering*, 2, 38–47. [doi:10.1038/s41551-017-0178-6](https://doi.org/10.1038/s41551-017-0178-6)
-- Yaish, O., Asif, M., & Orenstein, Y. (2024). A fast and accurate algorithm for CRISPR-Cas9 off-target search with bulges (SWOffinder). *iScience*, 27(1), 108642. [doi:10.1016/j.isci.2023.108642](https://doi.org/10.1016/j.isci.2023.108642)
-- Perelman, P., et al. (2011). A molecular phylogeny of living primates. *PLoS Genetics*, 7(3), e1001342. [doi:10.1371/journal.pgen.1001342](https://doi.org/10.1371/journal.pgen.1001342)
+- Yaish, O., Malle, A., Cohen, E., & Orenstein, Y. (2024). SWOffinder: Efficient and versatile search of CRISPR off-targets with bulges by Smith-Waterman alignment. *iScience*, 27(1), 108557. [doi:10.1016/j.isci.2023.108557](https://doi.org/10.1016/j.isci.2023.108557)
